@@ -1,0 +1,28 @@
+@import "partials";
+.form-control{
+    border-color: $formBorder;
+    background-color: $formBg;
+    color: $formColor;
+}
+.form-check{
+    display: flex;
+    align-items: center;
+    .form-check-input{
+        width: 13px;
+        height: 13px;
+        border-radius: 2px;
+        border-color: #CCCCCC;
+        box-shadow: none;
+        &:checked{
+            background-color: $primaryColor;
+            border-color: $primaryColor;
+            border-radius: 2px;
+        }
+    }
+    .form-check-label{
+        font-weight: 300;
+        color: $contentColor;
+        font-size: 16px;
+        margin-left: 8px;
+    }
+}

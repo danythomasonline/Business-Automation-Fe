@@ -1,0 +1,22 @@
+@import "partials";
+body{
+    font-family: $primaryFont;
+    font-weight: 400;
+    color: $contentColor;
+    font-size: 16px;
+}
+.link{
+    color: $primaryColor;
+    text-decoration: none;
+}
+.btn-primary{
+    background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+    color: $white;
+    font-weight: 500;
+    font-size: 20px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}

@@ -1,0 +1,281 @@
+@import "partials";
+.outer-wrp{
+    width: 100%;
+    height: 100vh;
+    background: url(../img/login-bg.png) no-repeat center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .island-wrp{
+        max-width: 937px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        background-color: $white;
+        border-radius: 26px;
+        padding: 66px 20px 33px;
+        @media ($sm-1679){
+            padding: 50px 20px 30px;
+        }
+        @media ($sm-1441){
+            padding: 40px 20px 25px;
+        }
+        .inner-container{
+            max-width: 548px;
+            padding: 0 20px;
+            margin: 0 auto;
+            overflow-y: auto;
+            @media (max-width:1750px){
+                height: calc(100vh - 250px);
+            }
+            @media ($sm-1679){
+                height: calc(100vh - 180px);
+            }
+            @media ($sm-1441){
+                height: calc(100vh - 180px);
+            }
+            .title-sec{
+                color: $titleColor;
+                font-weight: 500;
+                font-size: 32px;
+                line-height: 42px;
+                margin-bottom: 13px;
+                text-align: center;
+            }
+            .desc-sec{
+                color: $contentColor;
+                font-size: 14px;
+                line-height: 23px;
+                text-align: center;
+            }
+            .form-wrp{
+                display: flex;
+                flex-direction: column;
+                .form-area{
+                    display: flex;
+                    flex-direction: column;
+                    margin: 72px 0 43px;
+                    @media ($sm-1679){
+                        margin: 40px 0 35px;
+                    }
+                    @media ($sm-1441){
+                        margin: 35px 0 30px;
+                    }
+                    .input-area{
+                        display: flex;
+                        flex-direction: column;
+                        .inp-grp{
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 1px solid $formBorder;
+                            border-radius: 6px;
+                            margin-bottom: 22px;
+                            position: relative;
+                            @media ($sm-1679){
+                                margin-bottom: 20px;
+                            }
+                            .icon-blk{
+                                padding: 22px 26px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                @media ($sm-1679){
+                                    padding: 15px 20px;
+                                }
+                                img{
+                                    max-width: 20px;
+                                }
+                            }
+                            .form-contrl{
+                                border: none;
+                                height: 64px;
+                                flex-grow: 1;
+                                box-shadow: none;
+                                outline: none;
+                                @media ($sm-1679){
+                                    height: 45px;
+                                }
+                                @media ($sm-1441){
+                                    height: 40px;
+                                }
+                                &:focus{
+                                    outline: none;
+                                    box-shadow: none;
+                                }
+                            }
+                            .error{
+                                position: absolute;
+                                bottom: -20px;
+                                display: block;
+                                color: red;
+                                text-align: left;
+                                width: 100%;
+                                font-size: 13px;
+                            }
+                        }
+                        .accept-row{
+                            display: flex;
+                        }
+                        .link{
+                            margin-left: auto;
+                            font-weight: 500;
+                            font-size: 18px;
+                            @media ($sm-1679){
+                                font-size: 16px;
+                            }
+                            @media ($sm-1441){
+                                font-size: 15px;
+                            }
+                        }
+                    }
+                    .form-control{
+                        font-size: 16px;
+                        color: $contentColor;
+                    }
+                }
+                .btn-wrp{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    .btn{
+                        border-radius: 26px;
+                        height: 53px;
+                        padding: 16px 20px;
+                        @media ($sm-1679){
+                            height: 45px;
+                            padding: 10px 20px;
+                        }
+                    }
+
+                }
+                .acc-blk{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin:23px 0;
+                    color: #000;
+                    font-size: 16px;
+                    font-weight: 400;
+                    @media ($sm-1679){
+                        margin: 20px 0;
+                    }
+                    @media ($sm-1441){
+                        margin: 15px 0;
+                    }
+                }
+                .or-blk{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+                    .txt{
+                        width: 35px;
+                        height: 35px;
+                        border-radius: 35px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: $primaryColor;
+                        font-size: 13px;
+                        background-color: #E8F5FB;
+                    }
+                }
+                .sco-wrp{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-top: 26px;
+                    @media ($sm-1679){
+                        margin-top: 20px;
+                    }
+                    @media ($sm-1441){
+                        margin-top: 15px;
+                    }
+                    .soc-link{
+                        margin: 0 39px;
+                        @media ($sm-1679){
+                            margin: 0 34px;
+                        }
+                        @media ($sm-1441){
+                            margin: 0 30px;
+                        }
+                        img{
+                            max-width: 27px;
+                        }
+                    }
+                }
+            }
+        }
+        .privacy-wrp{
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 57px;
+            @media ($sm-1679){
+                margin-top: 30px;
+            }
+            @media ($sm-1199){
+                margin-top: 25px;
+            }
+            .privacy{
+                color: $contentColor;
+                font-size: 13px;
+                font-weight: 400;
+            }
+        }
+        &.otp{
+            padding: 82px 0;
+            @media ($sm-1679){
+                padding: 60px 0;
+            }
+            @media ($sm-1441){
+                padding: 50px 0;
+            }
+            .inner-container{
+                height: auto;
+                .otp-wrp{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-top: 40px;
+                    .otp-inp{
+                        width: 77px;
+                        height: 73px;
+                        color: #000;
+                        font-size: 26px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        border-color: #0000000F;
+                        background-color: #C9C9C90A;
+                        border-radius: 5px;
+                        margin: 0 4px;
+                        box-shadow: none;
+                        outline: none;
+                        @media ($sm-1679){
+                            width: 72px;
+                            height: 70px;
+                            font-size: 24px;
+                        }
+                        @media ($sm-1441){
+                            width:60px;
+                            height: 60px;
+                            font-size: 22px;
+                        }
+                        &.error{
+                            border-color:red;
+                            color: red;
+                        }
+                    }
+                }
+                .btn-wrp{
+                    margin-top: 42px;
+                }
+            }
+        }
+    }
+}
