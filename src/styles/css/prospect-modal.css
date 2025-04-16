@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** SP developers resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+/* placeholder mixin */
+.modal-header {
+  border-bottom: none;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 34px;
+  position: relative;
+}
+@media (max-width: 1679px) {
+  .modal-header {
+    font-size: 22px;
+    line-height: 32px;
+    padding-top: 0px;
+  }
+}
+@media (max-width: 1481px) {
+  .modal-header {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+.modal-header .btn-close {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+}
+@media (max-width: 1679px) {
+  .modal-header .btn-close {
+    top: -10px;
+    right: -10px;
+  }
+}
+@media (max-width: 1481px) {
+  .modal-header .btn-close {
+    top: -5px;
+    right: -5px;
+  }
+}
+@media (max-width: 991px) {
+  .modal-header .btn-close {
+    top: 0;
+    right: 0;
+  }
+}
+
+.modal-dialog {
+  max-width: 1231px;
+}
+
+.modal-content {
+  padding: 63px 75px;
+  border-radius: 23px;
+}
+@media (max-width: 1679px) {
+  .modal-content {
+    padding: 40px;
+  }
+}
+.modal-content .modal-body {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+.modal-content .modal-footer {
+  border-top: none !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.custom-label {
+  color: #1A8FFF;
+  font-size: 16px;
+  position: absolute;
+  top: -9px;
+  background: #fff;
+  left: 20px;
+  padding: 0 5px;
+  font-weight: 600;
+}
+@media (max-width: 1679px) {
+  .custom-label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1481px) {
+  .custom-label {
+    font-size: 12px;
+  }
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.form-control {
+  border-color: #b5dbff;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 10px;
+}
+@media (max-width: 1679px) {
+  .form-control {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1481px) {
+  .form-control {
+    font-size: 12px;
+  }
+}
+.form-control::-moz-placeholder {
+  color: #87ADB1;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: "Poppins", sans-serif;
+  padding-left: 16px;
+}
+.form-control::placeholder {
+  color: #87ADB1;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: "Poppins", sans-serif;
+  padding-left: 16px;
+}
+@media (max-width: 1679px) {
+  .form-control::-moz-placeholder {
+    font-size: 14px;
+  }
+  .form-control::placeholder {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1481px) {
+  .form-control::-moz-placeholder {
+    font-size: 12px;
+  }
+  .form-control::placeholder {
+    font-size: 12px;
+  }
+}
+.form-control::-webkit-input-placeholder {
+  color: #87ADB1;
+  font-size: 16px;
+  font-weight: 400;
+  padding-left: 14px;
+}
+@media (max-width: 1679px) {
+  .form-control::-webkit-input-placeholder {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1481px) {
+  .form-control::-webkit-input-placeholder {
+    font-size: 12px;
+  }
+}
+
+.btn-close {
+  background-size: 12px;
+  background-position: center;
+  background-color: #ebfdfc;
+  width: 26px;
+  height: 26px;
+  border-radius: 20px;
+  opacity: 1;
+  padding: 0 !important;
+}
+
+.two-btn {
+  display: flex;
+  justify-content: end;
+}
+@media (max-width: 991px) {
+  .two-btn {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 991px) {
+  .two-btn.logout-btn {
+    padding-top: 20px;
+  }
+}
+.two-btn button {
+  padding: 11px 42px;
+  margin-right: 10px;
+  border: 1px solid #1A8FFF;
+  box-sizing: border-box;
+}
+.two-btn button:last-child {
+  margin-right: 0;
+}
+.two-btn button.close {
+  background-color: transparent;
+  color: #1A8FFF;
+}
+.two-btn button:disabled {
+  background: #b5dbff;
+  border-color: #b5dbff;
+}
+
+.employee-modal .modal-dialog {
+  max-width: 629px;
+  width: 100%;
+}
+.employee-modal .profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 100px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+@media (max-width: 991px) {
+  .employee-modal .profile-img {
+    width: 100px;
+    height: 100px;
+  }
+}
+.employee-modal .profile-img img {
+  max-width: 100%;
+}
+.employee-modal .popup-title {
+  font: normal normal 600 20px/30px Poppins;
+  color: #000;
+  margin-bottom: 9px;
+}
+@media (max-width: 1679px) {
+  .employee-modal .popup-title {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 1481px) {
+  .employee-modal .popup-title {
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+@media (max-width: 1199px) {
+  .employee-modal .popup-title {
+    font-size: 14px;
+    line-height: 26px;
+  }
+}
+.employee-modal .popup-sub-title {
+  font: normal normal normal 14px/21px Poppins;
+}
+.employee-modal .modal-body {
+  text-align: center;
+}
+.employee-modal .modal-body .ok-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+input#selectedFile {
+  background-color: transparent;
+  border-radius: 9px;
+  padding: 1rem 0.75rem;
+}
+
+.file-up label {
+  color: #24666C;
+  background-color: #DEF0F2;
+  border: 1px solid #DEF0F2;
+  border-radius: 7px !important;
+  top: 8px;
+  left: 20px;
+  padding: 4px 35px;
+}
+@media (max-width: 991px) {
+  .file-up label {
+    top: 10px;
+    left: 20px;
+    padding: 7px 15px;
+    font-size: 12px;
+  }
+}
+
+.form-floating1 .form-select {
+  padding: 1rem 0.75rem;
+}
+@media (max-width: 991px) {
+  .form-floating1 .form-select {
+    font-size: 12px;
+    padding: 0px 10px;
+    padding-left: 21px;
+  }
+}
+
+span.error.text-danger {
+  position: absolute;
+  font-size: 11px;
+}
+
+@media (max-width: 991px) {
+  .modal-body {
+    padding: 0px;
+    padding-top: 10px;
+  }
+}
+
+.modal-title {
+  letter-spacing: 0.1px;
+  color: #1A8FFF;
+  font-size: 20px;
+  font-weight: 600;
+}
+@media (max-width: 1679px) {
+  .modal-title {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1481px) {
+  .modal-title {
+    font-size: 16px;
+  }
+}
+
+.form-select-margin {
+  margin-bottom: 30px;
+}
+@media (max-width: 1679px) {
+  .form-select-margin {
+    margin-bottom: 25px;
+  }
+}
+@media (max-width: 1199px) {
+  .form-select-margin {
+    margin-bottom: 20px;
+  }
+}

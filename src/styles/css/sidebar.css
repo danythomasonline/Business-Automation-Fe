@@ -1,0 +1,362 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** SP developers resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+/* placeholder mixin */
+.sidebar {
+  background-color: #fff;
+  max-width: 300px;
+  transition: all ease-in-out 0.1s;
+  position: relative;
+  flex: 1;
+  min-height: 100vh;
+}
+@media (max-width: 1481px) {
+  .sidebar {
+    max-width: 266px;
+  }
+}
+@media (max-width: 1281px) {
+  .sidebar {
+    max-width: 220px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar {
+    max-width: 72px;
+    position: fixed;
+    z-index: 9;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+.sidebar .logoWrp {
+  display: flex;
+  align-items: center;
+  padding: 29px 36px 35px;
+}
+@media (max-width: 1679px) {
+  .sidebar .logoWrp {
+    padding: 25px 30px 30px;
+  }
+}
+@media (max-width: 1481px) {
+  .sidebar .logoWrp {
+    padding: 20px 25px 25px;
+  }
+}
+.sidebar .logoWrp .logo img {
+  max-width: 100%;
+}
+@media (max-width: 1679px) {
+  .sidebar .logoWrp .logo {
+    max-width: 100px;
+  }
+}
+@media (max-width: 1281px) {
+  .sidebar .logoWrp .logo {
+    max-width: 120px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .logoWrp {
+    justify-content: center;
+    padding: 10px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .logoWrp .dt-logo {
+    display: none;
+  }
+}
+@media (min-width: 992px) {
+  .sidebar .logoWrp .mb-logo {
+    display: none;
+  }
+}
+.sidebar .menuWrp .submenu {
+  font-size: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.sidebar .menuWrp .submenu .drp-ico {
+  transform: rotate(270deg);
+}
+.sidebar .menuWrp .submenu .drp-ico svg {
+  width: 1em;
+  height: 1em;
+}
+.sidebar .menuWrp .submenu:not(.collapsed) .drp-ico {
+  transform: rotate(0);
+}
+.sidebar .menuWrp .submenu ul {
+  list-style: none;
+}
+.sidebar .menuWrp .submenu_items ul {
+  list-style: none;
+}
+.sidebar .menuWrp .submenu_items .link {
+  position: relative;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.sidebar .menuWrp .submenu_items .link:before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+.sidebar .menuWrp .submenu_items .link:hover {
+  background-color: transparent !important;
+  color: #489BA2 !important;
+}
+.sidebar .menuWrp .submenu_items .link.submenu_active {
+  color: #1A8FFF;
+  font-weight: 500;
+}
+.sidebar .menuWrp .submenu_items .link.submenu_active:before {
+  background-color: #1A8FFF;
+}
+.sidebar .menuWrp .menu {
+  padding: 0;
+  margin: 0;
+}
+.sidebar .menuWrp .menu .menu-link {
+  padding-left: 25px;
+  padding-right: 13px;
+  position: relative;
+}
+@media (max-width: 1679px) {
+  .sidebar .menuWrp .menu .menu-link {
+    padding-left: 20px;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 1481px) {
+  .sidebar .menuWrp .menu .menu-link {
+    padding-left: 15px;
+    padding-right: 10px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .menu-link {
+    padding-left: 15px;
+  }
+}
+.sidebar .menuWrp .menu .menu-link + .menu-link {
+  margin-top: 10px;
+}
+.sidebar .menuWrp .menu .link {
+  text-decoration: none;
+  color: #646464;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 7px;
+  display: flex;
+  border-radius: 24px;
+  align-items: center;
+}
+@media (max-width: 1679px) {
+  .sidebar .menuWrp .menu .link {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1441px) {
+  .sidebar .menuWrp .menu .link {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1281px) {
+  .sidebar .menuWrp .menu .link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .link {
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .link .txt {
+    display: none;
+  }
+}
+.sidebar .menuWrp .menu .link .ico {
+  flex: 0 0 34px;
+  height: 34px;
+  margin-right: 10px;
+  background-color: rgba(0, 123, 255, 0.1294117647);
+  border-radius: 50%;
+  padding: 7px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+@media (max-width: 1679px) {
+  .sidebar .menuWrp .menu .link .ico {
+    flex: 0 0 28px;
+    height: 28px;
+    margin-right: 6px;
+  }
+}
+@media (max-width: 1441px) {
+  .sidebar .menuWrp .menu .link .ico {
+    flex: 0 0 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .link .ico {
+    display: flex;
+    align-items: center;
+    margin: 0;
+  }
+}
+.sidebar .menuWrp .menu .link .ico img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(36%) sepia(80%) saturate(4332%) hue-rotate(200deg) brightness(102%) contrast(104%);
+}
+.sidebar .menuWrp .menu .link:not(.darkmode-toggle).active, .sidebar .menuWrp .menu .link:not(.darkmode-toggle):hover {
+  background-color: #1A8FFF;
+  color: #ffffff;
+}
+.sidebar .menuWrp .menu .link:not(.darkmode-toggle).active .ico, .sidebar .menuWrp .menu .link:not(.darkmode-toggle):hover .ico {
+  background-color: #5592fc;
+}
+.sidebar .menuWrp .menu .link:not(.darkmode-toggle).active img, .sidebar .menuWrp .menu .link:not(.darkmode-toggle):hover img {
+  filter: brightness(0) invert(1);
+}
+.sidebar .menuWrp .menu .link:not(.darkmode-toggle).active:before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background-color: #1A8FFF;
+  top: 0;
+  left: 1px;
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .link:not(.darkmode-toggle).active:before {
+    height: 40px;
+  }
+}
+.sidebar .menuWrp .menu .link.darkmode-toggle .ico {
+  display: none;
+}
+.sidebar .menuWrp .menu .link .toggleSwitch {
+  margin-left: auto;
+  padding-left: 10px;
+}
+@media (max-width: 991px) {
+  .sidebar .menuWrp .menu .link .toggleSwitch {
+    padding-left: 0;
+  }
+}
+.sidebar.show .st-wrp span {
+  max-width: 18px;
+}
+.sidebar.show .st-wrp span:nth-child(1) {
+  transform: rotate(45deg) translate(3px, 4px);
+}
+.sidebar.show .st-wrp span:nth-child(2) {
+  opacity: 0;
+}
+.sidebar.show .st-wrp span:nth-child(3) {
+  transform: rotate(-45deg) translate(3px, -4px);
+}
+@media (max-width: 991px) {
+  .sidebar.show {
+    max-width: 266px;
+    width: 266px;
+  }
+  .sidebar.show .logoWrp {
+    justify-content: flex-start;
+  }
+  .sidebar.show .logoWrp .dt-logo {
+    display: block;
+    max-width: 140px;
+  }
+}
+@media (max-width: 991px) and (min-width: 992px) {
+  .sidebar.show .logoWrp .dt-logo {
+    display: none;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar.show .logoWrp .mb-logo {
+    display: block;
+  }
+}
+@media (max-width: 991px) and (max-width: 991px) {
+  .sidebar.show .logoWrp .mb-logo {
+    display: none;
+  }
+}
+@media (max-width: 991px) {
+  .sidebar.show .menuWrp .menu .link {
+    width: unset;
+    justify-content: flex-start;
+    padding: 4px 16px;
+  }
+  .sidebar.show .menuWrp .menu .link .txt {
+    display: block;
+    padding-left: 10px;
+  }
+}
+.sidebar .side-btm {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  bottom: 0px;
+}
+.sidebar .side-btm img {
+  max-width: 100%;
+}
+@media (max-width: 991px) {
+  .sidebar .side-btm {
+    display: none;
+  }
+}
+
+.st-wrp {
+  position: absolute;
+  left: calc(100% + 15px);
+  top: 5px;
+}
+@media (min-width: 992px) {
+  .st-wrp {
+    display: none;
+  }
+}
+.st-wrp .sidebar-toggle {
+  padding: 5px;
+  width: 30px;
+  height: 25px;
+  background: transparent;
+  border: none !important;
+  padding-top: 0px;
+}
+.st-wrp .sidebar-toggle span {
+  width: 100%;
+  border-bottom: 2px solid #1A8FFF;
+  display: block;
+  margin-top: 3px;
+  margin-bottom: 3px;
+}

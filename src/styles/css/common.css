@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** SP developers resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+/* placeholder mixin */
+body {
+  background-color: #F9FBFF;
+}
+
+.btn.btn-primary {
+  background-color: #1A8FFF;
+}
+.btn.btn-primary:focus {
+  background-color: #b5dbff;
+}
+.btn.btn-outline {
+  border: 1px solid #b5dbff;
+  color: #1A8FFF;
+  background-color: transparent;
+  font-size: 13px;
+}
+
+.reset-flx {
+  display: flex;
+}
+.reset-flx .btn {
+  border-radius: 16px;
+  flex: 1;
+}
+
+.error-txt {
+  color: red;
+  font-size: 11.5px;
+  line-height: 1;
+}
+.error-txt.form-error {
+  position: absolute;
+  top: calc(100% + 3px);
+}
+
+.btn-common {
+  padding: 12px 18px 11px 18px;
+  border: 1px solid #b5dbff;
+  border-radius: 8px;
+  display: flex;
+  font-size: 17px;
+  line-height: 20px;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: #1A8FFF;
+}
+
+.page-cont-wrp .top-head {
+  color: #1A8FFF;
+  padding-top: 38px;
+}
+
+.quill .ql-toolbar {
+  border-color: #ffe4e4;
+  border-radius: 10px 10px 0 0;
+}
+.quill .ql-toolbar .ql-picker-label:hover {
+  color: #1A8FFF;
+}
+.quill .ql-container {
+  border: 1px solid #ffe4e4;
+  border-radius: 0 0 10px 10px;
+}
+.quill .ql-editor {
+  min-height: 145px;
+}
+
+.Toastify__toast {
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1607843137);
+  border-radius: 5px;
+}
+.Toastify__toast .Toastify__close-button > svg {
+  color: #1A8FFF;
+}
+.Toastify__toast .btn-close {
+  position: absolute;
+  right: 6px;
+  width: 17px;
+  height: 17px;
+  top: 6px;
+  background-image: url(../img/toaster-close.svg);
+}
+.Toastify__toast .Toastify__toast-body {
+  display: flex;
+  padding: 10px;
+}
+.Toastify__toast .Toastify__toast-body .icon-wrp {
+  width: 40px;
+  height: 40px;
+  margin-right: 26px;
+}
+.Toastify__toast .Toastify__toast-body .icon-wrp img {
+  width: 100%;
+}
+.Toastify__toast .Toastify__toast-body .title {
+  font: normal normal 600 13px/20px "Poppins", sans-serif;
+  color: #162A38;
+  margin-bottom: 5px;
+}
+.Toastify__toast .Toastify__toast-body .sm-txt {
+  font: normal normal normal 12px/16px "Poppins", sans-serif;
+  color: #646464;
+  margin-bottom: 0px;
+}
