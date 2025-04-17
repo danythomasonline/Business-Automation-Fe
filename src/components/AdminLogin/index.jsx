@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useGoogleLogin } from '@react-oauth/google';
 import { useForm } from 'react-hook-form';
 import '../../styles/admin-styles/css/common.css';
 import '../../styles/admin-styles/css/login.css';
 import loginStore from '../../store/loginReducer';
+import axios from 'axios';
 const AdminLogin = () => {
   const {
     register,
@@ -10,8 +12,32 @@ const AdminLogin = () => {
     formState: { errors },
   } = useForm();
 
-  const [showPassword, setShowPassword] = useState(false);
   const { loginAction, loginLoading } = loginStore();
+  const { setError } = loginStore();
+
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: async (response) => {
+      try {
+        const { access_token } = response;
+        const data = await axios.get(
+          'https://www.googleapis.com/oauth2/v3/userinfo',
+          {
+            headers: {
+              Authorization: `Bearer ${access_token}`,
+            },
+          }
+        );
+        if (data) {
+          loginAction({ token: access_token, tokenType: 'Bearer' });
+        }
+      } catch (error) {
+        console.log(error);
+        setError('Something went wrong. Please contact support.');
+      }
+    },
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = (data) => {
     loginAction(data);
@@ -131,7 +157,11 @@ const AdminLogin = () => {
             </div>
 
             <div className="inp-wrp mb-0">
-              <button className="btn btn-outline  btn-login">
+              <button
+                className="btn btn-outline  btn-login"
+                type="button"
+                onClick={loginWithGoogle}
+              >
                 <span className="pe-2">
                   <img src="/img/google-logo.png" alt="" />
                 </span>
