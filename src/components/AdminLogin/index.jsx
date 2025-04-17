@@ -5,6 +5,7 @@ import '../../styles/admin-styles/css/common.css';
 import '../../styles/admin-styles/css/login.css';
 import loginStore from '../../store/loginReducer';
 import axios from 'axios';
+import toastStore from '../../store/toastReducer';
 const AdminLogin = () => {
   const {
     register,
@@ -13,7 +14,7 @@ const AdminLogin = () => {
   } = useForm();
 
   const { loginAction, loginLoading } = loginStore();
-  const { setError } = loginStore();
+  const { setError } = toastStore();
 
   const loginWithGoogle = useGoogleLogin({
     onSuccess: async (response) => {
@@ -28,7 +29,11 @@ const AdminLogin = () => {
           }
         );
         if (data) {
-          loginAction({ token: access_token, tokenType: 'Bearer' });
+          loginAction({
+            token: access_token,
+            tokenType: 'Bearer',
+            sso_type: 'google',
+          });
         }
       } catch (error) {
         console.log(error);

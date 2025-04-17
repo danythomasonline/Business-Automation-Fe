@@ -6,6 +6,12 @@ import '../../styles/user-styles/css/forms.css';
 import '../../styles/user-styles/css/signin.css';
 import { useForm } from 'react-hook-form';
 import loginStore from '../../store/loginReducer';
+import toastStore from '../../store/toastReducer';
+import { useGoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
+import { NavLink } from 'react-router-dom';
+import useFacebookSDK from './useFacebookSDK';
+import useFacebookLogin from './useFacebookLogin';
 
 const UserLogin = () => {
   const {
@@ -13,8 +19,71 @@ const UserLogin = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const isFacebookSdkLoaded = useFacebookSDK('2417231271989235');
+  const facebookLogin = useFacebookLogin();
 
   const { loginAction, loginLoading } = loginStore();
+  const { setError } = toastStore();
+
+  const loginWithLinkedIn = () => {
+    const clientId = import.meta.env.VITE_APP_CLIENT_ID;
+    const redirectUri = 'https://www.google.com'; // this needs to exist
+
+    const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=r_liteprofile&state=123456&redirect_uri=${redirectUri}`;
+
+    const width = 600,
+      height = 600;
+    const left = window.innerWidth / 2 - width / 2;
+    const top = window.innerHeight / 2 - height / 2;
+
+    const popup = window.open(
+      authUrl,
+      'Linkedin',
+      `menubar=no,location=no,resizable=no,scrollbars=no,status=no,width=${width},height=${height},top=${top},left=${left}`
+    );
+
+    const handleMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+      const { code, error } = event.data;
+
+      if (code) {
+        console.log(code);
+      } else {
+        console.log(error);
+      }
+
+      window.removeEventListener('message', handleMessage);
+      popup?.close();
+    };
+
+    window.addEventListener('message', handleMessage);
+  };
+
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: async (response) => {
+      try {
+        const { access_token } = response;
+        const data = await axios.get(
+          'https://www.googleapis.com/oauth2/v3/userinfo',
+          {
+            headers: {
+              Authorization: `Bearer ${access_token}`,
+            },
+          }
+        );
+        if (data) {
+          loginAction({
+            token: access_token,
+            tokenType: 'Bearer',
+            sso_type: 'google',
+          });
+        }
+      } catch (error) {
+        console.log(error);
+        setError('Something went wrong. Please contact support.');
+      }
+    },
+  });
 
   const onSubmit = (data) => {
     loginAction(data);
@@ -123,18 +192,25 @@ const UserLogin = () => {
               <span className="txt">Or</span>
             </div>
             <div className="sco-wrp">
-              <a href="#" className="soc-link">
+              <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
                 <img src="/img/soc-1.svg" alt="" />
-              </a>
-              <a href="#" className="soc-link">
+              </NavLink>
+              <NavLink
+                to=""
+                className="soc-link"
+                onClick={() => {
+                  if (isFacebookSdkLoaded) facebookLogin();
+                }}
+                disabled={!isFacebookSdkLoaded}
+              >
                 <img src="/img/soc-2.svg" alt="" />
-              </a>
+              </NavLink>
               <a href="#" className="soc-link">
                 <img src="/img/soc-3.svg" alt="" />
               </a>
-              <a href="#" className="soc-link">
+              <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
                 <img src="/img/soc-4.svg" alt="" />
-              </a>
+              </NavLink>
             </div>
           </form>
         </div>
