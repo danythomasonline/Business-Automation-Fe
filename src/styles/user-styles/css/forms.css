@@ -19,6 +19,12 @@
   border-color: rgba(0, 0, 0, 0.0588235294);
   background-color: rgba(255, 255, 255, 0.0392156863);
   color: #727171;
+  font-size: 14px;
+}
+@media (max-width: 1199px) {
+  .form-control {
+    font-size: 13px;
+  }
 }
 
 .form-check {
@@ -42,4 +48,58 @@
   color: #727171;
   font-size: 16px;
   margin-left: 8px;
+}
+@media (max-width: 1679px) {
+  .form-check .form-check-label {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1199px) {
+  .form-check .form-check-label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 579px) {
+  .form-check .form-check-label {
+    font-size: 13px;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+@media (max-width: 1679px) {
+  .form-group {
+    margin-bottom: 17px;
+  }
+}
+
+.form-label {
+  font-size: 16px;
+  color: #727171;
+}
+@media (max-width: 1679px) {
+  .form-label {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1199px) {
+  .form-label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 991px) {
+  .form-label {
+    font-size: 13px;
+  }
+}
+.form-label.req {
+  position: relative;
+}
+.form-label.req::after {
+  content: "*";
+  color: red;
+  display: inline-block;
+  font-size: 16px;
+  transform: translateY(-3px);
 }

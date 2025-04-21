@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+.create-web-wrp {
+  background-color: #ffffff;
+  padding: 73px 73px 63px;
+  border-radius: 26px;
+}
+@media (max-width: 1679px) {
+  .create-web-wrp {
+    padding: 60px 60px 53px;
+  }
+}
+@media (max-width: 1441px) {
+  .create-web-wrp {
+    padding: 50px 50px 43px;
+  }
+}
+@media (max-width: 767px) {
+  .create-web-wrp {
+    padding: 30px;
+  }
+}
+@media (max-width: 479px) {
+  .create-web-wrp {
+    padding: 25px 20px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-item {
+  background-color: #f8f8f7;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.0588235294);
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button {
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 23px 0;
+  margin: 0 36px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  color: #000000;
+  width: calc(100% - 72px);
+}
+@media (max-width: 1679px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button {
+    padding: 15px 0;
+    margin: 0 25px;
+  }
+}
+@media (max-width: 1481px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 767px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button {
+    width: calc(100% - 30px);
+    margin: 0 0 0 20px;
+  }
+}
+@media (max-width: 479px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button {
+    flex-direction: column;
+    padding: 10px;
+    margin: 0;
+    width: 100%;
+    gap: 10px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button::after {
+  background-image: url(../img/minus-icon.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px;
+  background-color: #f2f2f2;
+  width: 29px;
+  height: 29px;
+  border-radius: 29px;
+}
+@media (max-width: 767px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button::after {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-width: 479px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button::after {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button:not(.collapsed) {
+  background-color: transparent;
+  color: #000000;
+  border-bottom: 1px solid #e6e6e6;
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button:not(.collapsed)::after {
+  background-image: url(../img/close-collapse-icon.svg);
+  background-size: 10px;
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button .brand-icon {
+  display: inline-block;
+  max-width: 143px;
+  width: 100%;
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button .brand-icon {
+    max-width: 100px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button .brand-icon img {
+  max-width: 100%;
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button .brand-icon img {
+    height: 100%;
+    max-height: 40px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-button .txt {
+  display: inline-block;
+  margin-left: 83px;
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button .txt {
+    margin-left: 50px;
+  }
+}
+@media (max-width: 767px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button .txt {
+    margin-left: 30px;
+  }
+}
+@media (max-width: 479px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-button .txt {
+    margin: 0;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .accordion-body {
+  padding: 20px 36px;
+}
+@media (max-width: 1679px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-body {
+    padding: 15px 25px;
+  }
+}
+@media (max-width: 767px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .accordion-body {
+    padding: 15px 20px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .soc-listings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .soc-listings {
+    row-gap: 10px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 41px;
+  border-radius: 20px;
+  padding: 6px;
+  font-size: 16px;
+  color: #000;
+  margin-right: 16px;
+  background-color: #fff;
+  width: 185px;
+  border: 1px solid #f3f3f3;
+  cursor: pointer;
+}
+@media (max-width: 1679px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list {
+    font-size: 12px;
+    width: 165px;
+  }
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list {
+    width: 145px;
+    margin-right: 10px;
+  }
+}
+@media (max-width: 479px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list {
+    width: 100%;
+    margin: 0;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list .icon {
+  width: 29px;
+  margin-right: 16px;
+  display: inline-block;
+}
+@media (max-width: 991px) {
+  .create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list .icon {
+    width: 20px;
+    margin-right: 10px;
+  }
+}
+.create-web-wrp .connect-app-list-wrp .accordion .soc-listings .list .icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.soc-loader-wrp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+.soc-loader-wrp .soc-cont {
+  display: flex;
+  flex-direction: column;
+  max-width: 1023px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/*# sourceMappingURL=connected-apps.css.map */

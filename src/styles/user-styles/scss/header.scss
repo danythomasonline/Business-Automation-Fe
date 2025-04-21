@@ -1,2 +1,217 @@
 @import "partials";
+.header{
+    .navbar{
+    padding: 19px 0;
+    background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+    .navbar-toggler{
+        border: 0;
+        @media ($sm-991){
+            order: 2;
+            margin-left: 15px;
+        }
+    }
+    .navbar-collapse{
+        @media ($sm-991){
+            order: 3;
+        }
+    }
+    .nav-link {
+        font-size: 19px;
+        color: $white;
+        margin: 0 25px;
+        padding:0;
+        @media ($sm-1679){
+            margin: 0 20px;
+            font-size: 17px;
+        }
+        @media ($sm-1441){
+            margin: 0 16px;
+            font-size: 16px;
+        }
+        @media ($sm-1199){
+            margin: 0 12px;
+            font-size: 15px;
+        }
+        @media ($sm-991){
+            margin: 5px 0px;
+            font-size: 14px;
+        }
+    }
+    .navbar-brand{
+        img{
+            max-width: 180px;
+            @media ($sm-1679){
+                max-width: 150px;
+            }
+            @media ($sm-1441){
+                max-width: 120px;
+            }
+        }
+    }
+    }
+    .profile-blk{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 25px;
+        @media ($sm-991){
+            order: 1;
+            margin-left: auto;
+        }
+        .profile-pic{
+            width: 58px;
+            height: 58px;
+            border-radius: 58px;
+            margin-right: 16px;
+            @media ($sm-1679){
+                width: 50px;
+                height: 50px;
+                border-radius: 50px;
+                margin-right: 12px;
+            }
+            @media ($sm-1441){
+                width: 40px;
+                height: 40px;
+                border-radius: 40px;
+            }
+            @media ($sm-1199){
+                width: 35px;
+                height: 35px;
+                border-radius: 35px;
+                margin-right: 10px;
+            }
+            @media ($sm-991){
+                width: 30px;
+                height: 30px;
+                border-radius: 30px;
+            }
+            @media ($sm-479){
+                margin-right: 0;
+            }
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+        }
+        .profile-cont{
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            .dtl-wrp{
+                display: flex;
+                flex-direction: column;
+                text-decoration: none;
+                color: #fff;
+                &.dropdown-toggle{
+                    &::after{
+                        position: absolute;
+                        right: -20px;
+                        top: 20px;
+                        border: none;
+                        background: url(../img/toggle-dwn-arrow.svg) no-repeat center;
+                        background-size: contain;
+                        width: 12px;
+                        height: 8px;
+                        @media ($sm-479){
+                            top: -5px;
+                        }
+                    }
+                }
+            }
+            .usr-title{
+                font-size: 16px;
+                color: $white;
+                @media ($sm-1679){
+                    font-size: 15px;
+                }
+                @media ($sm-1199){
+                    font-size: 14px;
+                }
+                @media ($sm-767){
+                    font-size: 13px;
+                }
+                @media ($sm-479){
+                    display: none;
+                }
+            }
+            .usr-desig{
+                font-weight: 300;
+                font-size: 13px;
+                color: $white;
+                @media ($sm-1199){
+                    font-size: 12px;
+                }
+                @media ($sm-479){
+                    display: none;
+                }
+            }
+            .dropdown-menu{
+                right: -25px;
+                left: auto;
+                min-width: 190px;
+                @media ($sm-479){
+                    top: 20px;
+                }
+                .dropdown-item{
+                    color: $contentColor;
+                    font-weight: 300;
+                }
+            }
+        }
+
+    }
+    // toggle navbar
+    .navbar-toggler{
+        padding: 0;
+        &:focus{
+            box-shadow: none;
+            outline: none;
+            border: 0;
+        }
+    }
+    .navbar-toggler span {
+        display: block;
+        background-color: $white;
+        height: 3px;
+        width: 25px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        position: relative;
+        left: 0;
+        opacity: 1;
+        transition: all 0.35s ease-out;
+        transform-origin: center left;
+      }
+      .navbar-toggler span:nth-child(1) {
+        transform: translate(0%, 0%) rotate(0deg);
+      }
+      
+      .navbar-toggler span:nth-child(2) {
+        opacity: 1;
+      }
+      
+      .navbar-toggler span:nth-child(3) {
+        transform: translate(0%, 0%) rotate(0deg);
+      }
+      
+      .navbar-toggler span:nth-child(1) {
+        margin-top: 0.3em;
+      }
+      
+      .navbar-toggler:not(.collapsed) span:nth-child(1) {
+        transform: translate(15%, -33%) rotate(45deg);
+      }
+      
+      .navbar-toggler:not(.collapsed) span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .navbar-toggler:not(.collapsed) span:nth-child(3) {
+        transform: translate(15%, 33%) rotate(-45deg);
+      }
+
+      // toggle navbar
+}
 

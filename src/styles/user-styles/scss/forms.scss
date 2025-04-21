@@ -3,6 +3,10 @@
     border-color: $formBorder;
     background-color: $formBg;
     color: $formColor;
+    font-size: 14px;
+    @media ($sm-1199){
+        font-size: 13px;
+    }
 }
 .form-check{
     display: flex;
@@ -24,5 +28,44 @@
         color: $contentColor;
         font-size: 16px;
         margin-left: 8px;
+        @media ($sm-1679){
+            font-size: 15px;
+        }
+        @media ($sm-1199){
+            font-size: 14px;
+        }
+        @media ($sm-579){
+            font-size: 13px;
+        }
+    }
+}
+.form-group{
+    margin-bottom: 20px;
+    @media ($sm-1679){
+        margin-bottom: 17px;
+    }
+}
+.form-label{
+    font-size: 16px;
+    color: $contentColor;
+    @media ($sm-1679){
+        font-size: 15px;
+    }
+    @media ($sm-1199){
+        font-size: 14px;
+    }
+    @media ($sm-991){
+        font-size: 13px;
+    }
+    &.req{
+        position: relative;
+        &::after{
+            content: "*";
+            color: red;
+            display: inline-block;
+            font-size: 16px;
+            transform: translateY(-3px);
+
+        }
     }
 }

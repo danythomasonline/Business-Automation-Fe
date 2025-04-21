@@ -15,7 +15,11 @@ const loginStore = create((set) => ({
       const response = await axiosGateway.post('/auth/login', loginData);
       setSuccess('Login successful');
       if (response?.status === 200)
-        set({ loginData: response.data, loginLoading: false });
+        set({
+          loginData: response.data,
+          loginLoading: false,
+          isLoggedIn: true,
+        });
       else setError('Invalid email or password');
     } catch (err) {
       setError('Invalid email or password');

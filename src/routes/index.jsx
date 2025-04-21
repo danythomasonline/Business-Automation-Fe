@@ -3,6 +3,8 @@ import App from '../App';
 import AdminLogin from '../components/AdminLogin';
 import UserLogin from '../components/UserLogin';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import PublicRoutes from './PrivateRoutes';
+import LandingPage from '../components/LandingPage';
 
 export const router = createBrowserRouter([
   {
@@ -10,20 +12,21 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: '/login/admin',
-        element: (
-          <GoogleOAuthProvider clientId="896196434330-n3p2udust3f94b2riamrkchv1tojq5ip.apps.googleusercontent.com">
-            <AdminLogin />
-          </GoogleOAuthProvider>
-        ),
-      },
-      {
-        path: '/login',
-        element: (
-          <GoogleOAuthProvider clientId="896196434330-n3p2udust3f94b2riamrkchv1tojq5ip.apps.googleusercontent.com">
-            <UserLogin />
-          </GoogleOAuthProvider>
-        ),
+        element: <PublicRoutes />,
+        children: [
+          {
+            path: '/',
+            element: <LandingPage />,
+          },
+          {
+            path: '/login/admin',
+            element: <AdminLogin />,
+          },
+          {
+            path: '/login',
+            element: <UserLogin />,
+          },
+        ],
       },
     ],
   },

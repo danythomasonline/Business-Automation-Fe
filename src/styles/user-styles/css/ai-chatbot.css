@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+/*** all Mobile Screen (iphone 6,7,8) ***/
+/*** mobile Landscape Size ***/
+/*** medium devices (tablets, less than 992px) ***/
+/*** iPad in landscape ***/
+/**** smaller than desktop 1200 (devices and browsers) ***/
+/*** laptop with MDPI (medium density per inch) resolution ***/
+/*** laptop with HiDPI (High Dots Per Inch) resolution ***/
+/*** WSXGA (Wide Super Extended Graphics Array) resolution ***/
+.ai-chatbot-wrp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-left: -6.5px;
+  margin-right: -6.5px;
+}
+.ai-chatbot-wrp .blks {
+  border: 0.81px solid #EDEDED;
+  background-color: #fff;
+  border-radius: 15px 15px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  flex: 0 0 calc(33.3333333333% - 13px);
+  max-width: calc(33.3333333333% - 13px);
+  align-items: stretch;
+  margin: 6.5px 6.5px;
+  transition: all 0.3s ease;
+}
+.ai-chatbot-wrp .blks:hover {
+  cursor: pointer;
+  background: linear-gradient(#f8f8f7, #f8f8f7) padding-box, linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%) border-box;
+  border: 1.17px solid transparent;
+  border-radius: 15px 15px 22px 22px;
+}
+.ai-chatbot-wrp .blks .blk-top {
+  padding: 30px 30px 10px;
+  border-radius: 15px 15px 0 0;
+  position: relative;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .btn-transparent {
+  padding: 0;
+  background-color: transparent;
+  width: 27px;
+  height: 27px;
+  border-radius: 27px;
+  box-shadow: none;
+  border: none;
+  outline: none;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .btn-transparent img {
+  max-width: 69px;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .dropdown-menu {
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.0784313725);
+  border: none;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .dropdown-menu .dropdown-item {
+  color: #003171;
+  font-weight: 300;
+  font-size: 13px;
+  border-bottom: 0.82px solid rgba(238, 238, 238, 0.4392156863);
+  padding: 7px 10px;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .dropdown-menu .dropdown-item:last-child {
+  border-bottom: none;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .dropdown-menu .dropdown-item .icon {
+  margin-right: 10px;
+  display: inline-block;
+}
+.ai-chatbot-wrp .blks .blk-top .option-draw .dropdown-menu .dropdown-item .icon img {
+  max-width: 20px;
+}
+.ai-chatbot-wrp .blks .blk-top img {
+  max-width: 100%;
+  max-height: 143px;
+}
+.ai-chatbot-wrp .blks .blk-cont {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+.ai-chatbot-wrp .blks .blk-cont .box-title {
+  margin-bottom: 5px;
+  color: #121212;
+  font-size: 16px;
+  line-height: 26px;
+}
+.ai-chatbot-wrp .blks .blk-cont .box-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: #727171;
+}
+.ai-chatbot-wrp .blks .blk-cont .btn-secondary {
+  background-color: transparent;
+  border: 1.17px solid #EDEDE9;
+  height: 43px;
+  font-weight: 400;
+  font-size: 15px;
+  color: #121212;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  margin-top: 26px;
+  border-radius: 8px;
+  transition: fade 0.3s linear;
+}
+.ai-chatbot-wrp .blks .blk-cont .btn-secondary:hover {
+  background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+  color: #fff;
+}

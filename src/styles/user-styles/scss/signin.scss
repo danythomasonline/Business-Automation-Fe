@@ -22,10 +22,21 @@
         @media ($sm-1441){
             padding: 40px 20px 25px;
         }
+        @media ($sm-1199){
+            padding: 30px 20px 25px;
+        }
+        @media ($sm-991){
+            max-width: 700px;
+        }
+        @media ($sm-767){
+            max-width: 580px;
+            padding: 20px 20px 20px;
+        }
+        @media ($sm-579){
+            max-width: 90%;
+        }
         .inner-container{
-            max-width: 548px;
             padding: 0 20px;
-            margin: 0 auto;
             overflow-y: auto;
             @media (max-width:1750px){
                 height: calc(100vh - 250px);
@@ -36,6 +47,14 @@
             @media ($sm-1441){
                 height: calc(100vh - 180px);
             }
+            @media ($sm-767){
+                padding: 0;
+                height: auto;
+            }
+            .content-in-wrp{
+                max-width: 548px;
+                margin: 0 auto;
+            }
             .title-sec{
                 color: $titleColor;
                 font-weight: 500;
@@ -43,12 +62,46 @@
                 line-height: 42px;
                 margin-bottom: 13px;
                 text-align: center;
+                @media ($sm-1679){
+                    font-size: 30px;
+                    line-height: 40px;
+                    margin-bottom: 10px;
+                }
+                @media ($sm-1441){
+                    font-size:28px;
+                    line-height: 38px;
+                }
+                @media ($sm-1199){
+                    font-size:26px;
+                    line-height: 34px;
+                }
+                @media ($sm-991){
+                    font-size:24px;
+                    line-height: 30px;
+                }
+                @media ($sm-579){
+                    font-size:22px;
+                    line-height: 28px;
+                }
             }
             .desc-sec{
                 color: $contentColor;
                 font-size: 14px;
                 line-height: 23px;
                 text-align: center;
+                br{
+                    @media ($sm-767){
+                        display: none;
+                    }
+                }
+                @media ($sm-1679){
+                    font-size: 13px;
+                    line-height: 22px;
+                }
+                @media ($sm-579){
+                    font-size: 12px;
+                    line-height: 18px;
+                }
             }
             .form-wrp{
                 display: flex;
@@ -62,6 +115,15 @@
                     }
                     @media ($sm-1441){
                         margin: 35px 0 30px;
+                    }
+                    @media ($sm-1199){
+                        margin: 30px 0 25px;
+                    }
+                    @media ($sm-991){
+                        margin: 25px 0 20px;
+                    }
+                    @media ($sm-579){
+                        margin: 15px 0;
                     }
                     .input-area{
                         display: flex;
@@ -85,8 +147,26 @@
                                 @media ($sm-1679){
                                     padding: 15px 20px;
                                 }
+                                @media ($sm-1199){
+                                    padding: 15px;
+                                }
+                                @media ($sm-579){
+                                    padding: 10px;
+                                }
                                 img{
                                     max-width: 20px;
+                                    @media ($sm-1679){
+                                        max-width: 18px;
+                                    }
+                                    @media ($sm-1199){
+                                        max-width: 16px;
+                                    }
+                                    @media ($sm-991){
+                                        max-width: 15px;
+                                    }
+                                    @media ($sm-767){
+                                        max-width: 14px;
+                                    }
                                 }
                             }
                             .form-contrl{
@@ -96,10 +176,21 @@
                                 box-shadow: none;
                                 outline: none;
                                 @media ($sm-1679){
-                                    height: 45px;
+                                    height: 50px;
+                                    font-size: 15px;
                                 }
                                 @media ($sm-1441){
+                                    height: 45px;
+                                }
+                                @media ($sm-1199){
                                     height: 40px;
+                                    font-size: 14px;
+                                }
+                                @media ($sm-991){
+                                    height: 38px;
+                                }
+                                @media ($sm-767){
+                                    font-size: 13px;
                                 }
                                 &:focus{
                                     outline: none;
@@ -129,6 +220,12 @@
                             @media ($sm-1441){
                                 font-size: 15px;
                             }
+                            @media ($sm-1199){
+                                font-size: 14px;
+                            }
+                            @media ($sm-767){
+                                font-size: 13px;
+                            }
                         }
                     }
                     .form-control{
@@ -145,8 +242,19 @@
                         height: 53px;
                         padding: 16px 20px;
                         @media ($sm-1679){
-                            height: 45px;
-                            padding: 10px 20px;
+                            height: 48px;
+                        }
+                        @media ($sm-1441){
+                            height: 44px;
+                        }
+                        @media ($sm-1199){
+                            height: 40px;
+                        }
+                        @media ($sm-991){
+                            height: 38px;
+                        }
+                        @media ($sm-579){
+                            height: 34px;
                         }
                     }
 
@@ -161,9 +269,21 @@
                     font-weight: 400;
                     @media ($sm-1679){
                         margin: 20px 0;
+                        font-size: 15px;
                     }
                     @media ($sm-1441){
                         margin: 15px 0;
+                    }
+                    @media ($sm-1199){
+                        font-size: 14px;
+                    }
+                    @media ($sm-767){
+                        font-size: 13px;
+                        margin: 10px 0;
+                    }
+                    .link{
+                        margin-left: 5px;
+                        display: inline-block;
                     }
                 }
                 .or-blk{
@@ -194,16 +314,37 @@
                     @media ($sm-1441){
                         margin-top: 15px;
                     }
+                    @media ($sm-767){
+                        margin-top: 10px;
+                    }
                     .soc-link{
                         margin: 0 39px;
                         @media ($sm-1679){
-                            margin: 0 34px;
+                            margin: 0 30px;
                         }
                         @media ($sm-1441){
-                            margin: 0 30px;
+                            margin: 0 25px;
+                        }
+                        @media ($sm-1199){
+                            margin: 0 20px;
+                        }
+                        @media ($sm-991){
+                            margin: 0 15px;
+                        }
+                        @media ($sm-579){
+                            margin: 0 10px;
                         }
                         img{
                             max-width: 27px;
+                            @media ($sm-1679){
+                                max-width: 24px;
+                            }
+                            @media ($sm-1441){
+                                max-width: 22px;
+                            }
+                            @media ($sm-1199){
+                                max-width: 20px;
+                            }
                         }
                     }
                 }
@@ -220,6 +361,17 @@
             @media ($sm-1199){
                 margin-top: 25px;
             }
+            @media ($sm-991){
+                margin-top: 20px;
+            }
+            @media ($sm-479){
+                margin-top: 20px;
+            }
+            @media (max-width:360px){
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
             .privacy{
                 color: $contentColor;
                 font-size: 13px;
@@ -234,13 +386,41 @@
             @media ($sm-1441){
                 padding: 50px 0;
             }
+            @media ($sm-1199){
+                padding: 40px 0;
+            }
+            @media ($sm-991){
+                padding: 30px 0;
+            }
+            @media ($sm-767){
+                padding: 20px 0;
+            }
             .inner-container{
                 height: auto;
+                @media ($sm-579){
+                    padding: 0px 20px;
+                }
+                .content-in-wrp{
+                    max-width: 508px;
+                    margin: 0 auto;
+                }
                 .otp-wrp{
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     margin-top: 40px;
+                    @media ($sm-1679){
+                        margin-top: 35px;
+                    }
+                    @media ($sm-1441){
+                        margin-top: 30px;
+                    }
+                    @media ($sm-1199){
+                        margin-top: 25px;
+                    }
+                    @media ($sm-579){
+                        margin-top: 20px;
+                    }
                     .otp-inp{
                         width: 77px;
                         height: 73px;
@@ -266,6 +446,21 @@
                             height: 60px;
                             font-size: 22px;
                         }
+                        @media ($sm-1199){
+                            width:50px;
+                            height: 50px;
+                            font-size: 20px;
+                        }
+                        @media ($sm-991){
+                            width:40px;
+                            height: 40px;
+                            font-size: 18px;
+                        }
+                        @media ($sm-579){
+                            width:30px;
+                            height: 30px;
+                            font-size: 16px;
+                        }
                         &.error{
                             border-color:red;
                             color: red;
@@ -274,6 +469,18 @@
                 }
                 .btn-wrp{
                     margin-top: 42px;
+                    @media ($sm-1679){
+                        margin-top: 35px;
+                    }
+                    @media ($sm-1441){
+                        margin-top: 30px;
+                    }
+                    @media ($sm-991){
+                        margin-top: 25px;
+                    }
+                    @media ($sm-579){
+                        margin-top: 20px;
+                    }
                 }
             }
         }

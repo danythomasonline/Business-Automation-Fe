@@ -1,0 +1,141 @@
+@import "partials";
+.bussiness-blks-wrp{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-left: -6.5px;
+    margin-right: -6.5px;
+    .blks{
+        border: 0.81px solid #EDEDED;
+        background-color: $white;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        flex: 0 0 calc((100% / 3) - 13px);
+        max-width: calc((100% /3) - 13px);
+        align-items: stretch;
+        margin: 6.5px 6.5px;
+        @media ($sm-991){
+            flex: 0 0 calc((100% / 2) - 10px);
+            max-width: calc((100% / 2) - 10px);
+            margin: 5px;
+        }
+        @media ($sm-579){
+            flex: 0 0 100%;
+            max-width: 100%;
+            margin: 5px 0;
+        }
+        .blk-top{
+            border-bottom: 1px solid #EDEDED;
+            padding: 20px 26px;
+            @media ($sm-1679){
+                padding: 20px;
+            }
+            @media ($sm-1199){
+                padding: 15px 20px;
+            }
+            @media ($sm-991){
+                padding: 15px;
+            }
+            &:not(.no-data){
+                img{
+                    height: 29px;
+                    @media ($sm-991){
+                        height: 24px;
+                    }
+                    @media ($sm-579){
+                        height: 20px;
+                    }
+                }
+            }
+            &.no-data{
+                padding: 6px;
+                .no-data-blk{
+                    background-color: #F8F8F7;
+                    border-radius: 7px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 9px;
+                    img{
+                        height: 40px;
+                        @media ($sm-1199){
+                            height: 29px;
+                        }
+                        @media ($sm-991){
+                            height: 24px;
+                        }
+                    }
+                }
+            }
+        }
+        .blk-cont{
+            padding: 30px 26px;
+            @media ($sm-1679){
+                padding: 25px 20px;
+            }
+            @media ($sm-1441){
+                padding: 20px;
+            }
+            @media ($sm-1199){
+                padding: 15px 20px;
+            }
+            @media ($sm-991){
+                padding: 15px;
+            }
+            .box-title{
+                margin-bottom: 8px;
+                @media ($sm-579){
+                    margin-bottom: 5px;
+                }
+            }
+            .box-desc{
+                font-size: 13px;
+                font-weight: 300;
+                @media ($sm-579){
+                    font-size: 12px;
+                }
+            }
+            .category-list{
+                display: flex;
+                flex-wrap: wrap;
+                font-size: 14px;
+                padding: 18px 0;
+                @media ($sm-1679){
+                    padding: 14px 0;
+                }
+                @media ($sm-1199){
+                    padding: 10px 0;
+                }
+                span{
+                    font-size: 14px;
+                    @media ($sm-1199){
+                        font-size: 13px;
+                    }
+                }
+                .list-label{
+                    margin-right: 8px;
+                }
+                .list-item{
+                    font-weight: 500;
+                    color: #000;
+                    margin: 0 8px;
+                }
+            }
+            .box-url{
+                background-color: #F2FBFF;
+                border-radius: 21px;
+                padding: 7px 13px;
+                color: $primaryColor;
+                font-size: 13px;
+                text-decoration: none;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                max-width: 400px;
+                word-wrap: break-word;
+            }
+        }
+    }
+}
