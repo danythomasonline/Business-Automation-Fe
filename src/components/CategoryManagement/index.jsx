@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import AddEditModal from './Models/addEditModal.jsx';
+import AddEditModal from './Models/AddEditModal.jsx';
 import categoryStore from '../../store/categoryReducer.js';
-import CommonTable from '../../Common/table.jsx';
-import CustomDeleteModal from '../../Common/customDeleteModal.jsx';
+import CommonTable from '../../Common/Table.jsx';
+import CustomDeleteModal from '../../Common/CustomDeleteModal.jsx';
+import CommonHeader from '../../Common/CommonHeader.jsx';
 
 export const CategoryIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+
   const {
     postCategory,
     isLoading,
@@ -18,15 +22,19 @@ export const CategoryIndex = () => {
     deleteCategory,
     patchCategory,
   } = categoryStore();
+
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 10,
     totalCount: 0,
+    sortBy: 'created_at',
+    sortOrder: 'DESC',
   });
 
   useEffect(() => {
-    getCategory(pagination);
-  }, [pagination.limit, pagination.page]);
+    getCategory({ ...pagination, search: searchQuery });
+  }, [pagination, searchQuery, statusFilter]);
+
   useEffect(() => {
     if (exitModal) {
       setShowDeleteModal(null);
@@ -38,6 +46,7 @@ export const CategoryIndex = () => {
       });
     }
   }, [exitModal]);
+
   useEffect(() => {
     const newTotal = categoryGetData?.total_count || 0;
     setPagination((prev) => {
@@ -55,13 +64,30 @@ export const CategoryIndex = () => {
   const handleDelete = () => {
     deleteCategory({ id: showDeleteModal?.id, data: { status: '0' } });
   };
+
   const renderName = ({ name }) => `${name}`;
+
   const CATEGORY_STATUS = {
     DELETED: '0',
     APPROVED: '1',
     PENDING: '2',
     BLOCKED: '3',
   };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setPagination({ ...pagination, page: 1 }); // Reset page on new search
+  };
+
+  const handleApplyFilter = () => {
+    setPagination({ ...pagination, page: 1 });
+  };
+
+  const handleClearFilter = () => {
+    setStatusFilter('');
+    setPagination({ ...pagination, page: 1 });
+  };
+
   const columns = [
     {
       name: 'Name',
@@ -72,8 +98,8 @@ export const CategoryIndex = () => {
       capitalizedText: true,
     },
     {
-      name: 'Category Created date',
-      selector: 'createdAt',
+      name: 'Created date',
+      selector: 'created_at',
       thclass: 'jd',
       sort: true,
       isDate: true,
@@ -87,14 +113,13 @@ export const CategoryIndex = () => {
         const statusName = Object.keys(CATEGORY_STATUS).find(
           (key) => CATEGORY_STATUS[key] === row.status.toString()
         );
-
         return (
           <button
             className={`btn btn-status ${
               statusName ? statusName.toLowerCase() : ''
             }`}
           >
-            {statusName ? statusName : 'Unknown'}
+            {statusName || 'Unknown'}
           </button>
         );
       },
@@ -141,26 +166,46 @@ export const CategoryIndex = () => {
       ),
     },
   ];
+
   return (
     <div className="page-body">
       <div className="prospect">
         <div className="container-fluid">
+          <CommonHeader
+            title="Category Management"
+            searchPlaceholder="Search Categories..."
+            onSearchChange={handleSearchChange}
+            onApplyFilter={handleApplyFilter}
+            onClearFilter={handleClearFilter}
+            onAddClick={() => setShowModal(true)}
+            addButtonLabel="Add Category"
+          />
+
           <CommonTable
             columns={columns}
             data={categoryGetData?.data}
             isLoading={isGetLoading}
             currentPage={pagination?.page}
             totalCount={pagination?.totalCount || 0}
+            onSorting={(sortBy) => {
+              setPagination({
+                ...pagination,
+                sortBy,
+                sortOrder: pagination?.sortOrder === 'DESC' ? 'ASC' : 'DESC',
+                page: 1,
+              });
+            }}
           />
-          {showModal ? (
+
+          {showModal && (
             <AddEditModal
               closeModal={() => setShowModal(false)}
               showModal={showModal}
               isEdit={showModal?.id || false}
             />
-          ) : null}
+          )}
 
-          {showDeleteModal ? (
+          {showDeleteModal && (
             <CustomDeleteModal
               showModal={showDeleteModal}
               closeModal={() => setShowDeleteModal(false)}
@@ -170,7 +215,7 @@ export const CategoryIndex = () => {
               )}?`}
               handleDelete={handleDelete}
             />
-          ) : null}
+          )}
         </div>
       </div>
     </div>

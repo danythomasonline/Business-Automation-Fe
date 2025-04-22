@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '../styles/admin-styles/css/table-common.css';
 import moment from 'moment';
-import CustomLoader from './customLoader';
+import CustomLoader from './CustomLoader';
 
 const CommonTable = ({
   data = [],
@@ -57,6 +57,10 @@ const CommonTable = ({
   };
   const totalPages = () => (tempCount ? Math.ceil(tempCount / limit) : 0);
   const dateFormat = (value) => moment(value).format('DD/MM/YYYY hh:mm A');
+  const handleSorting = (selector) => {
+    onSorting(selector);
+    setIsSortingOrPaginating(true);
+  };
   const renderPagination = () => {
     const onPrevClicked = () => {
       if (currentPage === 1) {
@@ -154,7 +158,6 @@ const CommonTable = ({
             </div>
           )} */}
             <div class="result-txt">
-              {' '}
               {`Show ${renderPageStart()} to ${renderPageEnd()} of ${tempCount} entries`}
             </div>
             <div class="page-totalCount">

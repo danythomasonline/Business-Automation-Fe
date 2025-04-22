@@ -1,5 +1,5 @@
 import React from 'react';
-import CommonSkeleton from './skeleton.jsx';
+import CommonSkeleton from './Skeleton.jsx';
 
 export default function CustomLoader({ columns, limit = 10 }) {
   return (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import CustomModal from '../../../Common/customModal';
+import CustomModal from '../../../Common/CustomModal';
 import categoryStore from '../../../store/categoryReducer';
 
 const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
