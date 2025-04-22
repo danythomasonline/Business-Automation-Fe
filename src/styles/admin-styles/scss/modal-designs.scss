@@ -96,7 +96,7 @@
     }
 
     &.create-modal{
-        max-width: 900px;
+        max-width: 500px;
         &.info-view{
             .inner-title{
                 font: normal normal 600 13px/23px Poppins;
@@ -172,6 +172,12 @@
         .row{
             // margin-left: 0;
             // margin-right: 0;
+        }
+    }
+    .lead-form{
+        .scroll-modal-wrp{
+            max-height: unset;
+            height: auto;
         }
     }
 
