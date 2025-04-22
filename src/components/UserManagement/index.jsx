@@ -162,7 +162,7 @@ export const UserIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
-          <Tooltip className="tooltip-action" id="edit" />
+          {/* <Tooltip className="tooltip-action" id="edit" />
           <button
             className="btn btn-action edit"
             onClick={() => {
@@ -173,7 +173,7 @@ export const UserIndex = () => {
             data-tooltip-content="Edit User"
           >
             <img src="img/edit.svg" alt="edit" />
-          </button>
+          </button> */}
 
           <Tooltip className="tooltip-action" id="block" />
           <div

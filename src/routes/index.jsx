@@ -7,6 +7,8 @@ import PublicRoutes from './PublicRoutes';
 import LandingPage from '../components/LandingPage';
 import { CategoryIndex } from '../components/CategoryManagement';
 import UserIndex from '../components/UserManagement';
+import AdminLayout from '../components/Layout/AdminLayout';
+import Dashboard from '../components/Dashboard';
 
 export const router = createBrowserRouter([
   {
@@ -34,10 +36,14 @@ export const router = createBrowserRouter([
         element: <PrivateRoute />,
         children: [
           {
-            // element: <Layout />,
+            element: <AdminLayout />,
             children: [
               {
-                path: '/category',
+                path: '/dashboard',
+                element: <Dashboard />,
+              },
+              {
+                path: '/category-management',
                 element: <CategoryIndex />,
               },
               {
