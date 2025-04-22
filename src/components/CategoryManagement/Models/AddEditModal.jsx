@@ -82,7 +82,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = true }) => {
                     Name <span className="star">*</span>
                   </label>
                 </div>
-              {true && (
+              {isEdit && (
                   <div className="form-floating floating-label-select desig-inp react-select-wrapper">
                     <Select
                       id="floatingStatus"

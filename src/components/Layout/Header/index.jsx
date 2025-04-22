@@ -1,7 +1,9 @@
 import React from 'react';
 import { Dropdown } from 'react-bootstrap';
+import loginStore from '../../../store/loginReducer';
 
 const Header = () => {
+  const { logOutAction } = loginStore();
   return (
     <div className="dashboard-header">
       <header className="dashboard-header">
@@ -108,7 +110,13 @@ const Header = () => {
                       <Dropdown.Divider />
                     </li>
                     <li className="mob-only-items">
-                      <Dropdown.Item as="a" href="#">
+                      <Dropdown.Item
+                        as="a"
+                        href="#"
+                        onClick={() => {
+                          logOutAction();
+                        }}
+                      >
                         <span className="ico">
                           <img src="img/Sign_out.svg" alt="Privacy" />
                         </span>
