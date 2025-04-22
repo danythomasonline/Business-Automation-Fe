@@ -10,7 +10,7 @@ function PublicRoutes() {
     <Suspense fallback={<div />}>
       <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
         {isLoggedIn ? (
-          <Navigate to="/dashboard" />
+          <Navigate to="/category" />
         ) : (
           <div className="outer">
             <Outlet />

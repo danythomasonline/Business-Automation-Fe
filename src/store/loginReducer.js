@@ -1,9 +1,11 @@
 import { create } from 'zustand';
 import axiosGateway from '../config/serviceConfig';
 import toastStore from './toastReducer';
+import { getAuthData, setItem } from '../helpers/localStorage';
 
+const { isLoggedIn } = getAuthData();
 const loginStore = create((set) => ({
-  isLoggedIn: false,
+  isLoggedIn,
   loginData: null,
   loginLoading: false,
   loginError: null,
@@ -14,13 +16,16 @@ const loginStore = create((set) => ({
     try {
       const response = await axiosGateway.post('/auth/login', loginData);
       setSuccess('Login successful');
-      if (response?.status === 200)
+      if (response?.status === 200) {
+        const authData = response.data?.data;
+        setItem('accessToken', authData?.accessToken);
+        setItem('authData', JSON.stringify(authData));
         set({
           loginData: response.data,
           loginLoading: false,
           isLoggedIn: true,
         });
-      else setError('Invalid email or password');
+      } else setError('Invalid email or password');
     } catch (err) {
       setError('Invalid email or password');
       set({ loginError: err.message, loginLoading: false });
