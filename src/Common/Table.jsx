@@ -1,6 +1,6 @@
+import moment from 'moment';
 import React, { useEffect, useRef, useState } from 'react';
 import '../styles/admin-styles/css/table-common.css';
-import moment from 'moment';
 import CustomLoader from './CustomLoader';
 
 const CommonTable = ({
@@ -333,13 +333,13 @@ const CommonTable = ({
                       };
 
                       const commonProps = {
-                        onClick: handleClick,
-                        style: {
-                          cursor: !disableViewClick && onView ? 'pointer' : '',
-                        },
-                        className: `${colClassName} ${
-                          !disableViewClick && onView ? 'cursor-pointer' : ''
-                        } ${capitalizedText ? 'text-capitalize' : ''}`,
+                          onClick: handleClick,
+                          style: {
+                              cursor: !disableViewClick && onView ? 'pointer' : '',
+                          },
+                          className: `${contentClass} ${colClassName} ${
+                              !disableViewClick && onView ? 'cursor-pointer' : ''
+                          } ${capitalizedText ? 'text-capitalize' : ''}`,
                       };
 
                       let content = null;
@@ -347,7 +347,7 @@ const CommonTable = ({
                       if (cell) {
                         // If a custom cell function is provided, use it
                         content = (
-                          <td {...commonProps} className={contentClass}>
+                          <td {...commonProps}>
                             {cell({ row, selector, ...rest }) ?? '-'}
                           </td>
                         );
@@ -373,7 +373,7 @@ const CommonTable = ({
                         }
 
                         content = (
-                          <td {...commonProps} className={contentClass}>
+                          <td {...commonProps}>
                             {content}
                           </td>
                         );

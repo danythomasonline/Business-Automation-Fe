@@ -1,11 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom';
 import App from '../App';
 import AdminLogin from '../components/AdminLogin';
+import { CategoryIndex } from '../components/CategoryManagement';
+import LandingPage from '../components/LandingPage';
+import SubCategory from '../components/SubCategory';
 import UserLogin from '../components/UserLogin';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
-import LandingPage from '../components/LandingPage';
-import { CategoryIndex } from '../components/CategoryManagement';
 
 export const router = createBrowserRouter([
   {
@@ -39,6 +40,10 @@ export const router = createBrowserRouter([
                 path: '/category',
                 element: <CategoryIndex />,
               },
+              {
+                path: '/sub-category',
+                element: <SubCategory />
+              }
             ],
           },
         ],
