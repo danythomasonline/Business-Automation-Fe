@@ -69,7 +69,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
         <div className="scroll-modal-wrp">
           <div className="mb-lg-3 mb-sm-0 container-fluid">
             <div className="row">
-              <div className="col-md-6">
+              <div className="col-md-12">
                 <div className="form-floating desig-inp">
                   <input
                     isEdit="text"
