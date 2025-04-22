@@ -61,7 +61,7 @@ const Sidemenu = () => {
         </ul>
       </div>
       <div className="side-btm">
-        <img src="img/sidenav-btm-img.png" alt="side nav btm img" />
+        <img src="img/sidenav-btm-bg.png" alt="side nav btm img" />
       </div>
     </div>
   );

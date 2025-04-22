@@ -84,7 +84,7 @@ const Header = () => {
                       <span className="user-position">Oceanwoods</span>
                     </div>
                   </Dropdown.Toggle>
-                  <Dropdown.Menu as="ul">
+                  <Dropdown.Menu as="ul" renderOnMount>
                     <li>
                       <Dropdown.Item as="a" href="#">
                         <span className="img">
