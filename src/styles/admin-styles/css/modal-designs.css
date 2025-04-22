@@ -108,7 +108,7 @@
   margin-right: 10px;
 }
 .modal-dialog.create-modal {
-  max-width: 900px;
+  max-width: 500px;
 }
 .modal-dialog.create-modal.info-view .inner-title {
   font: normal normal 600 13px/23px Poppins;

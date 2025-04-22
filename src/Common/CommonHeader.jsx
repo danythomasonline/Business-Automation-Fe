@@ -50,19 +50,21 @@ const CommonHeader = ({
                 </div>
               </div>
 
-              <div className="create-btn mx-2">
-                <button
-                  className="btn-common green-btn"
-                  type="button"
-                  data-bs-toggle="modal"
-                  onClick={onAddClick}
-                >
-                  <span className="icon">
-                    <img src="img/create.svg" alt="Create Icon" />
-                  </span>
-                  <span>{addButtonLabel}</span>
-                </button>
-              </div>
+              {onAddClick && (
+                <div className="create-btn mx-2">
+                  <button
+                    className="btn-common green-btn"
+                    type="button"
+                    data-bs-toggle="modal"
+                    onClick={onAddClick}
+                  >
+                    <span className="icon">
+                      <img src="img/create.svg" alt="Create Icon" />
+                    </span>
+                    <span>{addButtonLabel}</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

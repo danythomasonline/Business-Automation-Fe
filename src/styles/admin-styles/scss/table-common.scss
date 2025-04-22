@@ -642,6 +642,11 @@ line-height: 22px;
                 color: #dcc425;
                 border-color: #dcc425;
             }
+            &.rehected{
+                background-color: rgb(255, 191, 191);
+                color: #f42b2b;
+                border-color: #f42b2b;
+            }
             &.blocked{
                 background-color: rgb(255, 191, 191);
                 color: #f42b2b;
