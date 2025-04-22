@@ -3,7 +3,7 @@ import CustomModal from '../../../Common/CustomModal';
 import categoryStore from '../../../store/categoryReducer';
 import Select from 'react-select';
 
-const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
+const AddEditModal = ({ closeModal, showModal = false, isEdit = true }) => {
   const { isLoading, categoryDetail, postCategory, patchCategory } =
     categoryStore();
 
@@ -82,9 +82,8 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                     Name <span className="star">*</span>
                   </label>
                 </div>
-              {isEdit && (
-                <div className="col-md-6">
-                  <div className="form-floating desig-inp react-select-wrapper">
+              {true && (
+                  <div className="form-floating floating-label-select desig-inp react-select-wrapper">
                     <Select
                       id="floatingStatus"
                       name="status"
@@ -97,14 +96,14 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                           target: { name: 'status', value: selected.value },
                         })
                       }
+                      className='react-select'
                       classNamePrefix="react-select"
                       isSearchable={false}
                     />
-                    <label htmlFor="floatingStatus">
+                    <label className='floating' htmlFor="floatingStatus">
                       Status <span className="star">*</span>
                     </label>
                   </div>
-                </div>
               )}
         </div>
         <div className="two-btn">

@@ -30,6 +30,10 @@ export const router = createBrowserRouter([
             path: '/login',
             element: <UserLogin />,
           },
+          {
+            path: '/category-management',
+            element: <CategoryIndex />,
+          },
         ],
       },
       {
@@ -41,10 +45,6 @@ export const router = createBrowserRouter([
               {
                 path: '/dashboard',
                 element: <Dashboard />,
-              },
-              {
-                path: '/category-management',
-                element: <CategoryIndex />,
               },
               {
                 path: '/user-management',
