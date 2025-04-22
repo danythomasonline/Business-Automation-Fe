@@ -46,12 +46,12 @@ $primary-font:"Poppins", sans-serif;
    @media($sm-1679){
     padding: 40px;
    }
-  //  @media($sm-1481){
-  //   padding: 30px;
-  //  }
-  //  @media($sm-991){
-  //   padding: 25px;
-  //  }
+   @media($sm-1481){
+    padding: 30px;
+   }
+   @media($sm-991){
+    padding: 25px;
+   }
    .modal-header{
     // padding-left: 0px;
     // padding-right: 0px;

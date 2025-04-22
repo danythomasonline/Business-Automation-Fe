@@ -67,9 +67,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     <div className="lead-form">
       <form onSubmit={handleSubmit}>
         <div className="scroll-modal-wrp">
-          <div className="mb-lg-3 mb-sm-0 container-fluid">
-            <div className="row">
-              <div className="col-md-12">
                 <div className="form-floating desig-inp">
                   <input
                     isEdit="text"
@@ -85,7 +82,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                     Name <span className="star">*</span>
                   </label>
                 </div>
-              </div>
               {isEdit && (
                 <div className="col-md-6">
                   <div className="form-floating desig-inp react-select-wrapper">
@@ -110,8 +106,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                   </div>
                 </div>
               )}
-            </div>
-          </div>
         </div>
         <div className="two-btn">
           <button
