@@ -717,8 +717,8 @@ body {
   color: #dcc425;
   border-color: #dcc425;
 }
-.table th.status .btn-status.rejected,
-.table td.status .btn-status.rejected {
+.table th.status .btn-status.blocked,
+.table td.status .btn-status.blocked {
   background-color: rgb(255, 191, 191);
   color: #f42b2b;
   border-color: #f42b2b;

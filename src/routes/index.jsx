@@ -2,9 +2,10 @@ import { createBrowserRouter } from 'react-router-dom';
 import App from '../App';
 import AdminLogin from '../components/AdminLogin';
 import UserLogin from '../components/UserLogin';
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import PublicRoutes from './PrivateRoutes';
+import PrivateRoute from './PrivateRoute';
+import PublicRoutes from './PublicRoutes';
 import LandingPage from '../components/LandingPage';
+import { CategoryIndex } from '../components/CategoryManagement';
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +26,20 @@ export const router = createBrowserRouter([
           {
             path: '/login',
             element: <UserLogin />,
+          },
+        ],
+      },
+      {
+        element: <PrivateRoute />,
+        children: [
+          {
+            // element: <Layout />,
+            children: [
+              {
+                path: '/category',
+                element: <CategoryIndex />,
+              },
+            ],
           },
         ],
       },
