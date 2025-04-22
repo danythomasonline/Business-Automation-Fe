@@ -4,6 +4,7 @@ import categoryStore from '../../store/categoryReducer.js';
 import CommonTable from '../../Common/Table.jsx';
 import CustomDeleteModal from '../../Common/CustomDeleteModal.jsx';
 import CommonHeader from '../../Common/CommonHeader.jsx';
+import { Tooltip } from 'react-tooltip';
 
 export const CategoryIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -33,7 +34,14 @@ export const CategoryIndex = () => {
 
   useEffect(() => {
     getCategory({ ...pagination, search: searchQuery });
-  }, [pagination, searchQuery, statusFilter]);
+  }, [
+    pagination.limit,
+    pagination.page,
+    pagination?.sortBy,
+    pagination?.sortOrder,
+    searchQuery,
+    statusFilter,
+  ]);
 
   useEffect(() => {
     if (exitModal) {
@@ -76,7 +84,7 @@ export const CategoryIndex = () => {
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
-    setPagination({ ...pagination, page: 1 }); // Reset page on new search
+    setPagination({ ...pagination, page: 1 });
   };
 
   const handleApplyFilter = () => {
@@ -118,8 +126,12 @@ export const CategoryIndex = () => {
             className={`btn btn-status ${
               statusName ? statusName.toLowerCase() : ''
             }`}
+            data-tip={
+              statusName === 'BLOCKED' ? 'This category is blocked' : ''
+            }
           >
             {statusName || 'Unknown'}
+            <Tooltip />
           </button>
         );
       },
@@ -131,36 +143,59 @@ export const CategoryIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
+          <Tooltip className="tooltip-action" id="edit" />
           <button
             className="btn btn-action edit"
             onClick={() => {
               getCategoryById(row?.id);
               setShowModal(row);
             }}
+            data-tooltip-id="edit"
+            data-tooltip-content="Edit Category"
           >
             <img src="img/edit.svg" alt="edit" />
           </button>
-          <button
-            className="btn btn-action block"
-            onClick={() => {
-              patchCategory(
-                row?.id,
-                { status: '3' },
-                'Category blocked successfully'
-              );
-            }}
-            disabled={row?.status === '3'}
+          <div
+            data-tooltip-id="block"
+            data-tooltip-content={
+              row?.status === '3'
+                ? 'This category is already blocked'
+                : 'Block this category'
+            }
+            className="tooltip-wrapper"
           >
-            <img src="img/usr-block.svg" alt="block" />
-          </button>
+            <button
+              className="btn btn-action block"
+              onClick={() => {
+                if (row?.status !== '3') {
+                  patchCategory(
+                    row?.id,
+                    { status: '3' },
+                    'Category blocked successfully'
+                  );
+                }
+              }}
+              disabled={row?.status === '3'}
+            >
+              <img src="img/usr-block.svg" alt="block" />
+            </button>
+          </div>
+
+          <Tooltip className="tooltip-action" id="block" />
+
+          <Tooltip className="tooltip-action" id="delete" />
           <button
             className="btn btn-action delete"
             type="button"
             data-bs-toggle="modal"
             data-bs-target="#deleteModal"
             onClick={() => setShowDeleteModal(row)}
+            data-tip="Delete category"
+            data-tooltip-id="delete"
+            data-tooltip-content={'Delete'}
           >
             <img src="img/delete.svg" alt="delete" />
+            <Tooltip />
           </button>
         </div>
       ),
@@ -221,3 +256,5 @@ export const CategoryIndex = () => {
     </div>
   );
 };
+
+export default CategoryIndex;

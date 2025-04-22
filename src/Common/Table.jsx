@@ -31,6 +31,7 @@ const CommonTable = ({
       setTempCount(totalCount || 0);
     }
   }, [totalCount, isLoading]);
+
   useEffect(() => {
     const scrollDiv = scrollRef?.current;
     const handleClickOutside = (event) => {
@@ -47,20 +48,26 @@ const CommonTable = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
   const handleDotClick = () => {
     setShowInput(true);
   };
+
   const handleScroll = () => {
     if (scrollRef.current) {
       setScrollVal(scrollRef.current.scrollTop);
     }
   };
+
   const totalPages = () => (tempCount ? Math.ceil(tempCount / limit) : 0);
+
   const dateFormat = (value) => moment(value).format('DD/MM/YYYY hh:mm A');
+
   const handleSorting = (selector) => {
     onSorting(selector);
     setIsSortingOrPaginating(true);
   };
+
   const renderPagination = () => {
     const onPrevClicked = () => {
       if (currentPage === 1) {
@@ -82,7 +89,6 @@ const CommonTable = ({
       if (currentPage === index) {
         return;
       }
-
       onPageChange(index);
       setIsSortingOrPaginating(true);
     };
@@ -119,17 +125,19 @@ const CommonTable = ({
       if (currentPage === 1) return 1;
       return limit * (currentPage - 1) + 1;
     };
+
     const renderPageEnd = () => {
       if (isLoading) return ' ';
       if (limit * currentPage > tempCount) return tempCount;
       return limit * currentPage;
     };
+
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div class="container-fluid paginations">
-        <div class="row">
-          <div class="pagination-iiner d-flex">
+      <div className="container-fluid paginations">
+        <div className="row">
+          <div className="pagination-iiner d-flex">
             {/* {!showEntriesTop && (
             <div className="left-sec">
               <div className="dataTables_length">
@@ -157,25 +165,19 @@ const CommonTable = ({
               </div>
             </div>
           )} */}
-            <div class="result-txt">
+            <div className="result-txt">
               {`Show ${renderPageStart()} to ${renderPageEnd()} of ${tempCount} entries`}
             </div>
-            <div class="page-totalCount">
-              <ul class="pagination justify-content-center">
-                {
-                  <li
-                    className={`page-item ${
-                      currentPage == 1 ? 'disabled' : ''
-                    }`}
-                    type={(currentPage !== 1 && 'button') || ''}
-                    onClick={() => {
-                      if (currentPage !== 1) onPrevClicked();
-                      setIsSortingOrPaginating(true);
-                    }}
-                  >
-                    <img src="img/left.svg" alt="drop" />
-                  </li>
-                }
+            <div className="page-totalCount">
+              <ul className="pagination justify-content-center">
+                <li
+                  className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}
+                  type={currentPage !== 1 ? 'button' : ''}
+                  onClick={() => currentPage !== 1 && onPrevClicked()}
+                >
+                  <img src="img/left.svg" alt="prev" />
+                </li>
+
                 {numbersToShow().map((num, index) => (
                   <React.Fragment key={`pg${num}`}>
                     {!showInput &&
@@ -189,6 +191,7 @@ const CommonTable = ({
                           ...
                         </span>
                       )}
+
                     {showInput &&
                       numbersToShow().indexOf(num) ===
                         numbersToShow()?.length - 1 && (
@@ -224,20 +227,17 @@ const CommonTable = ({
                   </React.Fragment>
                 ))}
 
-                {
-                  <li
-                    className={`page-item ${
-                      currentPage === totalPages() && 'disabled'
-                    }`}
-                    type={(currentPage !== totalPages() && 'button') || ''}
-                    onClick={() => {
-                      if (currentPage !== totalPages())
-                        onNextClicked(currentPage);
-                    }}
-                  >
-                    <img src="img/right.svg" alt="drop" />
-                  </li>
-                }
+                <li
+                  className={`page-item ${
+                    currentPage === totalPages() ? 'disabled' : ''
+                  }`}
+                  type={currentPage !== totalPages() ? 'button' : ''}
+                  onClick={() =>
+                    currentPage !== totalPages() && onNextClicked()
+                  }
+                >
+                  <img src="img/right.svg" alt="next" />
+                </li>
               </ul>
             </div>
           </div>
@@ -245,10 +245,11 @@ const CommonTable = ({
       </div>
     );
   };
+
   return (
     <div ref={scrollRef}>
-      <div class="table-wrapper table-responsive prospect-table">
-        <table class="table table-striped">
+      <div className="table-wrapper table-responsive prospect-table">
+        <table className="table table-striped">
           <thead>
             <tr>
               {showSlNo && <th className="sl-no">Sl. No.</th>}
@@ -291,12 +292,16 @@ const CommonTable = ({
               )}
             </tr>
           </thead>
+
           {isLoading ? (
             <CustomLoader showSlNo={showSlNo} columns={columns} limit={limit} />
           ) : !data?.length ? (
-            <>No data</>
+            <tbody>
+              <tr>
+                <td colSpan={columns.length}>No data</td>
+              </tr>
+            </tbody>
           ) : (
-            //   <NoTableData columns={columns} />
             <tbody>
               {data.map((row, rowIndex) => (
                 <tr key={rowIndex}>
@@ -328,7 +333,6 @@ const CommonTable = ({
                       };
 
                       const commonProps = {
-                        key: `cell${selector}${colIndex}`,
                         onClick: handleClick,
                         style: {
                           cursor: !disableViewClick && onView ? 'pointer' : '',
@@ -341,16 +345,14 @@ const CommonTable = ({
                       let content = null;
 
                       if (cell) {
+                        // If a custom cell function is provided, use it
                         content = (
-                          <td
-                            className={`${contentClass} ${
-                              capitalizedText ? 'text-capitalize' : ''
-                            }`}
-                          >
+                          <td {...commonProps} className={contentClass}>
                             {cell({ row, selector, ...rest }) ?? '-'}
                           </td>
                         );
                       } else {
+                        // Default cell content rendering
                         if (isTextEditor) {
                           content = `${removeHTMLTags(row[selector])?.slice(
                             minWidth,
@@ -369,9 +371,15 @@ const CommonTable = ({
                             <div className="table-content">{content}</div>
                           );
                         }
+
+                        content = (
+                          <td {...commonProps} className={contentClass}>
+                            {content}
+                          </td>
+                        );
                       }
 
-                      return <td {...commonProps}>{content}</td>;
+                      return content;
                     }
                   )}
                 </tr>
