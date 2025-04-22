@@ -1,0 +1,11 @@
+import Gateway from '../config/gateway.js';
+import serviceEndPoints from '../config/serviceEndPoints.js';
+
+export const getUserList = (params) =>
+  Gateway.get(serviceEndPoints.user, { params });
+
+export const getUserById = (id) =>
+  Gateway.get(`${serviceEndPoints.user}/${id}`);
+
+export const patchUser = (id, params) =>
+  Gateway.patch(`${serviceEndPoints.user}/${id}`, params);

@@ -1,0 +1,70 @@
+import { create } from 'zustand';
+import toastStore from './toastReducer';
+import { getUserById, getUserList, patchUser } from '../service/user.js';
+
+const userStore = create((set, get) => ({
+  userGetData: [],
+  userDetail: {},
+  userById: {},
+  isLoading: false,
+  isGetLoading: false,
+  errorMessage: null,
+  exitModal: true,
+
+  getUser: async (params = {}) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isGetLoading: true });
+
+      const response = await getUserList(params);
+      set({ userGetData: response.data, isGetLoading: false });
+    } catch (error) {
+      set({ isGetLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+
+  getUserById: async (id) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await getUserById(id);
+      set({ userDetail: response.data, isLoading: false });
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+
+  patchUser: async (id, payload, message) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await patchUser(id, payload);
+      set({ isLoading: false, exitModal: true });
+      setSuccess(
+        message || response?.data?.message || 'Category updated successfully'
+      );
+      get().getUser({});
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+
+  deleteUser: async ({ id, data }) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await patchUser(id, data);
+      set({ isLoading: false, exitModal: true });
+      setSuccess('Category deleted successfully');
+      get().getUser({});
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+}));
+
+export default userStore;

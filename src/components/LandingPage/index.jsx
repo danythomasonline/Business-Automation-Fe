@@ -2,9 +2,9 @@ import React, { useRef } from 'react';
 import Slider from 'react-slick';
 
 // Landing page styles
-import '../../styles/landing-page-styles/css/common.css';
-import '../../styles/landing-page-styles/css/header.css';
-import '../../styles/landing-page-styles/css/home.css';
+import '../../styles/landing-page-styles/scss/common.scss';
+import '../../styles/landing-page-styles/scss/header.scss';
+import '../../styles/landing-page-styles/scss/home.scss';
 
 // Slick Carousel styles
 import 'slick-carousel/slick/slick.css';

@@ -1,6 +1,6 @@
 import React from 'react';
 import CustomModal from './CustomModal.jsx';
-import '../styles/admin-styles/css/header.css';
+import '../styles/admin-styles/scss/header.scss';
 
 function CustomDeleteModal({
   showModal,

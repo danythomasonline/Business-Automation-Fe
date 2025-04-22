@@ -1,0 +1,289 @@
+import React, { useEffect, useState } from 'react';
+import AddEditModal from './Models/EditModal.jsx';
+import userStore from '../../store/userReducer.js';
+import CommonTable from '../../Common/Table.jsx';
+import CustomDeleteModal from '../../Common/CustomDeleteModal.jsx';
+import CommonHeader from '../../Common/CommonHeader.jsx';
+import { Tooltip } from 'react-tooltip';
+
+export const UserIndex = () => {
+  const [showModal, setShowModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+
+  const {
+    isLoading,
+    getUser,
+    isGetLoading,
+    userGetData,
+    getUserById,
+    exitModal,
+    deleteUser,
+    patchUser,
+  } = userStore();
+
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    totalCount: 0,
+    sortBy: 'created_at',
+    sortOrder: 'DESC',
+  });
+
+  useEffect(() => {
+    getUser({ ...pagination, search: searchQuery });
+  }, [
+    pagination.limit,
+    pagination.page,
+    pagination?.sortBy,
+    pagination?.sortOrder,
+    searchQuery,
+    statusFilter,
+  ]);
+
+  useEffect(() => {
+    if (exitModal) {
+      setShowDeleteModal(null);
+      setShowModal(null);
+      userStore.setState({
+        exitModal: false,
+        addedImages: null,
+        singleFile: null,
+      });
+    }
+  }, [exitModal]);
+
+  useEffect(() => {
+    const newTotal = userGetData?.total_count || 0;
+    setPagination((prev) => {
+      if (prev.totalCount !== newTotal) {
+        return {
+          ...prev,
+          totalCount: newTotal,
+          page: prev.page > 1 ? 1 : prev.page,
+        };
+      }
+      return prev;
+    });
+  }, [userGetData?.total_count]);
+
+  const handleDelete = () => {
+    deleteUser({ id: showDeleteModal?.id, data: { status: '0' } });
+  };
+
+  const renderName = ({ first_name, last_name }) =>
+    `${first_name}${last_name ? ' ' + last_name : ''}`;
+
+  const USER_STATUS = {
+    DELETED: '0',
+    APPROVED: '1',
+    PENDING: '2',
+    BLOCKED: '3',
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setPagination({ ...pagination, page: 1 });
+  };
+
+  const handleApplyFilter = () => {
+    setPagination({ ...pagination, page: 1 });
+  };
+
+  const handleClearFilter = () => {
+    setStatusFilter('');
+    setPagination({ ...pagination, page: 1 });
+  };
+
+  const columns = [
+    {
+      name: 'Email Address',
+      selector: 'email',
+      thclass: 'email',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'First Name',
+      selector: 'first_name',
+      thclass: 'first-name',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Last Name',
+      selector: 'last_name',
+      thclass: 'last-name',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Phone Number',
+      selector: 'phone_number',
+      thclass: 'phone-number',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Joined Date',
+      selector: 'created_at',
+      thclass: 'joined-date',
+      contentClass: 'table-content',
+      sort: true,
+      isDate: true,
+    },
+    {
+      name: 'Status',
+      selector: 'status',
+      thclass: 'status-th',
+      contentClass: 'status',
+      sort: true,
+      cell: ({ row }) => {
+        const statusName = Object.keys(USER_STATUS).find(
+          (key) => USER_STATUS[key] === row.status.toString()
+        );
+        return (
+          <button
+            className={`btn btn-status ${
+              statusName ? statusName.toLowerCase() : ''
+            }`}
+            data-tip={statusName === 'BLOCKED' ? 'This user is blocked' : ''}
+          >
+            {statusName || 'Unknown'}
+          </button>
+        );
+      },
+    },
+    {
+      name: 'Actions',
+      selector: 'actions',
+      thclass: 'action-th',
+      disableViewClick: true,
+      cell: ({ row }) => (
+        <div className="actions">
+          <Tooltip className="tooltip-action" id="edit" />
+          <button
+            className="btn btn-action edit"
+            onClick={() => {
+              getUserById(row?.id);
+              setShowModal(row);
+            }}
+            data-tooltip-id="edit"
+            data-tooltip-content="Edit User"
+          >
+            <img src="img/edit.svg" alt="edit" />
+          </button>
+
+          <Tooltip className="tooltip-action" id="block" />
+          <div
+            data-tooltip-id="block"
+            data-tooltip-content={
+              row?.status === '3'
+                ? 'This user is already blocked'
+                : 'Block this user'
+            }
+            className="tooltip-wrapper"
+          >
+            <button
+              className="btn btn-action block"
+              onClick={() => {
+                if (row?.status !== '3') {
+                  patchUser(
+                    row?.id,
+                    { status: '3' },
+                    'User blocked successfully'
+                  );
+                }
+              }}
+              disabled={row?.status === '3'}
+            >
+              <img src="img/usr-block.svg" alt="block" />
+            </button>
+          </div>
+
+          <Tooltip className="tooltip-action" id="delete" />
+          <button
+            className="btn btn-action delete"
+            type="button"
+            data-bs-toggle="modal"
+            data-bs-target="#deleteModal"
+            onClick={() => setShowDeleteModal(row)}
+            data-tip="Delete user"
+            data-tooltip-id="delete"
+            data-tooltip-content={'Delete'}
+          >
+            <img src="img/delete.svg" alt="delete" />
+          </button>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="page-body">
+      <div className="prospect">
+        <div className="container-fluid">
+          <CommonHeader
+            title="User Management"
+            searchPlaceholder="Search "
+            onSearchChange={handleSearchChange}
+            onApplyFilter={handleApplyFilter}
+            onClearFilter={handleClearFilter}
+          />
+
+          <CommonTable
+            columns={columns}
+            data={userGetData?.data}
+            isLoading={isGetLoading}
+            currentPage={pagination?.page}
+            totalCount={pagination?.totalCount || 0}
+            onSorting={(sortBy) => {
+              setPagination({
+                ...pagination,
+                sortBy,
+                sortOrder: pagination?.sortOrder === 'DESC' ? 'ASC' : 'DESC',
+                page: 1,
+              });
+            }}
+            onPageChange={(currentPage) =>
+              setPagination((prevState) => ({
+                ...prevState,
+                page: currentPage,
+              }))
+            }
+            setLimit={(limit) =>
+              setPagination((prevState) => ({
+                ...prevState,
+                limit,
+              }))
+            }
+            limit={pagination?.limit}
+          />
+
+          {showModal && (
+            <AddEditModal
+              closeModal={() => setShowModal(false)}
+              showModal={showModal}
+              isEdit={showModal?.id || false}
+            />
+          )}
+
+          {showDeleteModal && (
+            <CustomDeleteModal
+              showModal={showDeleteModal}
+              closeModal={() => setShowDeleteModal(false)}
+              isLoading={isLoading}
+              deleteTitle={`Are you sure you want to delete ${renderName(
+                showDeleteModal
+              )}?`}
+              handleDelete={handleDelete}
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserIndex;

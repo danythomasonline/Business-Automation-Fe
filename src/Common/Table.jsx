@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import '../styles/admin-styles/css/table-common.css';
+import '../styles/admin-styles/scss/table-common.scss';
 import moment from 'moment';
 import CustomLoader from './CustomLoader';
 
@@ -15,6 +15,7 @@ const CommonTable = ({
   showSlNo,
   onSorting,
   setLimit,
+  showEntriesTop,
 }) => {
   const [tempCount, setTempCount] = useState(0);
   const [showInput, setShowInput] = useState(false);
@@ -118,7 +119,7 @@ const CommonTable = ({
           index === currentPage;
         if (condition) pageNumbers.push(index);
       }
-      return pageNumbers;
+      return [1, 20];
     };
 
     const renderPageStart = () => {
@@ -138,33 +139,33 @@ const CommonTable = ({
       <div className="container-fluid paginations">
         <div className="row">
           <div className="pagination-iiner d-flex">
-            {/* {!showEntriesTop && (
-            <div className="left-sec">
-              <div className="dataTables_length">
-                <label>
-                  {'Show'}
-                  <select
-                    name="selectRows"
-                    id="selectRows"
-                    className="custom-select custom-select-sm form-control form-control-sm"
-                    style={{ cursor: 'pointer' }}
-                    value={limit}
-                    onChange={(e) => {
-                      setLimit(e.target.value);
-                    }}
-                  >
-                    {' '}
-                    <option value={10}>10</option>
-                    <option value={15}>15</option>
-                    <option value={25}>25</option>
-                    <option value={50}>50</option>
-                    <option value={100}>100</option>
-                  </select>
-                  {'entries'}
-                </label>
+            {!showEntriesTop && (
+              <div className="left-sec">
+                <div className="dataTables_length">
+                  <label>
+                    {'Show'}
+                    <select
+                      name="selectRows"
+                      id="selectRows"
+                      className="custom-select custom-select-sm form-control form-control-sm"
+                      style={{ cursor: 'pointer' }}
+                      value={limit}
+                      onChange={(e) => {
+                        setLimit(e.target.value);
+                      }}
+                    >
+                      {' '}
+                      <option value={10}>10</option>
+                      <option value={15}>15</option>
+                      <option value={25}>25</option>
+                      <option value={50}>50</option>
+                      <option value={100}>100</option>
+                    </select>
+                    {'entries'}
+                  </label>
+                </div>
               </div>
-            </div>
-          )} */}
+            )}
             <div className="result-txt">
               {`Show ${renderPageStart()} to ${renderPageEnd()} of ${tempCount} entries`}
             </div>
