@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useForm } from 'react-hook-form';
-import '../../styles/admin-styles/css/common.css';
-import '../../styles/admin-styles/css/login.css';
+import '../../styles/admin-styles/scss/common.scss';
+import '../../styles/admin-styles/scss/login.scss';
 import loginStore from '../../store/loginReducer';
 import axios from 'axios';
 import toastStore from '../../store/toastReducer';

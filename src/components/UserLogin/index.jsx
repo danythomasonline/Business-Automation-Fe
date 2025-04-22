@@ -1,9 +1,9 @@
 import React from 'react';
-import '../../styles/user-styles/css/common.css';
-import '../../styles/user-styles/css/header.css';
-import '../../styles/user-styles/css/footer.css';
-import '../../styles/user-styles/css/forms.css';
-import '../../styles/user-styles/css/signin.css';
+import '../../styles/user-styles/scss/common.scss';
+import '../../styles/user-styles/scss/header.scss';
+import '../../styles/user-styles/scss/footer.scss';
+import '../../styles/user-styles/scss/forms.scss';
+import '../../styles/user-styles/scss/signin.scss';
 import { useForm } from 'react-hook-form';
 import loginStore from '../../store/loginReducer';
 import toastStore from '../../store/toastReducer';

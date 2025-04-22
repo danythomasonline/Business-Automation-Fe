@@ -1,9 +1,9 @@
 import { useLocation } from 'react-router-dom';
 import { Modal } from 'react-bootstrap';
-import '../styles/admin-styles/css/modal-designs.css';
-import '../styles/admin-styles/css/form-designs.css';
-import '../styles/admin-styles/css/prospect-modal.css';
-import '../styles/admin-styles/css/table-common.css';
+import '../styles/admin-styles/scss/modal-designs.scss';
+import '../styles/admin-styles/scss/form-designs.scss';
+import '../styles/admin-styles/scss/prospect-modal.scss';
+import '../styles/admin-styles/scss/table-common.scss';
 
 export default function CustomModal({
   defaultHeader,

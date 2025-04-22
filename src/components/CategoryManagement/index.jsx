@@ -213,6 +213,19 @@ export const CategoryIndex = () => {
                                 page: 1,
                             });
                         }}
+                        onPageChange={(currentPage) =>
+                            setPagination((prevState) => ({
+                                ...prevState,
+                                page: currentPage,
+                            }))
+                        }
+                        setLimit={(limit) =>
+                            setPagination((prevState) => ({
+                                ...prevState,
+                                limit,
+                            }))
+                        }
+                        limit={pagination?.limit}
                     />
 
                     {showModal && (
@@ -228,7 +241,7 @@ export const CategoryIndex = () => {
                             showModal={showDeleteModal}
                             closeModal={() => setShowDeleteModal(false)}
                             isLoading={isLoading}
-                            deleteTitle={`Are you sure you want to delete this ${renderName(showDeleteModal)}?`}
+                            deleteTitle={`Are you sure you want to delete ${renderName(showDeleteModal)}?`}
                             handleDelete={handleDelete}
                         />
                     )}

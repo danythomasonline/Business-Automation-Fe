@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import CustomModal from '../../../Common/CustomModal';
 import categoryStore from '../../../store/categoryReducer';
+import Select from 'react-select';
 
 const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
   const { isLoading, categoryDetail, postCategory, patchCategory } =
@@ -17,6 +18,11 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     PENDING: '2',
     BLOCKED: '3',
   };
+  const statusOptions = Object.keys(CATEGORY_STATUS).map((key) => ({
+    label: key,
+    value: CATEGORY_STATUS[key],
+  }));
+
   useEffect(() => {
     if (isEdit && categoryDetail) {
       setFormData({
@@ -63,7 +69,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
         <div className="scroll-modal-wrp">
           <div className="mb-lg-3 mb-sm-0 container-fluid">
             <div className="row">
-              <div className="col-md-6">
+              <div className="col-md-12">
                 <div className="form-floating desig-inp">
                   <input
                     isEdit="text"
@@ -82,22 +88,22 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
               </div>
               {isEdit && (
                 <div className="col-md-6">
-                  <div className="form-floating desig-inp">
-                    <select
-                      isEdit="select"
-                      className="form-control"
+                  <div className="form-floating desig-inp react-select-wrapper">
+                    <Select
                       id="floatingStatus"
                       name="status"
-                      value={formData.status}
-                      onChange={handleChange}
-                      required
-                    >
-                      {Object.keys(CATEGORY_STATUS).map((key) => (
-                        <option key={key} value={CATEGORY_STATUS[key]}>
-                          {key}
-                        </option>
-                      ))}
-                    </select>
+                      options={statusOptions}
+                      value={statusOptions.find(
+                        (opt) => opt.value === formData.status
+                      )}
+                      onChange={(selected) =>
+                        handleChange({
+                          target: { name: 'status', value: selected.value },
+                        })
+                      }
+                      classNamePrefix="react-select"
+                      isSearchable={false}
+                    />
                     <label htmlFor="floatingStatus">
                       Status <span className="star">*</span>
                     </label>

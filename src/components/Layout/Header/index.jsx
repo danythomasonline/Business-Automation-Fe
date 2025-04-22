@@ -1,0 +1,129 @@
+import React from 'react';
+import { Dropdown } from 'react-bootstrap';
+
+const Header = () => {
+  return (
+    <div className="dashboard-header">
+      <header className="dashboard-header">
+        <div className="container-fluid">
+          <div className="row align-items-center">
+            <div className="col-md-2"></div>
+            <div className="col-md-10 actn-col">
+              <ul className="navbar-nav">
+                <li className="nav-item">
+                  <a
+                    className="nav-link user-drop dropdown-toggle"
+                    href="#"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <img src="img/notification.svg" alt="notification" />
+                  </a>
+                  <ul className="dropdown-menu notify-list">
+                    <li>
+                      <a className="dropdown-item" href="#">
+                        <span className="prof-pic">
+                          <img src="img/notify-profile.png" alt="profile" />
+                        </span>
+                        <div className="info">
+                          <span className="name">
+                            New user signed up: <span>Benjamin Ross</span>
+                          </span>
+                          <span className="date">04/24/1992</span>
+                        </div>
+                      </a>
+                    </li>
+                    <li className="mob-only-items">
+                      <hr className="dropdown-divider" />
+                    </li>
+                    <li className="mob-only-items">
+                      <a className="dropdown-item" href="#">
+                        <span className="prof-pic">
+                          <img src="img/notify-profile.png" alt="profile" />
+                        </span>
+                        <div className="info">
+                          <span className="name">
+                            New user signed up: <span>Benjamin Ross</span>
+                          </span>
+                          <span className="date">04/24/1992</span>
+                        </div>
+                      </a>
+                    </li>
+                    <li className="mob-only-items">
+                      <hr className="dropdown-divider" />
+                    </li>
+                    <li className="mob-only-items">
+                      <a className="dropdown-item" href="#">
+                        <span className="prof-pic">
+                          <img src="img/notify-profile.png" alt="profile" />
+                        </span>
+                        <div className="info">
+                          <span className="name">
+                            New user signed up: <span>Benjamin Ross</span>
+                          </span>
+                          <span className="date">04/24/1992</span>
+                        </div>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <Dropdown as="li" className="nav-item user-drop-dwn">
+                  <div className="usr-img">
+                    <img src="img/user.png" alt="user" />
+                  </div>
+                  <Dropdown.Toggle
+                    as="a"
+                    className="nav-link"
+                    href="#"
+                    role="button"
+                  >
+                    <div className="user-detai">
+                      <span className="user-name">Stephen Harli</span>
+                      <span className="user-position">Oceanwoods</span>
+                    </div>
+                  </Dropdown.Toggle>
+                  <Dropdown.Menu as="ul" renderOnMount>
+                    <li>
+                      <Dropdown.Item as="a" href="#">
+                        <span className="img">
+                          <img src="img/Profile_view.svg" alt="profile" />
+                        </span>
+                        <span className="name">My Profile</span>
+                      </Dropdown.Item>
+                    </li>
+                    <li className="mob-only-items">
+                      <Dropdown.Divider />
+                    </li>
+                    <li className="mob-only-items">
+                      <Dropdown.Item as="a" href="#">
+                        <span className="ico">
+                          <img src="img/change-password.svg" alt="Channels" />
+                        </span>
+                        <span className="txt">Change Password</span>
+                      </Dropdown.Item>
+                    </li>
+                    <li className="mob-only-items">
+                      <Dropdown.Divider />
+                    </li>
+                    <li className="mob-only-items">
+                      <Dropdown.Item as="a" href="#">
+                        <span className="ico">
+                          <img src="img/Sign_out.svg" alt="Privacy" />
+                        </span>
+                        <span className="txt">Logout</span>
+                      </Dropdown.Item>
+                    </li>
+                  </Dropdown.Menu>
+                </Dropdown>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  );
+};
+
+export default Header;
