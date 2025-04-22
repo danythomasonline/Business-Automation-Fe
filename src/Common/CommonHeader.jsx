@@ -33,10 +33,10 @@ const CommonHeader = ({
             </div>
 
             <div className="filter-items d-flex align-items-center">
-              <div class="filter-items">
-                <div class="filter mx-2">
+              <div className="filter-items">
+                <div className="filter mx-2">
                   <button
-                    class="btn-common"
+                    className="btn-common"
                     role="button"
                     data-bs-toggle="dropdown"
                     data-bs-auto-close="false"
