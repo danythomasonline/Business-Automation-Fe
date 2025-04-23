@@ -875,34 +875,31 @@ line-height: 22px;
         th{
             text-align:left;
             padding: 23px 40px 18px 40px;  
-         @media($sm-1679){
-            padding: 15px 30px 15px 30px;   
-        }
-        @media($sm-1481){
-            padding: 15px 25px 15px 25px;  
-        }
-        @media($sm-1367){
-            padding: 15px 20px 15px 20px;  
-        }
-        @media($sm-1281){
-            padding: 15px 15px 15px 15px;  
-        }
+            @media($sm-1679){
+                padding: 15px 20px 15px 20px;   
+            }
+            @media($sm-1199){
+                padding: 15px 15px 15px 15px;  
+            }
+            @media($sm-767){
+                padding: 10px;  
+            }
         }
 
         td {
          text-align: left;
          padding: 23px 40px 18px 40px;  
          @media($sm-1679){
-            padding: 15px 30px 15px 30px;   
+            padding: 15px 25px 15px 25px;   
         }
-        @media($sm-1481){
-            padding: 15px 25px 15px 25px;  
+        @media($sm-1441){
+            padding: 15px 20px 15px 20px;  
         }
-        @media($sm-1367){
-            padding: 15px 20px 15px 20px;   
-        }
-        @media($sm-1281){
+        @media($sm-1199){
             padding: 15px 15px 15px 15px;  
+        }
+        @media($sm-767){
+            padding: 10px;  
         }
         }
     }
