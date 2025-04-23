@@ -137,7 +137,8 @@ const CommonTable = ({
 
     return (
           <div className="pagination-iiner d-flex">
-            <div className="container-fuid">
+            <div className="container-fluid">
+              <div className="pagination-wrp">
             {!showEntriesTop && (
               <div className="left-sec">
                 <div className="dataTables_length">
@@ -239,6 +240,7 @@ const CommonTable = ({
                   <img src="img/right.svg" alt="next" />
                 </li>
               </ul>
+            </div>
             </div>
             </div>
           </div>
