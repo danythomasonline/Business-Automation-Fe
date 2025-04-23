@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CommonHeader from '../../Common/CommonHeader';
+import CustomDeleteModal from '../../Common/CustomDeleteModal';
 import CommonTable from '../../Common/Table';
 import subCategoryStore from '../../store/subCategoryReducer';
 import AddEditModal from './Modals/AddEditModal';
@@ -15,11 +16,18 @@ const SubCategory = () => {
         totalCount: 0,
     });
 
-    const { getSubCategory, subCategoryGetData, isGetLoading } = subCategoryStore();
+    const { getSubCategory, subCategoryGetData, isGetLoading, patchSubCategory } = subCategoryStore();
 
     useEffect(() => {
         getSubCategory(pagination);
     }, [pagination.limit, pagination.page]);
+
+    const CATEGORY_STATUS = {
+        DELETED: '0',
+        APPROVED: '1',
+        PENDING: '2',
+        BLOCKED: '3',
+    };
 
     const columns = [
         {
@@ -46,6 +54,26 @@ const SubCategory = () => {
             isDate: true,
         },
         {
+            name: 'Status',
+            selector: 'status',
+            thclass: 'status-th',
+            contentClass: 'status',
+            cell: ({ row }) => {
+                const statusName = Object.keys(CATEGORY_STATUS).find(
+                    (key) => CATEGORY_STATUS[key] === row.status.toString()
+                );
+                return (
+                    <button
+                        className={`btn btn-status ${statusName ? statusName.toLowerCase() : ''}`}
+                        data-tip={statusName === 'BLOCKED' ? 'This category is blocked' : ''}
+                    >
+                        {statusName || 'Unknown'}
+                        {/* <Tooltip /> */}
+                    </button>
+                );
+            },
+        },
+        {
             name: 'Actions',
             selector: 'actions',
             thclass: 'action-th',
@@ -60,24 +88,24 @@ const SubCategory = () => {
                     >
                         <img src="img/edit.svg" alt="edit" />
                     </button>
-                    {/* <button
+                    <button
                         className="btn btn-action block"
-                        // onClick={() => {
-                        //     patchCategory(row?.id, { status: '3' }, 'Category blocked successfully');
-                        // }}
+                        onClick={() => {
+                            patchSubCategory(row?.id, { status: '3' });
+                        }}
                         disabled={row?.status === '3'}
                     >
                         <img src="img/usr-block.svg" alt="block" />
-                    </button> */}
-                    {/* <button
+                    </button>
+                    <button
                         className="btn btn-action delete"
                         type="button"
                         data-bs-toggle="modal"
                         data-bs-target="#deleteModal"
-                        // onClick={() => setShowDeleteModal(row)}
+                        onClick={() => setShowModal({ type: 'DELETE', data: row })}
                     >
                         <img src="img/delete.svg" alt="delete" />
-                    </button> */}
+                    </button>
                 </div>
             ),
         },
@@ -119,6 +147,20 @@ const SubCategory = () => {
                     />
                     {(showModal.type === 'ADD' || showModal.type === 'EDIT') && (
                         <AddEditModal showModal={showModal} closeModal={closeModal} />
+                    )}
+
+                    {showModal.type === 'DELETE' && (
+                        <CustomDeleteModal
+                            showModal={showModal}
+                            closeModal={closeModal}
+                            // isLoading={isLoading}
+                            deleteTitle={`Are you sure you want to delete ${showModal?.data?.name}?`}
+                            handleDelete={() => {
+                                patchSubCategory(showModal.data?.id, { status: '0' }, () => {
+                                    closeModal();
+                                });
+                            }}
+                        />
                     )}
                 </div>
             </div>
