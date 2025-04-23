@@ -600,6 +600,7 @@ line-height: 22px;
     .actions{
         display: flex;
         justify-content: flex-start;
+        min-width: 130px;
         .btn{
             padding: 0;
             &.btn-action{
@@ -624,6 +625,7 @@ line-height: 22px;
     &.status{
         .btn-status{
             min-width: 160px;
+            height: 38px;
             background-color: #e4f1ff;
             border-radius: 20px;
             text-align: center;
@@ -632,6 +634,9 @@ line-height: 22px;
             border-color: #b5dbff;
             color: $colorPrimary;
             font-size: 14px;
+            @media ($sm-1679){
+                height: 36px;
+            }
             &.approved{
                 background-color: rgb(174, 244, 174);
                 color: green;

@@ -248,8 +248,11 @@ const CommonTable = ({
   };
 
   return (
-    <div ref={scrollRef}>
-      <div className="table-wrapper table-responsive prospect-table">
+    <>
+      <div
+        className="table-wrapper table-responsive prospect-table"
+        ref={scrollRef}
+      >
         <table className="table table-striped">
           <thead>
             <tr>
@@ -334,13 +337,13 @@ const CommonTable = ({
                       };
 
                       const commonProps = {
-                          onClick: handleClick,
-                          style: {
-                              cursor: !disableViewClick && onView ? 'pointer' : '',
-                          },
-                          className: `${contentClass} ${colClassName} ${
-                              !disableViewClick && onView ? 'cursor-pointer' : ''
-                          } ${capitalizedText ? 'text-capitalize' : ''}`,
+                        onClick: handleClick,
+                        style: {
+                          cursor: !disableViewClick && onView ? 'pointer' : '',
+                        },
+                        className: `${contentClass} ${colClassName} ${
+                          !disableViewClick && onView ? 'cursor-pointer' : ''
+                        } ${capitalizedText ? 'text-capitalize' : ''}`,
                       };
 
                       let content = null;
@@ -373,11 +376,7 @@ const CommonTable = ({
                           );
                         }
 
-                        content = (
-                          <td {...commonProps}>
-                            {content}
-                          </td>
-                        );
+                        content = <td {...commonProps}>{content}</td>;
                       }
 
                       return content;
@@ -390,7 +389,7 @@ const CommonTable = ({
         </table>
       </div>
       {renderPagination()}
-    </div>
+    </>
   );
 };
 
