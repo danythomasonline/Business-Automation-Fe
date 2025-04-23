@@ -14,8 +14,8 @@
             max-width: calc(100% - 220px);  
         }
         @media($sm-991){
-            max-width: 100%;
-            padding-left: 72px;
+            max-width: calc(100% - 72px);
+            margin-left: 72px;
         }
         flex: 1;
         .page-body{

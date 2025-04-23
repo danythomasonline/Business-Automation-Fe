@@ -20,7 +20,7 @@ $primary-font:"Poppins", sans-serif;
 
 .table-responsive{
     // height: calc(100vh - 212px);
-    height: calc(100vh - 290px);
+    height: calc(100vh - 223px);
     @media ($sm-1199){
         height: auto;
     }
@@ -787,8 +787,20 @@ line-height: 22px;
     .pagination-wrp{
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
         width: 100%;
+        @media ($sm-579){
+            justify-content: center;
+            flex-direction: column;
+        }
+        .page-totalCount{
+            @media ($sm-767){
+                width: 100%;
+                padding-bottom: 10px;
+            }
+
+        }
     }
     .rows-select{
         color: #000000;
@@ -822,6 +834,9 @@ line-height: 22px;
     .left-sec{
         display: flex;
         align-items: center;
+        @media ($sm-579){
+            padding-top: 10px;
+        }
         .dataTables_length{
             display: flex;
             align-items: center;
