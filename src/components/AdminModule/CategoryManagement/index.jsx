@@ -47,11 +47,9 @@ export const CategoryIndex = () => {
   useEffect(() => {
     if (exitModal) {
       setShowDeleteModal(null);
-      setShowModal(null);
+      setShowModal(false);
       categoryStore.setState({
         exitModal: false,
-        addedImages: null,
-        singleFile: null,
       });
     }
   }, [exitModal]);

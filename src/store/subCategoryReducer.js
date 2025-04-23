@@ -23,9 +23,9 @@ const subCategoryStore = create((set, get) => ({
         } catch (error) {
             set({
                 isLoading: false,
-                errorMessage: error?.response?.data?.message || error.message,
+                errorMessage: error?.data?.message || error.message,
             });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -39,7 +39,7 @@ const subCategoryStore = create((set, get) => ({
             set({ subCategoryGetData: response.data, isGetLoading: false });
         } catch (error) {
             set({ isGetLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -52,7 +52,7 @@ const subCategoryStore = create((set, get) => ({
             set({ subCategoryDetail: response.data, isLoading: false });
         } catch (error) {
             set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -68,7 +68,7 @@ const subCategoryStore = create((set, get) => ({
             get().getSubCategory({});
         } catch (error) {
             set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -83,7 +83,7 @@ const subCategoryStore = create((set, get) => ({
     //         get().getSubCategory({});
     //     } catch (error) {
     //         set({ isLoading: false });
-    //         setError(error?.response?.data?.message || 'Something went wrong!');
+    //         setError(error?.data?.message || 'Something went wrong!');
     //     }
     // },
 }));

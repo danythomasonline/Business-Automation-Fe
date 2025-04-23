@@ -15,7 +15,7 @@ const categoryStore = create((set, get) => ({
   isLoading: false,
   isGetLoading: false,
   errorMessage: null,
-  exitModal: true,
+  exitModal: false,
 
   // POST: Add Category
   postCategory: async (payload) => {
@@ -29,9 +29,9 @@ const categoryStore = create((set, get) => ({
     } catch (error) {
       set({
         isLoading: false,
-        errorMessage: error?.response?.data?.message || error.message,
+        errorMessage: error?.data?.message || error.message,
       });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -45,7 +45,7 @@ const categoryStore = create((set, get) => ({
       set({ categoryGetData: response.data, isGetLoading: false });
     } catch (error) {
       set({ isGetLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -58,7 +58,7 @@ const categoryStore = create((set, get) => ({
       set({ categoryDetail: response.data, isLoading: false });
     } catch (error) {
       set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -75,7 +75,7 @@ const categoryStore = create((set, get) => ({
       get().getCategory({});
     } catch (error) {
       set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -90,7 +90,7 @@ const categoryStore = create((set, get) => ({
       get().getCategory({});
     } catch (error) {
       set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 }));
