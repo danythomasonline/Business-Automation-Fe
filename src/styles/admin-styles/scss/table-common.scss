@@ -140,6 +140,9 @@ line-height: 22px;
                     @media ($sm-579) {
                         width: 350px;
                     }
+                    @media ($sm-479) {
+                        width: 300px;
+                    }
     
                     &:before {
                         top: -9px;
@@ -850,6 +853,9 @@ line-height: 22px;
             label{
                 display: flex;
                 align-items: center;
+                @media ($sm-767){
+                    font-size: 13px;
+                }
             }
             .custom-select{
                 margin: 0 10px;
@@ -870,6 +876,7 @@ line-height: 22px;
         @media ($sm-767){
             padding-top: 10px;
             padding-bottom: 10px;
+            font-size: 13px;
         }
     }
     .pagination{
