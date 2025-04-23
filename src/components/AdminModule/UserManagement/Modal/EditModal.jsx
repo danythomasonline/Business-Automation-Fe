@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import CustomModal from '../../../Common/CustomModal';
-import categoryStore from '../../../store/categoryReducer';
+import CustomModal from '../../../../Common/CustomModal';
+import categoryStore from '../../../../store/categoryReducer';
 import Select from 'react-select';
 
 const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {

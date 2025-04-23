@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useForm } from 'react-hook-form';
-import '../../styles/admin-styles/scss/common.scss';
-import '../../styles/admin-styles/scss/login.scss';
-import loginStore from '../../store/loginReducer';
+import '../../../styles/admin-styles/scss/common.scss';
+import '../../../styles/admin-styles/scss/login.scss';
+import loginStore from '../../../store/loginReducer';
 import axios from 'axios';
-import toastStore from '../../store/toastReducer';
+import toastStore from '../../../store/toastReducer';
 const AdminLogin = () => {
   const {
     register,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import CustomModal from '../../../Common/CustomModal';
-import categoryStore from '../../../store/categoryReducer';
+import CustomModal from '../../../../Common/CustomModal';
+import categoryStore from '../../../../store/categoryReducer';
 import Select from 'react-select';
 
 const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
@@ -67,44 +67,44 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     <div className="lead-form">
       <form onSubmit={handleSubmit}>
         <div className="scroll-modal-wrp">
-                <div className="form-floating desig-inp">
-                  <input
-                    isEdit="text"
-                    className="form-control"
-                    id="floatingName"
-                    placeholder="Category Name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                  <label htmlFor="floatingName">
-                    Name <span className="star">*</span>
-                  </label>
-                </div>
-              {isEdit && (
-                  <div className="form-floating floating-label-select desig-inp react-select-wrapper">
-                    <Select
-                      id="floatingStatus"
-                      name="status"
-                      options={statusOptions}
-                      value={statusOptions.find(
-                        (opt) => opt.value === formData.status
-                      )}
-                      onChange={(selected) =>
-                        handleChange({
-                          target: { name: 'status', value: selected.value },
-                        })
-                      }
-                      className='react-select'
-                      classNamePrefix="react-select"
-                      isSearchable={false}
-                    />
-                    <label className='floating' htmlFor="floatingStatus">
-                      Status <span className="star">*</span>
-                    </label>
-                  </div>
-              )}
+          <div className="form-floating desig-inp">
+            <input
+              isEdit="text"
+              className="form-control"
+              id="floatingName"
+              placeholder="Category Name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+            <label htmlFor="floatingName">
+              Name <span className="star">*</span>
+            </label>
+          </div>
+          {isEdit && (
+            <div className="form-floating floating-label-select desig-inp react-select-wrapper">
+              <Select
+                id="floatingStatus"
+                name="status"
+                options={statusOptions}
+                value={statusOptions.find(
+                  (opt) => opt.value === formData.status
+                )}
+                onChange={(selected) =>
+                  handleChange({
+                    target: { name: 'status', value: selected.value },
+                  })
+                }
+                className="react-select"
+                classNamePrefix="react-select"
+                isSearchable={false}
+              />
+              <label className="floating" htmlFor="floatingStatus">
+                Status <span className="star">*</span>
+              </label>
+            </div>
+          )}
         </div>
         <div className="two-btn">
           <button
