@@ -66,43 +66,39 @@ const AddEditModal = ({ showModal, closeModal }) => {
         <div className="scroll-modal-wrp">
           <div className="mb-lg-3 mb-sm-0 container-fluid">
             <div className="row ">
-              <div className="col-md-6">
-                <div className="form-floating desig-inp">
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="floatingName"
-                    name="name"
-                    placeholder="Name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                  <label for="floatingInput">
-                    Name <span className="star">*</span>
-                  </label>
-                </div>
+              <div className="form-floating desig-inp">
+                <input
+                  type="text"
+                  className="form-control"
+                  id="floatingName"
+                  name="name"
+                  placeholder="Name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+                <label for="floatingInput">
+                  Name <span className="star">*</span>
+                </label>
               </div>
-              <div className="col-md-6">
-                <div className="form-floating desig-inp">
-                  <select
-                    className="form-select form-control"
-                    name="categoryId"
-                    value={formData.categoryId}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="" disabled>
-                      Select Category
+              <div className="form-floating desig-inp">
+                <select
+                  className="form-select form-control"
+                  name="categoryId"
+                  value={formData.categoryId}
+                  onChange={handleChange}
+                  required
+                >
+                  <option value="" disabled>
+                    Select Category
+                  </option>
+                  {categoryData?.data?.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
                     </option>
-                    {categoryData?.data?.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                  <label for="floatingInput">Category status </label>
-                </div>
+                  ))}
+                </select>
+                <label for="floatingInput">Category status </label>
               </div>
             </div>
           </div>
