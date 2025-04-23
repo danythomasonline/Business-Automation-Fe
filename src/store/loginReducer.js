@@ -25,9 +25,9 @@ const loginStore = create((set) => ({
           loginLoading: false,
           isLoggedIn: true,
         });
-      } else setError('Invalid email or password');
+      } else setError(response?.message || 'Invalid email or password');
     } catch (err) {
-      setError('Invalid email or password');
+      setError(err.message || 'Invalid email or password');
       set({ loginError: err.message, loginLoading: false });
     }
   },
