@@ -16,10 +16,10 @@ const CommonHeader = ({
   return (
     <div className="row">
       <div className="top-sec d-flex flex-wrap">
-        <div className="col-lg-3 col-12">
+        <div className="col-lg-4 col-12">
           <div className="heading left-sec">{title}</div>
         </div>
-        <div className="col-lg-9 col-12">
+        <div className="col-lg-8 col-12">
           <div className="right-sec d-flex align-items-center justify-content-end flex-wrap">
             <div className="search-group mx-2">
               <div className="input-group">
