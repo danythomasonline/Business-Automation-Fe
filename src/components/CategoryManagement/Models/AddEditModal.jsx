@@ -3,7 +3,7 @@ import CustomModal from '../../../Common/CustomModal';
 import categoryStore from '../../../store/categoryReducer';
 import Select from 'react-select';
 
-const AddEditModal = ({ closeModal, showModal = false, isEdit = true }) => {
+const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
   const { isLoading, categoryDetail, postCategory, patchCategory } =
     categoryStore();
 
