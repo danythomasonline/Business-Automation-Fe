@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import CommonFilter from './CommonFilter';
 
 const CommonHeader = ({
   title = '',
@@ -10,6 +11,8 @@ const CommonHeader = ({
   addButtonLabel = '',
   isFilter,
 }) => {
+  const [showFilter, setShowFilter] = useState(false); // state to toggle filter
+
   return (
     <div className="row">
       <div className="top-sec d-flex flex-wrap">
@@ -38,6 +41,7 @@ const CommonHeader = ({
                   <button
                     className="btn-common"
                     role="button"
+                    onClick={() => setShowFilter((prev) => !prev)}
                     data-bs-toggle="dropdown"
                     data-bs-auto-close="false"
                     aria-expanded="false"
@@ -47,6 +51,13 @@ const CommonHeader = ({
                     </span>
                     <span>Filter</span>
                   </button>
+                  {showFilter && (
+                    <CommonFilter
+                      onApplyFilter={onApplyFilter}
+                      onClearFilter={onClearFilter}
+                      closeFilter={() => setShowFilter(false)}
+                    />
+                  )}
                 </div>
               </div>
 
