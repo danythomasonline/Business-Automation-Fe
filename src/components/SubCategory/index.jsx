@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import CommonActionModal from '../../Common/CommonActionModal';
 import CommonHeader from '../../Common/CommonHeader';
-import CustomDeleteModal from '../../Common/CustomDeleteModal';
 import CommonTable from '../../Common/Table';
 import subCategoryStore from '../../store/subCategoryReducer';
 import AddEditModal from './Modals/AddEditModal';
@@ -80,23 +80,27 @@ const SubCategory = () => {
             disableViewClick: true,
             cell: ({ row }) => (
                 <div className="actions">
-                    <button
-                        className="btn btn-action edit"
-                        onClick={() => {
-                            setShowModal({ type: 'EDIT', data: row });
-                        }}
-                    >
-                        <img src="img/edit.svg" alt="edit" />
-                    </button>
-                    <button
-                        className="btn btn-action block"
-                        onClick={() => {
-                            patchSubCategory(row?.id, { status: '3' });
-                        }}
-                        disabled={row?.status === '3'}
-                    >
-                        <img src="img/usr-block.svg" alt="block" />
-                    </button>
+                    {row?.status !== '0' && (
+                        <button
+                            className="btn btn-action edit"
+                            onClick={() => {
+                                setShowModal({ type: 'EDIT', data: row });
+                            }}
+                        >
+                            <img src="img/edit.svg" alt="edit" />
+                        </button>
+                    )}
+
+                    {row?.status !== '0' && (
+                        <button
+                            className="btn btn-action block"
+                            onClick={() => {
+                                patchSubCategory(row?.id, row?.status === '1' ? { status: '3' } : { status: '1' });
+                            }}
+                        >
+                            <img src="img/usr-block.svg" alt="block" />
+                        </button>
+                    )}
                     <button
                         className="btn btn-action delete"
                         type="button"
@@ -150,12 +154,12 @@ const SubCategory = () => {
                     )}
 
                     {showModal.type === 'DELETE' && (
-                        <CustomDeleteModal
+                        <CommonActionModal
                             showModal={showModal}
                             closeModal={closeModal}
                             // isLoading={isLoading}
-                            deleteTitle={`Are you sure you want to delete ${showModal?.data?.name}?`}
-                            handleDelete={() => {
+                            title={`Are you sure you want to delete ${showModal?.data?.name}?`}
+                            handleAction={() => {
                                 patchSubCategory(showModal.data?.id, { status: '0' }, () => {
                                     closeModal();
                                 });
