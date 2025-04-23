@@ -76,6 +76,7 @@ const UserLogin = () => {
             token: access_token,
             tokenType: 'Bearer',
             sso_type: 'google',
+            user_type: '2',
           });
         }
       } catch (error) {
@@ -86,7 +87,7 @@ const UserLogin = () => {
   });
 
   const onSubmit = (data) => {
-    loginAction(data);
+    loginAction({ ...data, user_type: '2' });
   };
   return (
     <div className="outer-wrp">
