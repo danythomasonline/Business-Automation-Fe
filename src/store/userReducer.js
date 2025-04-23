@@ -9,7 +9,7 @@ const userStore = create((set, get) => ({
   isLoading: false,
   isGetLoading: false,
   errorMessage: null,
-  exitModal: true,
+  exitModal: false,
   patchUserLoading: false,
 
   getUser: async (params = {}) => {
