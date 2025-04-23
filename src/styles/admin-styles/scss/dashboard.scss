@@ -30,8 +30,9 @@
     .top-sec{
         padding: 25px 10px;
         .heading{
-            font: normal normal 600 24px/1.4 'Poppins';
-            letter-spacing: .1px;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: $font-primary;
             color:$colorPrimary;
         }
     }

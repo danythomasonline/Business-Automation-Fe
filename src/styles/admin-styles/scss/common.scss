@@ -111,3 +111,45 @@ body{
         }
     }
 }
+.react-select__control{
+    border:none;
+    height: 46px;
+    border-radius: 12px !important;
+    padding-left: 10px;
+    @media ($sm-1679){
+        height: 45px;
+        min-height: 45px;
+    }
+    @media ($sm-1481){
+        height: 40px;
+        min-height: 40px;
+    }
+}
+.react-select__single-value{
+    font-size: 13px;
+}
+.floating-label-select {
+    position: relative;
+    margin: 24px 0;
+    font-family: Arial, sans-serif;
+ label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #999;
+    background: white;
+    padding: 0 4px;
+    transition: all 0.2s ease-in-out;
+    z-index: 1;
+    pointer-events: none;
+    &.floating{
+        top: -10px !important;
+        transform: scale(0.85) translateY(-0.4rem) translateX(0) !important;
+        height: unset !important;
+        color: #000;
+        margin-left: 0px !important;
+    }
+  }
+}

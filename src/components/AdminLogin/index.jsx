@@ -33,6 +33,7 @@ const AdminLogin = () => {
             token: access_token,
             tokenType: 'Bearer',
             sso_type: 'google',
+            user_type: '1',
           });
         }
       } catch (error) {
@@ -45,7 +46,7 @@ const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = (data) => {
-    loginAction(data);
+    loginAction({ ...data, user_type: '1' });
   };
 
   return (

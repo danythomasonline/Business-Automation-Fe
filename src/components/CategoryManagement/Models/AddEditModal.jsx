@@ -83,8 +83,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                   </label>
                 </div>
               {isEdit && (
-                <div className="col-md-6">
-                  <div className="form-floating desig-inp react-select-wrapper">
+                  <div className="form-floating floating-label-select desig-inp react-select-wrapper">
                     <Select
                       id="floatingStatus"
                       name="status"
@@ -97,14 +96,14 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                           target: { name: 'status', value: selected.value },
                         })
                       }
+                      className='react-select'
                       classNamePrefix="react-select"
                       isSearchable={false}
                     />
-                    <label htmlFor="floatingStatus">
+                    <label className='floating' htmlFor="floatingStatus">
                       Status <span className="star">*</span>
                     </label>
                   </div>
-                </div>
               )}
         </div>
         <div className="two-btn">
