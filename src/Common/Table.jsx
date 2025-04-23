@@ -198,7 +198,7 @@ const CommonTable = ({
                         numbersToShow()?.length - 1 && (
                         <input
                           className="pageination-input"
-                          style={{ width: '146px' }}
+                          style={{ width: '30px' }}
                           type="text"
                           onKeyDown={(event) => {
                             if (

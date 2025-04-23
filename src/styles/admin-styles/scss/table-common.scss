@@ -353,8 +353,8 @@ line-height: 22px;
                 justify-content: center;
                 background-color: $colorPrimary;
                 color: #fff;
-                @media($sm-579){
-                    height: 35px;
+                @media($sm-991){
+                    height: 36px;
                 }
                 img{
                     filter: brightness(20.5);
@@ -934,6 +934,15 @@ line-height: 22px;
             border-radius: 6px;
             padding: 5px;
             border: 1px solid $formBorder;
+        }
+        .pageination-input{
+            width: 30px !important;
+            height: 27px;
+            outline: none;
+            box-shadow: none;
+            border: 1px solid #b5dbff !important;
+            font-size: 14px !important;
+            padding: 5px !important;
         }
        
     }
