@@ -1,29 +1,30 @@
 import React, { useEffect, useState } from 'react';
+import AddEditModal from './Modal/EditModal.jsx';
+import userStore from '../../../store/userReducer.js';
+import CommonTable from '../../../Common/Table.jsx';
+import CustomDeleteModal from '../../../Common/CommonActionModal.jsx';
+import CommonHeader from '../../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
-import CommonHeader from '../../Common/CommonHeader.jsx';
-import CustomDeleteModal from '../../Common/CommonActionModal.jsx';
-import CommonTable from '../../Common/Table.jsx';
-import categoryStore from '../../store/categoryReducer.js';
-import AddEditModal from './Models/AddEditModal.jsx';
-import CommonActionModal from '../../Common/CommonActionModal.jsx';
+import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 
-export const CategoryIndex = () => {
+export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [blockUserModal, setBlockUserModal] = useState(null);
 
   const {
-    postCategory,
     isLoading,
-    getCategory,
+    getUser,
     isGetLoading,
-    categoryGetData,
-    getCategoryById,
+    userGetData,
+    getUserById,
     exitModal,
-    deleteCategory,
-    patchCategory,
-  } = categoryStore();
+    deleteUser,
+    patchUser,
+    patchUserLoading,
+  } = userStore();
 
   const [pagination, setPagination] = useState({
     page: 1,
@@ -34,7 +35,7 @@ export const CategoryIndex = () => {
   });
 
   useEffect(() => {
-    getCategory({ ...pagination, search: searchQuery });
+    getUser({ ...pagination, search: searchQuery });
   }, [
     pagination.limit,
     pagination.page,
@@ -48,7 +49,7 @@ export const CategoryIndex = () => {
     if (exitModal) {
       setShowDeleteModal(null);
       setShowModal(null);
-      categoryStore.setState({
+      userStore.setState({
         exitModal: false,
         addedImages: null,
         singleFile: null,
@@ -57,7 +58,7 @@ export const CategoryIndex = () => {
   }, [exitModal]);
 
   useEffect(() => {
-    const newTotal = categoryGetData?.total_count || 0;
+    const newTotal = userGetData?.total_count || 0;
     setPagination((prev) => {
       if (prev.totalCount !== newTotal) {
         return {
@@ -68,15 +69,16 @@ export const CategoryIndex = () => {
       }
       return prev;
     });
-  }, [categoryGetData?.total_count]);
+  }, [userGetData?.total_count]);
 
   const handleDelete = () => {
-    deleteCategory({ id: showDeleteModal?.id, data: { status: '0' } });
+    deleteUser({ id: showDeleteModal?.id, data: { status: '0' } });
   };
 
-  const renderName = ({ name }) => `${name}`;
+  const renderName = ({ first_name, last_name }) =>
+    `${first_name}${last_name ? ' ' + last_name : ''}`;
 
-  const CATEGORY_STATUS = {
+  const USER_STATUS = {
     DELETED: '0',
     APPROVED: '1',
     PENDING: '2',
@@ -99,17 +101,38 @@ export const CategoryIndex = () => {
 
   const columns = [
     {
-      name: 'Name',
-      selector: 'name',
-      thclass: 'mail',
+      name: 'Email Address',
+      selector: 'email',
+      thclass: 'email',
       contentClass: 'table-content',
       sort: true,
-      capitalizedText: true,
     },
     {
-      name: 'Created date',
+      name: 'First Name',
+      selector: 'first_name',
+      thclass: 'first-name',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Last Name',
+      selector: 'last_name',
+      thclass: 'last-name',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Phone Number',
+      selector: 'phone_number',
+      thclass: 'phone-number',
+      contentClass: 'table-content',
+      sort: true,
+    },
+    {
+      name: 'Joined Date',
       selector: 'created_at',
-      thclass: 'jd',
+      thclass: 'joined-date',
+      contentClass: 'table-content',
       sort: true,
       isDate: true,
     },
@@ -118,21 +141,19 @@ export const CategoryIndex = () => {
       selector: 'status',
       thclass: 'status-th',
       contentClass: 'status',
+      sort: true,
       cell: ({ row }) => {
-        const statusName = Object.keys(CATEGORY_STATUS).find(
-          (key) => CATEGORY_STATUS[key] === row.status.toString()
+        const statusName = Object.keys(USER_STATUS).find(
+          (key) => USER_STATUS[key] === row.status.toString()
         );
         return (
           <button
             className={`btn btn-status ${
               statusName ? statusName.toLowerCase() : ''
             }`}
-            data-tip={
-              statusName === 'BLOCKED' ? 'This category is blocked' : ''
-            }
+            data-tip={statusName === 'BLOCKED' ? 'This user is blocked' : ''}
           >
             {statusName || 'Unknown'}
-            <Tooltip />
           </button>
         );
       },
@@ -144,24 +165,35 @@ export const CategoryIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
+          <Tooltip className="tooltip-action" id="view" />
+
+          <button
+            class="btn btn-action view"
+            data-tooltip-id="view"
+            data-tooltip-content="View"
+          >
+            <img src="img/eye-circle.svg" alt="eye" />
+          </button>
           <Tooltip className="tooltip-action" id="edit" />
           <button
             className="btn btn-action edit"
-            onClick={() => {
-              getCategoryById(row?.id);
-              setShowModal(row);
-            }}
+            // onClick={() => {
+            //   getUserById(row?.id);
+            //   setShowModal(row);
+            // }}
             data-tooltip-id="edit"
-            data-tooltip-content="Edit Category"
+            data-tooltip-content="Edit User"
           >
             <img src="img/edit.svg" alt="edit" />
           </button>
+
+          <Tooltip className="tooltip-action" id="block" />
           <div
             data-tooltip-id="block"
             data-tooltip-content={
               row?.status === '3'
-                ? 'This category is already blocked'
-                : 'Block this category'
+                ? 'This user is already blocked'
+                : 'Block this user'
             }
             className="tooltip-wrapper"
           >
@@ -169,11 +201,7 @@ export const CategoryIndex = () => {
               className="btn btn-action block"
               onClick={() => {
                 if (row?.status !== '3') {
-                  patchCategory(
-                    row?.id,
-                    { status: '3' },
-                    'Category blocked successfully'
-                  );
+                  setBlockUserModal(row);
                 }
               }}
               disabled={row?.status === '3'}
@@ -182,8 +210,6 @@ export const CategoryIndex = () => {
             </button>
           </div>
 
-          <Tooltip className="tooltip-action" id="block" />
-
           <Tooltip className="tooltip-action" id="delete" />
           <button
             className="btn btn-action delete"
@@ -191,12 +217,11 @@ export const CategoryIndex = () => {
             data-bs-toggle="modal"
             data-bs-target="#deleteModal"
             onClick={() => setShowDeleteModal(row)}
-            data-tip="Delete category"
+            data-tip="Delete user"
             data-tooltip-id="delete"
             data-tooltip-content={'Delete'}
           >
             <img src="img/delete.svg" alt="delete" />
-            <Tooltip />
           </button>
         </div>
       ),
@@ -208,18 +233,16 @@ export const CategoryIndex = () => {
       <div className="prospect">
         <div className="container-fluid">
           <CommonHeader
-            title="Category Management"
-            searchPlaceholder="Search Categories..."
+            title="User Management"
+            searchPlaceholder="Search "
             onSearchChange={handleSearchChange}
             onApplyFilter={handleApplyFilter}
             onClearFilter={handleClearFilter}
-            onAddClick={() => setShowModal(true)}
-            addButtonLabel="Add Category"
           />
 
           <CommonTable
             columns={columns}
-            data={categoryGetData?.data}
+            data={userGetData?.data}
             isLoading={isGetLoading}
             currentPage={pagination?.page}
             totalCount={pagination?.totalCount || 0}
@@ -266,10 +289,29 @@ export const CategoryIndex = () => {
               handleAction={handleDelete}
             />
           )}
+
+          {blockUserModal && (
+            <CommonActionModal
+              showModal={!!blockUserModal}
+              closeModal={() => setBlockUserModal(null)}
+              title={`Are you sure you want to block ${renderName(
+                blockUserModal
+              )}?`}
+              handleAction={async () => {
+                await patchUser(
+                  blockUserModal?.id,
+                  { status: '3' },
+                  'User blocked successfully'
+                );
+                setBlockUserModal(null);
+              }}
+              isLoading={patchUserLoading}
+            />
+          )}
         </div>
       </div>
     </div>
   );
 };
 
-export default CategoryIndex;
+export default UserIndex;

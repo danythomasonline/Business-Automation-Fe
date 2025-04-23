@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import loginStore from '../../store/loginReducer';
+import loginStore from '../../../store/loginReducer';
 
 const useFacebookLogin = () => {
   const { loginAction } = loginStore();

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import '../../styles/admin-styles/scss/profile.scss';
-import userStore from '../../store/userReducer';
-import { getItem } from '../../helpers/localStorage';
+import '../../../styles/admin-styles/scss/profile.scss';
+import userStore from '../../../store/userReducer';
+import { getItem } from '../../../helpers/localStorage';
 import Skeleton from 'react-loading-skeleton';
 
 const UserProfile = () => {
