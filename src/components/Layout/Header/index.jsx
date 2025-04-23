@@ -1,9 +1,13 @@
 import React from 'react';
 import { Dropdown } from 'react-bootstrap';
 import loginStore from '../../../store/loginReducer';
+import { useNavigate } from 'react-router-dom';
+import { getItem } from '../../../helpers/localStorage';
 
 const Header = () => {
+  const Navigate = useNavigate();
   const { logOutAction } = loginStore();
+  const authData = JSON.parse(getItem('authData'));
   return (
     <div className="dashboard-header">
       <header className="dashboard-header">
@@ -73,7 +77,10 @@ const Header = () => {
 
                 <Dropdown as="li" className="nav-item user-drop-dwn">
                   <div className="usr-img">
-                    <img src="img/user.png" alt="user" />
+                    <img
+                      src={authData?.image ? authData.image : 'img/user.png'}
+                      alt="user"
+                    />
                   </div>
                   <Dropdown.Toggle
                     as="a"
@@ -82,13 +89,23 @@ const Header = () => {
                     role="button"
                   >
                     <div className="user-detai">
-                      <span className="user-name">Stephen Harli</span>
-                      <span className="user-position">Oceanwoods</span>
+                      <span className="user-name">
+                        {authData?.first_name}
+                        {authData?.last_name ? ` ${authData.last_name}` : ''}
+                      </span>
+
+                      <span className="user-position">Admin</span>
                     </div>
                   </Dropdown.Toggle>
                   <Dropdown.Menu as="ul" renderOnMount>
                     <li>
-                      <Dropdown.Item as="a" href="#">
+                      <Dropdown.Item
+                        as="a"
+                        href="#"
+                        onClick={() => {
+                          Navigate('/userProfile');
+                        }}
+                      >
                         <span className="img">
                           <img src="img/Profile_view.svg" alt="profile" />
                         </span>

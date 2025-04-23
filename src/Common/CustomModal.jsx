@@ -55,7 +55,6 @@ export default function CustomModal({
           )}
         </Modal.Header>
       )}
-      {console.log(body)}
       {createModal ? (
         <Modal.Body className={bodyClassname || ''}>{body}</Modal.Body>
       ) : (

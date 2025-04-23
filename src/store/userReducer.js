@@ -30,7 +30,7 @@ const userStore = create((set, get) => ({
     try {
       set({ isLoading: true });
       const response = await getUserById(id);
-      set({ userDetail: response.data, isLoading: false });
+      set({ userDetail: response?.data, isLoading: false });
     } catch (error) {
       set({ isLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
@@ -47,6 +47,7 @@ const userStore = create((set, get) => ({
         message || response?.data?.message || 'Category updated successfully'
       );
       get().getUser({});
+      get().getUserById(id);
     } catch (error) {
       set({ patchUserLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
