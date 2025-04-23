@@ -10,6 +10,7 @@ const userStore = create((set, get) => ({
   isGetLoading: false,
   errorMessage: null,
   exitModal: true,
+  patchUserLoading: false,
 
   getUser: async (params = {}) => {
     const { setError } = toastStore.getState();
@@ -39,15 +40,15 @@ const userStore = create((set, get) => ({
   patchUser: async (id, payload, message) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ patchUserLoading: true });
       const response = await patchUser(id, payload);
-      set({ isLoading: false, exitModal: true });
+      set({ patchUserLoading: false, exitModal: true });
       setSuccess(
         message || response?.data?.message || 'Category updated successfully'
       );
       get().getUser({});
     } catch (error) {
-      set({ isLoading: false });
+      set({ patchUserLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
