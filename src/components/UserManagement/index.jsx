@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import AddEditModal from './Models/EditModal.jsx';
+import AddEditModal from './Modal/EditModal.jsx';
 import userStore from '../../store/userReducer.js';
 import CommonTable from '../../Common/Table.jsx';
-import CustomDeleteModal from '../../Common/CustomDeleteModal.jsx';
+import CustomDeleteModal from '../../Common/CommonActionModal.jsx';
 import CommonHeader from '../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
+import CommonActionModal from '../../Common/CommonActionModal.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [blockUserModal, setBlockUserModal] = useState(null);
 
   const {
     isLoading,
@@ -21,6 +23,7 @@ export const UserIndex = () => {
     exitModal,
     deleteUser,
     patchUser,
+    patchUserLoading,
   } = userStore();
 
   const [pagination, setPagination] = useState({
@@ -162,18 +165,27 @@ export const UserIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
-          {/* <Tooltip className="tooltip-action" id="edit" />
+          <Tooltip className="tooltip-action" id="view" />
+
+          <button
+            class="btn btn-action view"
+            data-tooltip-id="view"
+            data-tooltip-content="View"
+          >
+            <img src="img/eye-circle.svg" alt="eye" />
+          </button>
+          <Tooltip className="tooltip-action" id="edit" />
           <button
             className="btn btn-action edit"
-            onClick={() => {
-              getUserById(row?.id);
-              setShowModal(row);
-            }}
+            // onClick={() => {
+            //   getUserById(row?.id);
+            //   setShowModal(row);
+            // }}
             data-tooltip-id="edit"
             data-tooltip-content="Edit User"
           >
             <img src="img/edit.svg" alt="edit" />
-          </button> */}
+          </button>
 
           <Tooltip className="tooltip-action" id="block" />
           <div
@@ -189,11 +201,7 @@ export const UserIndex = () => {
               className="btn btn-action block"
               onClick={() => {
                 if (row?.status !== '3') {
-                  patchUser(
-                    row?.id,
-                    { status: '3' },
-                    'User blocked successfully'
-                  );
+                  setBlockUserModal(row);
                 }
               }}
               disabled={row?.status === '3'}
@@ -270,14 +278,34 @@ export const UserIndex = () => {
           )}
 
           {showDeleteModal && (
-            <CustomDeleteModal
+            <CommonActionModal
               showModal={showDeleteModal}
               closeModal={() => setShowDeleteModal(false)}
               isLoading={isLoading}
-              deleteTitle={`Are you sure you want to delete ${renderName(
+              title={`Are you sure you want to delete ${renderName(
                 showDeleteModal
               )}?`}
-              handleDelete={handleDelete}
+              isDelete
+              handleAction={handleDelete}
+            />
+          )}
+
+          {blockUserModal && (
+            <CommonActionModal
+              showModal={!!blockUserModal}
+              closeModal={() => setBlockUserModal(null)}
+              title={`Are you sure you want to block ${renderName(
+                blockUserModal
+              )}?`}
+              handleAction={async () => {
+                await patchUser(
+                  blockUserModal?.id,
+                  { status: '3' },
+                  'User blocked successfully'
+                );
+                setBlockUserModal(null);
+              }}
+              isLoading={patchUserLoading}
             />
           )}
         </div>

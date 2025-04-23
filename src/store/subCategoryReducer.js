@@ -57,13 +57,14 @@ const subCategoryStore = create((set, get) => ({
     },
 
     // PATCH: Update Category
-    patchSubCategory: async (id, payload, message) => {
+    patchSubCategory: async (id, payload, cb) => {
         const { setSuccess, setError } = toastStore.getState();
         try {
             set({ isLoading: true });
             const response = await patchSubCategory(id, payload);
-            set({ isLoading: false, exitModal: true });
-            setSuccess(message || response?.data?.message || 'Category updated successfully');
+            set({ isLoading: false });
+            setSuccess(response?.data?.message || 'Category updated successfully');
+            cb && cb();
             get().getSubCategory({});
         } catch (error) {
             set({ isLoading: false });

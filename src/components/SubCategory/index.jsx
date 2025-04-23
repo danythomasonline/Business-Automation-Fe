@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CommonActionModal from '../../Common/CommonActionModal';
 import CommonHeader from '../../Common/CommonHeader';
 import CommonTable from '../../Common/Table';
 import subCategoryStore from '../../store/subCategoryReducer';
@@ -15,11 +16,18 @@ const SubCategory = () => {
         totalCount: 0,
     });
 
-    const { getSubCategory, subCategoryGetData, isGetLoading } = subCategoryStore();
+    const { getSubCategory, subCategoryGetData, isGetLoading, patchSubCategory } = subCategoryStore();
 
     useEffect(() => {
         getSubCategory(pagination);
     }, [pagination.limit, pagination.page]);
+
+    const CATEGORY_STATUS = {
+        DELETED: '0',
+        APPROVED: '1',
+        PENDING: '2',
+        BLOCKED: '3',
+    };
 
     const columns = [
         {
@@ -46,38 +54,62 @@ const SubCategory = () => {
             isDate: true,
         },
         {
+            name: 'Status',
+            selector: 'status',
+            thclass: 'status-th',
+            contentClass: 'status',
+            cell: ({ row }) => {
+                const statusName = Object.keys(CATEGORY_STATUS).find(
+                    (key) => CATEGORY_STATUS[key] === row.status.toString()
+                );
+                return (
+                    <button
+                        className={`btn btn-status ${statusName ? statusName.toLowerCase() : ''}`}
+                        data-tip={statusName === 'BLOCKED' ? 'This category is blocked' : ''}
+                    >
+                        {statusName || 'Unknown'}
+                        {/* <Tooltip /> */}
+                    </button>
+                );
+            },
+        },
+        {
             name: 'Actions',
             selector: 'actions',
             thclass: 'action-th',
             disableViewClick: true,
             cell: ({ row }) => (
                 <div className="actions">
+                    {row?.status !== '0' && (
+                        <button
+                            className="btn btn-action edit"
+                            onClick={() => {
+                                setShowModal({ type: 'EDIT', data: row });
+                            }}
+                        >
+                            <img src="img/edit.svg" alt="edit" />
+                        </button>
+                    )}
+
+                    {row?.status !== '0' && (
+                        <button
+                            className="btn btn-action block"
+                            onClick={() => {
+                                patchSubCategory(row?.id, row?.status === '1' ? { status: '3' } : { status: '1' });
+                            }}
+                        >
+                            <img src="img/usr-block.svg" alt="block" />
+                        </button>
+                    )}
                     <button
-                        className="btn btn-action edit"
-                        onClick={() => {
-                            setShowModal({ type: 'EDIT', data: row });
-                        }}
-                    >
-                        <img src="img/edit.svg" alt="edit" />
-                    </button>
-                    {/* <button
-                        className="btn btn-action block"
-                        // onClick={() => {
-                        //     patchCategory(row?.id, { status: '3' }, 'Category blocked successfully');
-                        // }}
-                        disabled={row?.status === '3'}
-                    >
-                        <img src="img/usr-block.svg" alt="block" />
-                    </button> */}
-                    {/* <button
                         className="btn btn-action delete"
                         type="button"
                         data-bs-toggle="modal"
                         data-bs-target="#deleteModal"
-                        // onClick={() => setShowDeleteModal(row)}
+                        onClick={() => setShowModal({ type: 'DELETE', data: row })}
                     >
                         <img src="img/delete.svg" alt="delete" />
-                    </button> */}
+                    </button>
                 </div>
             ),
         },
@@ -119,6 +151,21 @@ const SubCategory = () => {
                     />
                     {(showModal.type === 'ADD' || showModal.type === 'EDIT') && (
                         <AddEditModal showModal={showModal} closeModal={closeModal} />
+                    )}
+
+                    {showModal.type === 'DELETE' && (
+                        <CommonActionModal
+                            showModal={showModal}
+                            closeModal={closeModal}
+                            // isLoading={isLoading}
+                            title={`Are you sure you want to delete ${showModal?.data?.name}?`}
+                            handleAction={() => {
+                                patchSubCategory(showModal.data?.id, { status: '0' }, () => {
+                                    closeModal();
+                                });
+                            }}
+                            isDelete
+                        />
                     )}
                 </div>
             </div>
