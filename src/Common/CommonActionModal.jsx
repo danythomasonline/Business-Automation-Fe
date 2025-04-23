@@ -2,15 +2,15 @@ import React from 'react';
 import '../styles/admin-styles/scss/header.scss';
 import CustomModal from './CustomModal.jsx';
 
-function CustomDeleteModal({ showModal, closeModal, deleteTitle, handleDelete, isLoading }) {
+function CommonActionModal({ showModal, closeModal, title, handleAction, isLoading, isDelete }) {
     const renderBody = () => (
         <div className="modal-body">
             <div className="modal-data-content">
                 <div className="delete-modal-area">
                     <div class="profile-img">
-                        <img src="img/delete.svg" alt="sign" />
+                        {isDelete ? <img src="img/delete.svg" alt="sign" /> : <img src="img/warning.svg" alt="sign" />}
                     </div>
-                    <div class="popup-title">{deleteTitle}</div>
+                    <div class="popup-title">{title}</div>
                     <div class="two-btn logout-btn">
                         <button
                             type="submit"
@@ -23,7 +23,7 @@ function CustomDeleteModal({ showModal, closeModal, deleteTitle, handleDelete, i
                         <button
                             type="submit"
                             className="save btn-common green-btn"
-                            onClick={() => !isLoading && handleDelete()}
+                            onClick={() => !isLoading && handleAction()}
                             disabled={isLoading}
                         >
                             {isLoading ? (
@@ -64,4 +64,4 @@ function CustomDeleteModal({ showModal, closeModal, deleteTitle, handleDelete, i
     );
 }
 
-export default CustomDeleteModal;
+export default CommonActionModal;

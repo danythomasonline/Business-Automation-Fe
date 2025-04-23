@@ -160,6 +160,7 @@ const SubCategory = () => {
                                     closeModal();
                                 });
                             }}
+                            isDelete
                         />
                     )}
                 </div>

@@ -19,7 +19,7 @@ const UserLogin = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const isFacebookSdkLoaded = useFacebookSDK('2417231271989235');
+  const isFacebookSdkLoaded = useFacebookSDK('1018566980376461');
   const facebookLogin = useFacebookLogin();
 
   const { loginAction, loginLoading } = loginStore();
