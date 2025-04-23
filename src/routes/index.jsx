@@ -8,6 +8,7 @@ import AdminLayout from '../components/Layout/AdminLayout';
 import SubCategory from '../components/SubCategory';
 import UserLogin from '../components/UserLogin';
 import UserIndex from '../components/UserManagement';
+import UserProfile from '../components/UserManagement/UserProfile';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
 
@@ -54,6 +55,10 @@ export const router = createBrowserRouter([
                             {
                                 path: '/user-management',
                                 element: <UserIndex />,
+                            },
+                            {
+                                path: '/userProfile',
+                                element: <UserProfile />,
                             },
                         ],
                     },
