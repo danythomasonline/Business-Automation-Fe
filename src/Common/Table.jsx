@@ -136,9 +136,8 @@ const CommonTable = ({
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div className="container-fluid paginations">
-        <div className="row">
           <div className="pagination-iiner d-flex">
+            <div className="container-fuid">
             {!showEntriesTop && (
               <div className="left-sec">
                 <div className="dataTables_length">
@@ -241,9 +240,8 @@ const CommonTable = ({
                 </li>
               </ul>
             </div>
+            </div>
           </div>
-        </div>
-      </div>
     );
   };
 
