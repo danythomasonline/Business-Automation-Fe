@@ -1,6 +1,4 @@
 import axios from 'axios';
-import { removeItem } from '../helpers/localStorage';
-import useAlertReducer from '../store/toastReducer';
 import loginStore from '../store/loginReducer';
 
 const Gateway = axios.create({
