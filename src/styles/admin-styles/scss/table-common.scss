@@ -21,8 +21,14 @@ $primary-font:"Poppins", sans-serif;
 .table-responsive{
     // height: calc(100vh - 212px);
     height: calc(100vh - 223px);
+    @media ($sm-1679){
+        height: calc(100vh - 250px);
+    }
     @media ($sm-1199){
-        height: auto;
+        height: calc(100vh - 230px);
+    }
+    @media ($sm-767){
+        height: calc(100vh - 315px);
     }
     &::-webkit-scrollbar {
         width: 3px;
@@ -165,11 +171,11 @@ line-height: 22px;
                         font-weight: 500;
                         font-size: 18px;
                         @media ($sm-1679) {
-                            padding: 25px 30px 20px;
+                            padding: 20px 30px 20px;
                             font-size: 16px;
                         }
                         @media ($sm-1441) {
-                            padding: 20px 30px 20px;
+                            padding: 15px 30px 15px;
                             font-size: 15px;
                         }
                     }
@@ -259,7 +265,7 @@ line-height: 22px;
                         @media ($sm-767) {
                             padding: 10px 20px 10px;
                         }
-                        @media ($sm-479) {
+                        @media ($sm-579) {
                             flex-direction: column;
                         }
                         .btn {
@@ -300,7 +306,7 @@ line-height: 22px;
                             @media ($sm-991) {
                                 height: 38px;
                             }
-                            @media ($sm-479) {
+                            @media ($sm-579) {
                                 width: 100%;
                                 max-width: 100%;
                                 margin-left: 0px;
@@ -329,7 +335,7 @@ line-height: 22px;
                             flex-grow: 1;
                             justify-content: flex-end;
                             margin-left: auto;
-                            @media ($sm-479) {
+                            @media ($sm-579) {
                                 flex-direction: column;
                                 margin-left: 0;
                             }
@@ -435,6 +441,7 @@ line-height: 22px;
         @media($sm-991){
             margin: 15px 0px;
             width: calc(100% - 116px);
+            flex-grow: 1;
         }
         @media($sm-479){
             margin: 15px 0px 15px 0px;
@@ -929,7 +936,7 @@ line-height: 22px;
 .prospect{
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 58px);
     @media ($sm-991){
         min-height: auto;
     }

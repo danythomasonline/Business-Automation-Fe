@@ -20,7 +20,7 @@
         flex: 1;
         .page-body{
             padding: 0 14px;
-            max-height: calc(100vh - 122px);
+            max-height: calc(100vh - 58px);
             overflow: hidden;
             @media ($sm-1199){
                 overflow: auto;
@@ -36,12 +36,17 @@
             color:$colorPrimary;
             @media ($sm-1679){
                 font-size: 18px;
+                padding: 0 10px;
             }
             @media ($sm-1441){
                 font-size: 17px;
             }
+            @media ($sm-1199){
+                padding: 0 10px;
+            }
             @media ($sm-991){
                 font-size: 16px;
+                padding: 0 10px;
             }
         }
     }
