@@ -1,7 +1,7 @@
 import React from 'react';
 import { Dropdown } from 'react-bootstrap';
 import loginStore from '../../../store/loginReducer';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getItem } from '../../../helpers/localStorage';
 
 const Header = () => {
@@ -120,7 +120,7 @@ const Header = () => {
                         <span className="ico">
                           <img src="img/change-password.svg" alt="Channels" />
                         </span>
-                        <span className="txt">Change Password</span>
+                        <Link to='/change-password' className="txt">Change Password</Link>
                       </Dropdown.Item>
                     </li>
                     <li className="mob-only-items">

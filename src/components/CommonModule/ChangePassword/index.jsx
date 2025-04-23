@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import toastStore from '../../../store/toastReducer';
+import userStore from '../../../store/userReducer';
+import '../../../styles/admin-styles/scss/profile.scss';
+
+const ChangePassword = () => {
+    const { setError } = toastStore();
+
+    const [oldPassword, setOldPassword] = useState('');
+    const [newPassword, setNewPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+
+    const { updatePassword } = userStore();
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (newPassword !== confirmPassword) {
+            setError('New passwords do not match!');
+            return;
+        }
+
+        updatePassword({ password: newPassword, old_password: oldPassword });
+    };
+
+    const handleCancel = () => {
+        // Optionally clear fields or redirect
+        setOldPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+    };
+
+    return (
+        <div className="page-body">
+            <div className="container-fluid">
+                <div className="row ">
+                    <div className="profile-sec">
+                        <div className="top-head">Change Password</div>
+                        <div className="profile-inner">
+                            <div className="change-password-fields col-md-12">
+                                <div className="lead-form">
+                                    <form onSubmit={handleSubmit}>
+                                        <div className="mb ">
+                                            <div className="permInputs row ">
+                                                <div className="col">
+                                                    <div className="form-floating desig-inp">
+                                                        <input
+                                                            type="password"
+                                                            className="form-control"
+                                                            id="floatingName"
+                                                            value={oldPassword}
+                                                            onChange={(e) => setOldPassword(e.target.value)}
+                                                        />
+                                                        <label for="floatingInput">Old password</label>
+                                                    </div>
+                                                </div>
+                                                <div className="col">
+                                                    <div className="form-floating desc-input">
+                                                        <input
+                                                            type="password"
+                                                            className="form-control"
+                                                            id="floatingDesc"
+                                                            value={newPassword}
+                                                            onChange={(e) => setNewPassword(e.target.value)}
+                                                        />
+                                                        <label for="floatingPassword">New Password</label>
+                                                    </div>
+                                                </div>
+                                                <div className="col">
+                                                    <div className="form-floating desc-input">
+                                                        <input
+                                                            type="password"
+                                                            className="form-control"
+                                                            id="floatingDesc"
+                                                            value={confirmPassword}
+                                                            onChange={(e) => setConfirmPassword(e.target.value)}
+                                                        />
+                                                        <label for="floatingPassword">Re-enter the new password</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="two-btn chg-pwd">
+                                            <button type="submit" className="btn btn-outline" onClick={handleCancel}>
+                                                Cancel
+                                            </button>
+                                            <button type="submit" className="save btn-common green-btn">
+                                                Submit
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ChangePassword;
