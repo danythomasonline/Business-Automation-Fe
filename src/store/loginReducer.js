@@ -1,7 +1,7 @@
 import { create } from 'zustand';
-import axiosGateway from '../config/serviceConfig';
 import toastStore from './toastReducer';
 import { getAuthData, setItem } from '../helpers/localStorage';
+import { userLogin } from '../service/user';
 
 const { isLoggedIn } = getAuthData();
 const loginStore = create((set) => ({
@@ -14,7 +14,7 @@ const loginStore = create((set) => ({
     set({ loginLoading: true, error: null });
 
     try {
-      const response = await axiosGateway.post('/auth/login', loginData);
+      const response = await userLogin(loginData);
       console.log('response', response);
       setSuccess('Login successful');
       if (response?.status === 200) {

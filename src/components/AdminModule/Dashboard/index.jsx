@@ -1,6 +1,23 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import dashboardStore from '../../../store/dashboardReducer';
 
 const Dashboard = () => {
+  const { getDashboardData, dashboardData } = dashboardStore();
+
+  const dashboardConfig = {
+    users_count: { label: 'No. Of Users', icon: 'img/user-dash.svg' },
+    website_count: { label: 'No. of Websites', icon: 'img/web-dash.svg' },
+    category_count: { label: 'No. Of Category', icon: 'img/category-dash.svg' },
+    subCategory_count: {
+      label: 'No. Of Sub Category',
+      icon: 'img/sub-category-dash.svg',
+    },
+  };
+
+  useEffect(() => {
+    getDashboardData();
+  }, []);
+
   return (
     <div className="page-body">
       <div className="prospect">
@@ -13,42 +30,19 @@ const Dashboard = () => {
             </div>
           </div>
           <div className="count-section">
-            <div className="card">
-              <div className="icon project">
-                <img src="img/user-dash.svg" />
+            {Object.keys(dashboardConfig ?? {}).map((e) => (
+              <div className="card">
+                <div className="icon project">
+                  <img src={dashboardConfig?.[e]?.icon} />
+                </div>
+                <div className="card-cont">
+                  <div className="sub-heading">
+                    {dashboardConfig?.[e]?.label}
+                  </div>
+                  <div className="count-slot">{dashboardData?.[e]}</div>
+                </div>
               </div>
-              <div className="card-cont">
-                <div className="sub-heading">No. Of Users</div>
-                <div className="count-slot">94</div>
-              </div>
-            </div>
-            <div className="card">
-              <div className="icon project">
-                <img src="img/web-dash.svg" />
-              </div>
-              <div className="card-cont">
-                <div className="sub-heading">No. of Websites</div>
-                <div className="count-slot">94</div>
-              </div>
-            </div>
-            <div className="card">
-              <div className="icon project">
-                <img src="img/category-dash.svg" />
-              </div>
-              <div className="card-cont">
-                <div className="sub-heading">No. Of Category</div>
-                <div className="count-slot">94</div>
-              </div>
-            </div>
-            <div className="card">
-              <div className="icon project">
-                <img src="img/sub-category-dash.svg" />
-              </div>
-              <div className="card-cont">
-                <div className="sub-heading">No. Of Sub Category</div>
-                <div className="count-slot">94</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

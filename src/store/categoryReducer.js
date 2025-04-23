@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import axiosGateway from '../config/serviceConfig';
 import toastStore from './toastReducer';
 import {
   getCategoryById,
@@ -84,7 +83,7 @@ const categoryStore = create((set, get) => ({
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ isLoading: true });
-      const response = await patchCategory(id, data);
+      await patchCategory(id, data);
       set({ isLoading: false, exitModal: true });
       setSuccess('Category deleted successfully');
       get().getCategory({});
