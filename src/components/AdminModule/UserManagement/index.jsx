@@ -111,20 +111,6 @@ export const UserIndex = () => {
     { label: 'BLOCKED', value: '3' },
   ];
 
-  const handleStatusChange = (selected, row) => {
-    const selectedValue = selected?.value;
-    console.log('Selected value:', selectedValue); // For debugging
-
-    if (!selected || selectedValue === row.status) {
-      return; // No need to update if the status is the same
-    }
-
-    const newStatus = selectedValue;
-    patchUser(row.id, { status: newStatus }, null, () => {
-      setEditingStatusUserId(null);
-    });
-  };
-
   const selectRef = useRef(null);
 
   useEffect(() => {
@@ -157,7 +143,7 @@ export const UserIndex = () => {
             onChange={(selected) => {
               const selectedValue = selected.value;
               if (selectedValue !== row.status) {
-                patchUser(row.id, { status: selectedValue }, null, () => {
+                patchUser(row?.id, { status: selectedValue }, null, () => {
                   setEditingStatusUserId(null);
                 });
               } else {
