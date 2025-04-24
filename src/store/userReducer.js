@@ -40,10 +40,10 @@ const userStore = create((set, get) => ({
     patchUser: async (id, payload, message) => {
         const { setSuccess, setError } = toastStore.getState();
         try {
-            set({ patchUserLoading: true });
+            set({ patchUserLoading: id });
             const response = await patchUser(id, payload);
             set({ patchUserLoading: false, exitModal: true });
-            setSuccess(message || response?.data?.message || 'Category updated successfully');
+            setSuccess(message || response?.data?.message || 'User updated successfully');
             get().getUser({});
             get().getUserById(id);
         } catch (error) {
