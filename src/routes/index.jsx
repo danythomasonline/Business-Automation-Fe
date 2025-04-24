@@ -17,11 +17,14 @@ import UserLayout from '../layout/UserLayout';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
 import RoleRoute from './RoleRoute';
+import ResetPassword from '../components/CommonModule/ResetPassword';
+import Page404 from '../components/AdminModule/UserManagement/page404';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
+    errorElement: <Page404 />,
     children: [
       {
         element: <PublicRoutes />,
@@ -41,6 +44,10 @@ export const router = createBrowserRouter([
           {
             path: '/forgot-password',
             element: <ForgotPassword />,
+          },
+          {
+            path: '/reset-password/:id',
+            element: <ResetPassword />,
           },
         ],
       },
