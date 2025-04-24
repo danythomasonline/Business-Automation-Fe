@@ -7,13 +7,14 @@ import SubCategory from '../components/AdminModule/SubCategory';
 import UserIndex from '../components/AdminModule/UserManagement';
 import UserProfile from '../components/AdminModule/UserManagement/UserProfile';
 import ChangePassword from '../components/CommonModule/ChangePassword';
+import ForgotPassword from '../components/CommonModule/ForgotPassword';
 import LandingPage from '../components/CommonModule/LandingPage';
+import UserDashboard from '../components/UserModule/Dashboard';
 import UserLogin from '../components/UserModule/UserLogin';
 import AdminLayout from '../layout/AdminLayout';
+import UserLayout from '../layout/UserLayout';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
-import UserLayout from '../layout/UserLayout';
-import UserDashboard from '../components/UserModule/Dashboard';
 import RoleRoute from './RoleRoute';
 
 export const router = createBrowserRouter([
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
           {
             path: '/login',
             element: <UserLogin />,
+          },
+          {
+            path: '/forgot-password',
+            element: <ForgotPassword />,
           },
         ],
       },

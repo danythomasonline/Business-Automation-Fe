@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { changePassword, getUserById, getUserList, patchUser } from '../service/user.js';
+import { changePassword, forgotPasswordService, getUserById, getUserList, patchUser } from '../service/user.js';
 import toastStore from './toastReducer';
 
 const userStore = create((set, get) => ({
@@ -21,7 +21,7 @@ const userStore = create((set, get) => ({
             set({ userGetData: response.data, isGetLoading: false });
         } catch (error) {
             set({ isGetLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -33,7 +33,7 @@ const userStore = create((set, get) => ({
             set({ userDetail: response?.data, isLoading: false });
         } catch (error) {
             set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -48,7 +48,7 @@ const userStore = create((set, get) => ({
             get().getUserById(id);
         } catch (error) {
             set({ patchUserLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -62,7 +62,7 @@ const userStore = create((set, get) => ({
             get().getUser({});
         } catch (error) {
             set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
+            setError(error?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -77,7 +77,23 @@ const userStore = create((set, get) => ({
             setSuccess(response?.data?.message);
         } catch (err) {
             set({ isLoading: false });
-            const errorMessage = err?.response?.data?.message || err?.message || 'Something went wrong!';
+            const errorMessage = err?.data?.message || err?.message || 'Something went wrong!';
+            setError(errorMessage);
+        }
+    },
+
+    // forgot password
+    forgotPassword: async (data) => {
+        const { setError, setSuccess } = toastStore.getState();
+        try {
+            set({ isLoading: true });
+
+            const response = await forgotPasswordService(data);
+            set({ isLoading: false });
+            setSuccess(response?.data?.message);
+        } catch (err) {
+            set({ isLoading: false });
+            const errorMessage = err?.data?.message || err?.message || 'Something went wrong!';
             setError(errorMessage);
         }
     },
