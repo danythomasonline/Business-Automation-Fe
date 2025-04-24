@@ -1,17 +1,17 @@
-import React from 'react';
-import '../../../styles/user-styles/scss/common.scss';
-import '../../../styles/user-styles/scss/header.scss';
-import '../../../styles/user-styles/scss/footer.scss';
-import '../../../styles/user-styles/scss/forms.scss';
-import '../../../styles/user-styles/scss/signin.scss';
-import { useForm } from 'react-hook-form';
-import loginStore from '../../../store/loginReducer';
-import toastStore from '../../../store/toastReducer';
 import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
-import { NavLink } from 'react-router-dom';
-import useFacebookSDK from './useFacebookSDK';
+import React from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, NavLink } from 'react-router-dom';
+import loginStore from '../../../store/loginReducer';
+import toastStore from '../../../store/toastReducer';
+import '../../../styles/user-styles/scss/common.scss';
+import '../../../styles/user-styles/scss/footer.scss';
+import '../../../styles/user-styles/scss/forms.scss';
+import '../../../styles/user-styles/scss/header.scss';
+import '../../../styles/user-styles/scss/signin.scss';
 import useFacebookLogin from './useFacebookLogin';
+import useFacebookSDK from './useFacebookSDK';
 
 const UserLogin = () => {
   const {
@@ -161,9 +161,9 @@ const UserLogin = () => {
                         Remember me
                       </label>
                     </div>
-                    <a className="link" href="#">
+                    <Link to='/forgot-password' className="link" href="#">
                       Forgot Password?
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
