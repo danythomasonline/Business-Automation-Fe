@@ -18,7 +18,7 @@ import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
 import RoleRoute from './RoleRoute';
 import ResetPassword from '../components/CommonModule/ResetPassword';
-import Page404 from '../components/AdminModule/UserManagement/page404';
+import Page404 from '../Common/Page404';
 
 export const router = createBrowserRouter([
   {
