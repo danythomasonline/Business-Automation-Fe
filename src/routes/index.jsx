@@ -3,12 +3,13 @@ import App from '../App';
 import AdminLogin from '../components/AdminModule/AdminLogin';
 import { CategoryIndex } from '../components/AdminModule/CategoryManagement';
 import Dashboard from '../components/AdminModule/Dashboard';
-import LandingPage from '../components/CommonModule/LandingPage';
-import AdminLayout from '../layout/AdminLayout';
 import SubCategory from '../components/AdminModule/SubCategory';
-import UserLogin from '../components/UserModule/UserLogin';
 import UserIndex from '../components/AdminModule/UserManagement';
 import UserProfile from '../components/AdminModule/UserManagement/UserProfile';
+import ChangePassword from '../components/CommonModule/ChangePassword';
+import LandingPage from '../components/CommonModule/LandingPage';
+import UserLogin from '../components/UserModule/UserLogin';
+import AdminLayout from '../layout/AdminLayout';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
 import UserLayout from '../layout/UserLayout';
@@ -62,6 +63,10 @@ export const router = createBrowserRouter([
               {
                 element: <UserLayout />,
                 children: [{ path: 'dashboard', element: <UserDashboard /> }],
+              },
+              {
+                path: '/change-password',
+                element: <ChangePassword />,
               },
             ],
           },

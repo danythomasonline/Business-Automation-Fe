@@ -119,7 +119,7 @@ const CommonTable = ({
           index === currentPage;
         if (condition) pageNumbers.push(index);
       }
-      return [1, 20];
+      return pageNumbers;
     };
 
     const renderPageStart = () => {
@@ -136,9 +136,9 @@ const CommonTable = ({
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div className="container-fluid paginations">
-        <div className="row">
-          <div className="pagination-iiner d-flex">
+      <div className="pagination-iiner d-flex">
+        <div className="container-fluid">
+          <div className="pagination-wrp">
             {!showEntriesTop && (
               <div className="left-sec">
                 <div className="dataTables_length">
@@ -198,7 +198,7 @@ const CommonTable = ({
                         numbersToShow()?.length - 1 && (
                         <input
                           className="pageination-input"
-                          style={{ width: '146px' }}
+                          style={{ width: '30px' }}
                           type="text"
                           onKeyDown={(event) => {
                             if (

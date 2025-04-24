@@ -14,13 +14,13 @@
             max-width: calc(100% - 220px);  
         }
         @media($sm-991){
-            max-width: 100%;
-            padding-left: 72px;
+            max-width: calc(100% - 72px);
+            margin-left: 72px;
         }
         flex: 1;
         .page-body{
             padding: 0 14px;
-            max-height: calc(100vh - 122px);
+            max-height: calc(100vh - 58px);
             overflow: hidden;
             @media ($sm-1199){
                 overflow: auto;
@@ -29,11 +29,34 @@
     }
     .top-sec{
         padding: 25px 10px;
+        @media ($sm-1679){
+            padding: 20px 10px;
+        }
+        @media ($sm-1199){
+            padding: 15px 10px;
+        }
+        @media ($sm-767){
+            padding: 10px;
+        }
         .heading{
             font-size: 24px;
             font-weight: 600;
             font-family: $font-primary;
             color:$colorPrimary;
+            @media ($sm-1679){
+                font-size: 18px;
+                padding: 0 10px;
+            }
+            @media ($sm-1441){
+                font-size: 17px;
+            }
+            @media ($sm-1199){
+                padding: 0 10px;
+            }
+            @media ($sm-991){
+                font-size: 16px;
+                padding: 0 10px;
+            }
         }
     }
     .count-section{

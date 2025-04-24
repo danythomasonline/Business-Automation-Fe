@@ -1,6 +1,5 @@
 import axios from 'axios';
-import { removeItem } from '../helpers/localStorage';
-import useAlertReducer from '../store/toastReducer';
+import loginStore from '../store/loginReducer';
 
 const Gateway = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
@@ -29,26 +28,14 @@ Gateway.interceptors.request.use(
 Gateway.interceptors.response.use(
   (response) => response,
   ({ response }) => {
-    const { error } = useAlertReducer.getState();
+    const { logOutAction } = loginStore.getState();
     if (response?.data?.statusCode === 401) {
       if (
         response?.data?.message !==
           'E-mail Id or phone number already exists' &&
         response?.message !== 'E-mail Id or phone number already exists'
       )
-        error(response?.data?.message ?? response?.message);
-      setTimeout(() => {
-        window.location.href = '/';
-      }, 3000);
-      removeItem('accessToken');
-      removeItem('authData');
-    } else if (response?.data?.statusCode) {
-      if (
-        response?.data?.message !==
-          'E-mail Id or phone number already exists' &&
-        response?.message !== 'E-mail Id or phone number already exists'
-      )
-        error(response?.data?.message ?? response?.message);
+        logOutAction();
     }
     return Promise.reject(response);
   }

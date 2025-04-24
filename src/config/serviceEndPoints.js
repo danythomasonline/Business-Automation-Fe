@@ -3,6 +3,8 @@ const serviceEndPoints = {
   user: '/user-management',
   sub_cateory: '/subCategory-management',
   common: '/common',
+  adminDashboard: '/dashboard/admin',
+  login: 'auth/login',
 };
 
 export default serviceEndPoints;

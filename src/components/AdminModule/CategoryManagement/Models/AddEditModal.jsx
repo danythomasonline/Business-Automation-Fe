@@ -18,11 +18,17 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     status: '',
   });
 
+  const [errors, setErrors] = useState({
+    name: '',
+    status: '',
+  });
+
   const CATEGORY_STATUS = {
     APPROVED: '1',
     PENDING: '2',
     BLOCKED: '3',
   };
+
   const statusOptions = Object.keys(CATEGORY_STATUS).map((key) => ({
     label: key,
     value: CATEGORY_STATUS[key],
@@ -37,20 +43,41 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     } else {
       setFormData({ name: '', status: '' });
     }
+    setErrors({ name: '', status: '' });
   }, [categoryDetail, isEdit]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: '' });
+  };
+
+  const validateForm = () => {
+    let isValid = true;
+    const newErrors = { name: '', status: '' };
+
+    if (!formData.name.trim()) {
+      newErrors.name = 'Name is required';
+      isValid = false;
+    }
+
+    if (isEdit && !formData.status) {
+      newErrors.status = 'Status is required';
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!validateForm()) return;
+
     if (isEdit) {
       patchCategory(showModal?.id, formData);
     } else {
       postCategory({ name: formData?.name });
     }
-    closeModal();
   };
 
   const renderHeader = () => (
@@ -59,7 +86,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
         {isEdit ? 'Edit Category' : 'Add Category'}
       </h5>
       <button
-        isEdit="button"
+        type="button"
         className="btn-close"
         data-bs-dismiss="modal"
         aria-label="Close"
@@ -74,19 +101,19 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
         <div className="scroll-modal-wrp">
           <div className="form-floating desig-inp">
             <input
-              isEdit="text"
-              className="form-control"
+              type="text"
+              className={`form-control ${errors.name ? 'error-border' : ''}`}
               id="floatingName"
               placeholder="Category Name"
               name="name"
               value={formData.name}
               onChange={handleChange}
-              required
             />
             <label htmlFor="floatingName">
               Name <span className="star">*</span>
             </label>
           </div>
+
           {isEdit && (
             <div className="form-floating floating-label-select desig-inp react-select-wrapper">
               <Select
@@ -101,7 +128,9 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
                     target: { name: 'status', value: selected.value },
                   })
                 }
-                className="react-select"
+                className={`react-select ${
+                  errors.status ? 'error-border' : ''
+                }`}
                 classNamePrefix="react-select"
                 isSearchable={false}
               />
@@ -113,7 +142,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
         </div>
         <div className="two-btn">
           <button
-            isEdit="button"
+            type="button"
             className="btn-common close"
             onClick={closeModal}
           >

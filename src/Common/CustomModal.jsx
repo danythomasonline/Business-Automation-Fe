@@ -21,7 +21,6 @@ export default function CustomModal({
   isLoading,
   isNoCloseButton,
 }) {
-  const location = useLocation();
   // const titleName = getSidenavTitle(location?.pathname);
 
   return (
@@ -35,12 +34,7 @@ export default function CustomModal({
       centered={!disableCenter}
     >
       {(header || defaultHeader || isLoading) && (
-        <Modal.Header
-          style={
-            (isLoading && !defaultHeader && !header && { padding: '0' }) || {}
-          }
-        >
-          {isLoading && <div className="animate-progress top-position" />}
+        <Modal.Header>
           {header ||
             (defaultHeader && (
               <h5 className="modal-title">{`${defaultHeader}`}</h5>

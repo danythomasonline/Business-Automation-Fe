@@ -9,3 +9,8 @@ export const getUserById = (id) =>
 
 export const patchUser = (id, params) =>
   Gateway.patch(`${serviceEndPoints.user}/${id}`, params);
+
+export const changePassword = (data) =>
+  Gateway.post(`${serviceEndPoints.user}/change-password`, data);
+
+export const userLogin = (data) => Gateway.post(serviceEndPoints.login, data);

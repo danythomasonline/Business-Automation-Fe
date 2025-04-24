@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import axiosGateway from '../config/serviceConfig';
 import toastStore from './toastReducer';
 import {
   getCategoryById,
@@ -16,8 +15,6 @@ const categoryStore = create((set, get) => ({
   isGetLoading: false,
   errorMessage: null,
   exitModal: false,
-  isGetByIdLoading: false,
-  isDeleteLoading: false,
 
   // POST: Add Category
   postCategory: async (payload) => {
@@ -31,9 +28,9 @@ const categoryStore = create((set, get) => ({
     } catch (error) {
       set({
         isLoading: false,
-        errorMessage: error?.response?.data?.message || error.message,
+        errorMessage: error?.data?.message || error.message,
       });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -47,7 +44,7 @@ const categoryStore = create((set, get) => ({
       set({ categoryGetData: response.data, isGetLoading: false });
     } catch (error) {
       set({ isGetLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -77,7 +74,7 @@ const categoryStore = create((set, get) => ({
       get().getCategory({});
     } catch (error) {
       set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
