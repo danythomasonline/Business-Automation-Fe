@@ -183,15 +183,23 @@
         }
         .greetings-title{
             font-size: 26px;
+            line-height: 32px;
             font-weight: 600;
             margin-bottom: 23px;
             @media ($sm-1679){
-                font-size: 26px;
+                font-size: 24px;
+                line-height: 30px;
                 margin-bottom: 20px;
             }
             @media ($sm-1441){
-                font-size: 24px;
+                font-size: 22px;
+                line-height: 28px;
                 margin-bottom: 15px;
+            }
+            @media ($sm-1199){
+                font-size: 20px;
+                line-height: 26px;
+                margin-bottom: 10px;
             }
         }
         .greetings-txt{
