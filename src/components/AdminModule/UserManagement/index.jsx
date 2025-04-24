@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import AddEditModal from './Modal/EditModal.jsx';
 import userStore from '../../../store/userReducer.js';
 import CommonTable from '../../../Common/Table.jsx';
@@ -9,6 +9,7 @@ import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import EditModal from './Modal/EditModal.jsx';
 import Select from 'react-select';
 import Loader from '../../../Common/Loader.jsx';
+import CustomSelect from '../../../Common/CustomSelect.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -103,20 +104,87 @@ export const UserIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
-  const statusOptions = Object.entries(USER_STATUS)?.map(([label, value]) => ({
-    label,
-    value,
-  }));
+  const statusOptions = [
+    { label: 'DELETED', value: '0' },
+    { label: 'APPROVED', value: '1' },
+    { label: 'PENDING', value: '2' },
+    { label: 'BLOCKED', value: '3' },
+  ];
 
   const handleStatusChange = (selected, row) => {
-    if (selected?.value === row.status) {
-      return;
+    const selectedValue = selected?.value;
+    console.log('Selected value:', selectedValue); // For debugging
+
+    if (!selected || selectedValue === row.status) {
+      return; // No need to update if the status is the same
     }
 
-    const newStatus = selected.value;
+    const newStatus = selectedValue;
     patchUser(row.id, { status: newStatus }, null, () => {
       setEditingStatusUserId(null);
     });
+  };
+
+  const selectRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (selectRef.current && !selectRef.current.contains(event.target)) {
+        setEditingStatusUserId(null); // Close dropdown on outside click
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  const renderStatus = (row) => {
+    const statusName = Object.keys(USER_STATUS)?.find(
+      (key) => USER_STATUS[key] === row.status.toString()
+    );
+
+    if (editingStatusUserId === row.id) {
+      return (
+        <div className="loan-status-wrp" ref={selectRef}>
+          <CustomSelect
+            name="status"
+            options={statusOptions}
+            value={statusOptions.find((opt) => opt.value === row.status)}
+            isLoading={false}
+            onChange={(selected) => {
+              const selectedValue = selected.value;
+              if (selectedValue !== row.status) {
+                patchUser(row.id, { status: selectedValue }, null, () => {
+                  setEditingStatusUserId(null);
+                });
+              } else {
+                setEditingStatusUserId(null);
+              }
+            }}
+            classNamePrefix="react-select"
+            isSearchable={false}
+            isClearable={false}
+            showIndicator
+            isDisabled={false}
+          />
+        </div>
+      );
+    }
+
+    return (
+      <button
+        className={`btn btn-status ${
+          statusName ? statusName.toLowerCase() : ''
+        }`}
+        onClick={() => setEditingStatusUserId(row.id)}
+      >
+        {statusName || 'Unknown'}
+        <img src="img/pen.svg" alt="edit" />
+      </button>
+    );
   };
 
   const columns = [
@@ -162,43 +230,9 @@ export const UserIndex = () => {
       thclass: 'status-th',
       contentClass: 'status',
       sort: true,
-      cell: ({ row }) => {
-        const statusName = Object.keys(USER_STATUS)?.find(
-          (key) => USER_STATUS[key] === row.status.toString()
-        );
-        return (
-          <>
-            <>
-              {editingStatusUserId === row.id ? (
-                <Select
-                  name="status"
-                  options={statusOptions}
-                  value={statusOptions?.find((opt) => opt.value === row.status)}
-                  isLoading={patchUserLoading}
-                  onChange={(selected) => handleStatusChange(selected, row)}
-                  classNamePrefix="react-select"
-                  isSearchable={false}
-                  isClearable={false}
-                  isDisabled={
-                    patchUserLoading || selectedUser?.status === row?.status
-                  }
-                />
-              ) : (
-                <button
-                  className={`btn btn-status ${
-                    statusName ? statusName.toLowerCase() : ''
-                  }`}
-                  onClick={() => setEditingStatusUserId(row.id)} // Set user ID for editing status
-                >
-                  {statusName || 'Unknown'}
-                  <img src="img/pen.svg" alt="edit" />
-                </button>
-              )}
-            </>
-          </>
-        );
-      },
+      cell: ({ row }) => renderStatus(row),
     },
+
     {
       name: 'Actions',
       selector: 'actions',
