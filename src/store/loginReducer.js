@@ -28,8 +28,9 @@ const loginStore = create((set) => ({
         });
       } else setError(response?.message || 'Invalid email or password');
     } catch (err) {
-      setError(err?.response?.data?.message || 'Invalid email or password');
-      set({ loginError: err.message, loginLoading: false });
+      console.log('err', err);
+      setError(err?.data?.message || 'Invalid email or password');
+      set({ loginError: err?.data?.message, loginLoading: false });
     }
   },
   logOutAction: () => {

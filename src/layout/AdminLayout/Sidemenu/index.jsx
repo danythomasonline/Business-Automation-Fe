@@ -15,7 +15,7 @@ const Sidemenu = () => {
   };
 
   const menus = [
-    { label: 'Dashboard', to: '/dashboard', icon: 'img/category-icon.svg' },
+    { label: 'Dashboard', to: '/admin-dashboard', icon: 'img/category-icon.svg' },
     {
       label: 'User/Client Management',
       to: '/user-management',
