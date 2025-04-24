@@ -4,8 +4,14 @@ import categoryStore from '../../../../store/categoryReducer';
 import Select from 'react-select';
 
 const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
-  const { isLoading, categoryDetail, postCategory, patchCategory } =
-    categoryStore();
+  const {
+    isLoading,
+    categoryDetail,
+    postCategory,
+    patchCategory,
+    isGetByIdLoading,
+  } = categoryStore();
+  console.log('isGetByIdLoading', isGetByIdLoading);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -13,7 +19,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
   });
 
   const CATEGORY_STATUS = {
-    DELETED: '0',
     APPROVED: '1',
     PENDING: '2',
     BLOCKED: '3',
@@ -114,7 +119,18 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
           >
             Close
           </button>
-          <button isEdit="submit" className="save btn-common green-btn">
+          <button
+            type="submit"
+            className="save btn-common green-btn"
+            disabled={isLoading || isGetByIdLoading}
+          >
+            {isLoading ? (
+              <span
+                className="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            ) : null}
             {isEdit ? 'Update' : 'Save'}
           </button>
         </div>

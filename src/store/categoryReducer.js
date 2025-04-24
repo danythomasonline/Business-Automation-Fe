@@ -15,7 +15,9 @@ const categoryStore = create((set, get) => ({
   isLoading: false,
   isGetLoading: false,
   errorMessage: null,
-  exitModal: true,
+  exitModal: false,
+  isGetByIdLoading: false,
+  isDeleteLoading: false,
 
   // POST: Add Category
   postCategory: async (payload) => {
@@ -53,12 +55,12 @@ const categoryStore = create((set, get) => ({
   getCategoryById: async (id) => {
     const { setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ isGetByIdLoading: true });
       const response = await getCategoryById(id);
-      set({ categoryDetail: response.data, isLoading: false });
+      set({ categoryDetail: response.data, isGetByIdLoading: false });
     } catch (error) {
-      set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      set({ isGetByIdLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -66,7 +68,7 @@ const categoryStore = create((set, get) => ({
   patchCategory: async (id, payload, message) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ isLoading: id });
       const response = await patchCategory(id, payload);
       set({ isLoading: false, exitModal: true });
       setSuccess(
@@ -83,14 +85,14 @@ const categoryStore = create((set, get) => ({
   deleteCategory: async ({ id, data }) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
-      const response = await patchCategory(id, data);
-      set({ isLoading: false, exitModal: true });
+      set({ isDeleteLoading: true });
+      await patchCategory(id, data);
+      set({ isDeleteLoading: false, exitModal: true });
       setSuccess('Category deleted successfully');
       get().getCategory({});
     } catch (error) {
-      set({ isLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      set({ isDeleteLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 }));

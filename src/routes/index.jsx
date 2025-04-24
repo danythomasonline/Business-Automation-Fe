@@ -11,6 +11,9 @@ import UserIndex from '../components/AdminModule/UserManagement';
 import UserProfile from '../components/AdminModule/UserManagement/UserProfile';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
+import UserLayout from '../layout/UserLayout';
+import UserDashboard from '../components/UserModule/Dashboard';
+import RoleRoute from './RoleRoute';
 
 export const router = createBrowserRouter([
   {
@@ -38,27 +41,27 @@ export const router = createBrowserRouter([
         element: <PrivateRoute />,
         children: [
           {
-            element: <AdminLayout />,
+            element: <RoleRoute allowedRole="1" />,
             children: [
               {
-                path: '/dashboard',
-                element: <Dashboard />,
+                element: <AdminLayout />,
+                children: [
+                  { path: 'admin-dashboard', element: <Dashboard /> },
+                  { path: 'category-management', element: <CategoryIndex /> },
+                  { path: 'sub-category-management', element: <SubCategory /> },
+                  { path: 'user-management', element: <UserIndex /> },
+                  { path: 'userProfile', element: <UserProfile /> },
+                  { path: 'change-password', element: <ChangePassword /> },
+                ],
               },
+            ],
+          },
+          {
+            element: <RoleRoute allowedRole="2" />, // User Routes
+            children: [
               {
-                path: '/category-management',
-                element: <CategoryIndex />,
-              },
-              {
-                path: '/sub-category-management',
-                element: <SubCategory />,
-              },
-              {
-                path: '/user-management',
-                element: <UserIndex />,
-              },
-              {
-                path: '/userProfile',
-                element: <UserProfile />,
+                element: <UserLayout />,
+                children: [{ path: 'dashboard', element: <UserDashboard /> }],
               },
             ],
           },

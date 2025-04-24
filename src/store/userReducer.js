@@ -37,22 +37,20 @@ const userStore = create((set, get) => ({
     }
   },
 
-  patchUser: async (id, payload, message) => {
-    const { setSuccess, setError } = toastStore.getState();
-    try {
-      set({ patchUserLoading: true });
-      const response = await patchUser(id, payload);
-      set({ patchUserLoading: false, exitModal: true });
-      setSuccess(
-        message || response?.data?.message || 'Category updated successfully'
-      );
-      get().getUser({});
-      get().getUserById(id);
-    } catch (error) {
-      set({ patchUserLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
-    }
-  },
+    patchUser: async (id, payload, message) => {
+        const { setSuccess, setError } = toastStore.getState();
+        try {
+            set({ patchUserLoading: id });
+            const response = await patchUser(id, payload);
+            set({ patchUserLoading: false, exitModal: true });
+            setSuccess(message || response?.data?.message || 'User updated successfully');
+            get().getUser({});
+            get().getUserById(id);
+        } catch (error) {
+            set({ patchUserLoading: false });
+            setError(error?.response?.data?.message || 'Something went wrong!');
+        }
+    },
 
   deleteUser: async ({ id, data }) => {
     const { setSuccess, setError } = toastStore.getState();
