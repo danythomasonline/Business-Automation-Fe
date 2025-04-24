@@ -9,6 +9,7 @@ import UserProfile from '../components/AdminModule/UserManagement/UserProfile';
 import ChangePassword from '../components/CommonModule/ChangePassword';
 import LandingPage from '../components/CommonModule/LandingPage';
 import UserLogin from '../components/UserModule/UserLogin';
+import Business from '../components/UserModule/Business';
 import AdminLayout from '../layout/AdminLayout';
 import PrivateRoute from './PrivateRoute';
 import PublicRoutes from './PublicRoutes';
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
                     element: <ChangePassword />,
                   },
                   { path: 'userProfile', element: <UserProfile /> },
+                  { path: 'business', element: <Business /> },
                 ],
               },
             ],
