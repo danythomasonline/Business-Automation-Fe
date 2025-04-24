@@ -12,6 +12,7 @@ export const CategoryIndex = () => {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  const [blockCategoryModal, setBlockCategoryModal] = useState(null);
 
   const {
     postCategory,
@@ -167,11 +168,7 @@ export const CategoryIndex = () => {
               className="btn btn-action block"
               onClick={() => {
                 if (row?.status !== '3') {
-                  patchCategory(
-                    row?.id,
-                    { status: '3' },
-                    'Category blocked successfully'
-                  );
+                  setBlockCategoryModal(row);
                 }
               }}
               disabled={row?.status === '3'}
@@ -262,6 +259,24 @@ export const CategoryIndex = () => {
               )}?`}
               isDelete
               handleAction={handleDelete}
+            />
+          )}
+          {blockCategoryModal && (
+            <CommonActionModal
+              showModal={!!blockCategoryModal}
+              closeModal={() => setBlockCategoryModal(null)}
+              title={`Are you sure you want to block ${renderName(
+                blockCategoryModal
+              )}?`}
+              handleAction={async () => {
+                await patchCategory(
+                  blockCategoryModal?.id,
+                  { status: '3' },
+                  'Catgeory blocked successfully'
+                );
+                setBlockCategoryModal(null);
+              }}
+              isLoading={isLoading === blockCategoryModal?.id}
             />
           )}
         </div>
