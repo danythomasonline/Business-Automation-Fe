@@ -7,6 +7,7 @@ function CustomSelect({
   className,
   value,
   onChange,
+  disabled,
   ...rest
 }) {
   const { isMulti } = { ...rest };
@@ -19,6 +20,7 @@ function CustomSelect({
   return (
     <Select
       value={value}
+      isDisabled={disabled}
       onChange={onChange}
       classNamePrefix="react-select"
       className={classNames.join(' ')}

@@ -139,7 +139,7 @@ export const UserIndex = () => {
             name="status"
             options={statusOptions}
             value={statusOptions.find((opt) => opt.value === row.status)}
-            isLoading={false}
+            isLoading={patchUserLoading}
             onChange={(selected) => {
               const selectedValue = selected.value;
               if (selectedValue !== row.status) {
@@ -150,6 +150,7 @@ export const UserIndex = () => {
                 setEditingStatusUserId(null);
               }
             }}
+            disabled={patchUserLoading}
             classNamePrefix="react-select"
             isSearchable={false}
             isClearable={false}
