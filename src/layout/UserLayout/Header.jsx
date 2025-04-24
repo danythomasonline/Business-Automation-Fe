@@ -1,11 +1,14 @@
 import React from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { getItem } from '../../helpers/localStorage';
 import { Dropdown } from 'react-bootstrap';
+import loginStore from '../../store/loginReducer';
 
 const Header = () => {
   const location = useLocation();
+  const Navigate = useNavigate();
   const authData = JSON.parse(getItem('authData') || '{}');
+  const { logOutAction } = loginStore();
 
   const menus = [
     { label: 'Dashboard', to: '/dashboard' },
@@ -54,43 +57,50 @@ const Header = () => {
               ))}
             </ul>
           </div>
-          <div class="profile-blk">
-            <div class="profile-pic">
-              <img src="img/user.png" alt="" />
-            </div>
-            <div class="profile-cont dropdown">
-              <a
-                href=""
-                class="dropdown-toggle dtl-wrp"
-                type="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
+          <Dropdown as="li" className="nav-item profile-blk">
+            <Dropdown.Toggle
+              as="div"
+              className="nav-link d-flex align-items-center gap-2 p-0"
+              id="profileDropdown"
+            >
+              {/* avatar */}
+              <div className="profile-pic">
+                <img src={authData?.image || 'img/user.png'} alt="user" />
+              </div>
+
+              {/* name + role */}
+              <div className="profile-cont">
                 <span className="usr-title">
                   {authData?.first_name}
                   {authData?.last_name ? ` ${authData.last_name}` : ''}
                 </span>
-                <span class="usr-desig">User</span>
-              </a>
-              <ul className="dropdown-menu ">
-                <li>
-                  <NavLink className="dropdown-item" to="/profile">
-                    Profile
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink className="dropdown-item" to="/change-password">
-                    Change password
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink className="dropdown-item" to="/logout">
-                    Logout
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
-          </div>
+                <span className="usr-desig d-block">Admin</span>
+              </div>
+            </Dropdown.Toggle>
+
+            <Dropdown.Menu align="end">
+              <Dropdown.Item as={Link} to="/userProfile">
+                Profile
+              </Dropdown.Item>
+
+              <Dropdown.Item
+                as={Link}
+                to="/change-password"
+                className="mob-only-items"
+              >
+                Change password
+              </Dropdown.Item>
+
+              <Dropdown.Item
+                as="button"
+                type="button"
+                className="mob-only-items"
+                onClick={logOutAction}
+              >
+                Logout
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
         </div>
       </nav>
     </header>

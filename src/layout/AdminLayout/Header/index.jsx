@@ -103,7 +103,7 @@ const Header = () => {
                         as="a"
                         href="#"
                         onClick={() => {
-                          Navigate('/userProfile');
+                          Navigate('/adminProfile');
                         }}
                       >
                         <span className="img">
@@ -120,7 +120,7 @@ const Header = () => {
                         <span className="ico">
                           <img src="img/change-password.svg" alt="Channels" />
                         </span>
-                        <Link to='/change-password' className="txt">Change Password</Link>
+                        <Link to='/admin-change-password' className="txt">Change Password</Link>
                       </Dropdown.Item>
                     </li>
                     <li className="mob-only-items">

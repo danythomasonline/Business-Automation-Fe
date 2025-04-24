@@ -51,8 +51,11 @@ export const router = createBrowserRouter([
                   { path: 'category-management', element: <CategoryIndex /> },
                   { path: 'sub-category-management', element: <SubCategory /> },
                   { path: 'user-management', element: <UserIndex /> },
-                  { path: 'userProfile', element: <UserProfile /> },
-                  { path: 'change-password', element: <ChangePassword /> },
+                  { path: 'adminProfile', element: <UserProfile /> },
+                  {
+                    path: 'admin-change-password',
+                    element: <ChangePassword />,
+                  },
                 ],
               },
             ],
@@ -62,11 +65,14 @@ export const router = createBrowserRouter([
             children: [
               {
                 element: <UserLayout />,
-                children: [{ path: 'dashboard', element: <UserDashboard /> }],
-              },
-              {
-                path: '/change-password',
-                element: <ChangePassword />,
+                children: [
+                  { path: 'dashboard', element: <UserDashboard /> },
+                  {
+                    path: 'change-password',
+                    element: <ChangePassword />,
+                  },
+                  { path: 'userProfile', element: <UserProfile /> },
+                ],
               },
             ],
           },
