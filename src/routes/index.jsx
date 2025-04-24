@@ -46,7 +46,7 @@ export const router = createBrowserRouter([
             element: <ForgotPassword />,
           },
           {
-            path: '/reset-password/:id',
+            path: '/verify-link/:id',
             element: <ResetPassword />,
           },
         ],
