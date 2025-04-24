@@ -11,6 +11,7 @@ import ForgotPassword from '../components/CommonModule/ForgotPassword';
 import LandingPage from '../components/CommonModule/LandingPage';
 import UserDashboard from '../components/UserModule/Dashboard';
 import UserLogin from '../components/UserModule/UserLogin';
+import Business from '../components/UserModule/Business';
 import AdminLayout from '../layout/AdminLayout';
 import UserLayout from '../layout/UserLayout';
 import PrivateRoute from './PrivateRoute';
@@ -56,8 +57,11 @@ export const router = createBrowserRouter([
                   { path: 'category-management', element: <CategoryIndex /> },
                   { path: 'sub-category-management', element: <SubCategory /> },
                   { path: 'user-management', element: <UserIndex /> },
-                  { path: 'userProfile', element: <UserProfile /> },
-                  { path: 'change-password', element: <ChangePassword /> },
+                  { path: 'adminProfile', element: <UserProfile /> },
+                  {
+                    path: 'admin-change-password',
+                    element: <ChangePassword />,
+                  },
                 ],
               },
             ],
@@ -67,11 +71,15 @@ export const router = createBrowserRouter([
             children: [
               {
                 element: <UserLayout />,
-                children: [{ path: 'dashboard', element: <UserDashboard /> }],
-              },
-              {
-                path: '/change-password',
-                element: <ChangePassword />,
+                children: [
+                  { path: 'dashboard', element: <UserDashboard /> },
+                  {
+                    path: 'change-password',
+                    element: <ChangePassword />,
+                  },
+                  { path: 'userProfile', element: <UserProfile /> },
+                  { path: 'business', element: <Business /> },
+                ],
               },
             ],
           },

@@ -7,6 +7,7 @@ const userStore = create((set, get) => ({
     userDetail: {},
     userById: {},
     isLoading: false,
+    userByIdLoading: false,
     isGetLoading: false,
     errorMessage: null,
     exitModal: false,
@@ -21,34 +22,35 @@ const userStore = create((set, get) => ({
             set({ userGetData: response.data, isGetLoading: false });
         } catch (error) {
             set({ isGetLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
+            setError(error?.response?.data?.message || 'Something went wrong!');
         }
     },
 
     getUserById: async (id) => {
         const { setError } = toastStore.getState();
         try {
-            set({ isLoading: true });
+            set({ userByIdLoading: true });
             const response = await getUserById(id);
-            set({ userDetail: response?.data, isLoading: false });
+            set({ userDetail: response?.data, userByIdLoading: false });
         } catch (error) {
-            set({ isLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
+            set({ userByIdLoading: false });
+            setError(error?.response?.data?.message || 'Something went wrong!');
         }
     },
 
-    patchUser: async (id, payload, message) => {
+    patchUser: async (id, payload, message, cb) => {
         const { setSuccess, setError } = toastStore.getState();
         try {
-            set({ patchUserLoading: id });
+            set({ patchUserLoading: true });
             const response = await patchUser(id, payload);
             set({ patchUserLoading: false, exitModal: true });
-            setSuccess(message || response?.data?.message || 'User updated successfully');
+            setSuccess(message || response?.data?.message || 'Category updated successfully');
             get().getUser({});
             get().getUserById(id);
+            cb && cb();
         } catch (error) {
             set({ patchUserLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
+            setError(error?.response?.data?.message || 'Something went wrong!');
         }
     },
 
@@ -62,7 +64,7 @@ const userStore = create((set, get) => ({
             get().getUser({});
         } catch (error) {
             set({ isLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
+            setError(error?.response?.data?.message || 'Something went wrong!');
         }
     },
 

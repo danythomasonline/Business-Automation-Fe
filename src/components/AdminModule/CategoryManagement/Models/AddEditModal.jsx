@@ -85,13 +85,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
       <h5 className="modal-title" id="addStoreModalLabel">
         {isEdit ? 'Edit Category' : 'Add Category'}
       </h5>
-      <button
-        type="button"
-        className="btn-close"
-        data-bs-dismiss="modal"
-        aria-label="Close"
-        onClick={closeModal}
-      ></button>
     </>
   );
 

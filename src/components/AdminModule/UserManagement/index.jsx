@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import AddEditModal from './Modal/EditModal.jsx';
 import userStore from '../../../store/userReducer.js';
 import CommonTable from '../../../Common/Table.jsx';
@@ -6,6 +6,10 @@ import CustomDeleteModal from '../../../Common/CommonActionModal.jsx';
 import CommonHeader from '../../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
+import EditModal from './Modal/EditModal.jsx';
+import Select from 'react-select';
+import Loader from '../../../Common/Loader.jsx';
+import CustomSelect from '../../../Common/CustomSelect.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -13,13 +17,14 @@ export const UserIndex = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [blockUserModal, setBlockUserModal] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [editingStatusUserId, setEditingStatusUserId] = useState(null); // State for tracking which user is being edited
 
   const {
     isLoading,
     getUser,
     isGetLoading,
     userGetData,
-    getUserById,
     exitModal,
     deleteUser,
     patchUser,
@@ -99,6 +104,75 @@ export const UserIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
+  const statusOptions = [
+    { label: 'DELETED', value: '0' },
+    { label: 'APPROVED', value: '1' },
+    { label: 'PENDING', value: '2' },
+    { label: 'BLOCKED', value: '3' },
+  ];
+
+  const selectRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (selectRef.current && !selectRef.current.contains(event.target)) {
+        setEditingStatusUserId(null); // Close dropdown on outside click
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  const renderStatus = (row) => {
+    const statusName = Object.keys(USER_STATUS)?.find(
+      (key) => USER_STATUS[key] === row.status.toString()
+    );
+
+    if (editingStatusUserId === row.id) {
+      return (
+        <div className="loan-status-wrp" ref={selectRef}>
+          <CustomSelect
+            name="status"
+            options={statusOptions}
+            value={statusOptions.find((opt) => opt.value === row.status)}
+            isLoading={false}
+            onChange={(selected) => {
+              const selectedValue = selected.value;
+              if (selectedValue !== row.status) {
+                patchUser(row?.id, { status: selectedValue }, null, () => {
+                  setEditingStatusUserId(null);
+                });
+              } else {
+                setEditingStatusUserId(null);
+              }
+            }}
+            classNamePrefix="react-select"
+            isSearchable={false}
+            isClearable={false}
+            showIndicator
+            isDisabled={false}
+          />
+        </div>
+      );
+    }
+
+    return (
+      <button
+        className={`btn btn-status ${
+          statusName ? statusName.toLowerCase() : ''
+        }`}
+        onClick={() => setEditingStatusUserId(row.id)}
+      >
+        {statusName || 'Unknown'}
+        <img src="img/pen.svg" alt="edit" />
+      </button>
+    );
+  };
+
   const columns = [
     {
       name: 'Email Address',
@@ -142,22 +216,9 @@ export const UserIndex = () => {
       thclass: 'status-th',
       contentClass: 'status',
       sort: true,
-      cell: ({ row }) => {
-        const statusName = Object.keys(USER_STATUS).find(
-          (key) => USER_STATUS[key] === row.status.toString()
-        );
-        return (
-          <button
-            className={`btn btn-status ${
-              statusName ? statusName.toLowerCase() : ''
-            }`}
-            data-tip={statusName === 'BLOCKED' ? 'This user is blocked' : ''}
-          >
-            {statusName || 'Unknown'}
-          </button>
-        );
-      },
+      cell: ({ row }) => renderStatus(row),
     },
+
     {
       name: 'Actions',
       selector: 'actions',
@@ -175,12 +236,13 @@ export const UserIndex = () => {
             <img src="img/eye-circle.svg" alt="eye" />
           </button>
           <Tooltip className="tooltip-action" id="edit" />
+
           <button
             className="btn btn-action edit"
-            // onClick={() => {
-            //   getUserById(row?.id);
-            //   setShowModal(row);
-            // }}
+            onClick={() => {
+              setSelectedUser(row);
+              setShowModal(true);
+            }}
             data-tooltip-id="edit"
             data-tooltip-content="Edit User"
           >
@@ -191,22 +253,21 @@ export const UserIndex = () => {
           <div
             data-tooltip-id="block"
             data-tooltip-content={
-              row?.status === '3'
-                ? 'This user is already blocked'
-                : 'Block this user'
+              row?.status === '3' ? 'Unblock user' : 'Block user'
             }
             className="tooltip-wrapper"
           >
             <button
               className="btn btn-action block"
               onClick={() => {
-                if (row?.status !== '3') {
-                  setBlockUserModal(row);
-                }
+                setBlockUserModal(row);
               }}
-              disabled={row?.status === '3'}
             >
-              <img src="img/usr-block.svg" alt="block" />
+              {row?.status === '3' ? (
+                <img src="img/usr-block.svg" alt="block" />
+              ) : (
+                <img src="img/usr-blocked.svg" alt="block" />
+              )}
             </button>
           </div>
 
@@ -214,8 +275,6 @@ export const UserIndex = () => {
           <button
             className="btn btn-action delete"
             type="button"
-            data-bs-toggle="modal"
-            data-bs-target="#deleteModal"
             onClick={() => setShowDeleteModal(row)}
             data-tip="Delete user"
             data-tooltip-id="delete"
@@ -270,10 +329,10 @@ export const UserIndex = () => {
           />
 
           {showModal && (
-            <AddEditModal
+            <EditModal
               closeModal={() => setShowModal(false)}
               showModal={showModal}
-              isEdit={showModal?.id || false}
+              user={selectedUser}
             />
           )}
 
@@ -294,14 +353,17 @@ export const UserIndex = () => {
             <CommonActionModal
               showModal={!!blockUserModal}
               closeModal={() => setBlockUserModal(null)}
-              title={`Are you sure you want to block ${renderName(
-                blockUserModal
-              )}?`}
+              title={`Are you sure you want to ${
+                blockUserModal?.status === '3' ? 'unblock' : 'block'
+              } ${renderName(blockUserModal)}?`}
               handleAction={async () => {
+                const newStatus = blockUserModal?.status === '3' ? '1' : '3';
                 await patchUser(
                   blockUserModal?.id,
-                  { status: '3' },
-                  'User blocked successfully'
+                  { status: newStatus },
+                  `User ${
+                    newStatus === '3' ? 'blocked' : 'unblocked'
+                  } successfully`
                 );
                 setBlockUserModal(null);
               }}
