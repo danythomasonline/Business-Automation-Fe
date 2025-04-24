@@ -17,7 +17,7 @@ export const UserIndex = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [blockUserModal, setBlockUserModal] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [editingStatusUserId, setEditingStatusUserId] = useState(null);
+  const [editingStatusUserId, setEditingStatusUserId] = useState(null); // State for tracking which user is being edited
 
   const {
     isLoading,
@@ -103,10 +103,21 @@ export const UserIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
-  const statusOptions = Object.entries(USER_STATUS).map(([label, value]) => ({
+  const statusOptions = Object.entries(USER_STATUS)?.map(([label, value]) => ({
     label,
     value,
   }));
+
+  const handleStatusChange = (selected, row) => {
+    if (selected?.value === row.status) {
+      return;
+    }
+
+    const newStatus = selected.value;
+    patchUser(row.id, { status: newStatus }, null, () => {
+      setEditingStatusUserId(null);
+    });
+  };
 
   const columns = [
     {
@@ -152,47 +163,38 @@ export const UserIndex = () => {
       contentClass: 'status',
       sort: true,
       cell: ({ row }) => {
-        const statusName = Object.keys(USER_STATUS).find(
+        const statusName = Object.keys(USER_STATUS)?.find(
           (key) => USER_STATUS[key] === row.status.toString()
         );
         return (
           <>
-            {editingStatusUserId === row.id ? (
-              <>
+            <>
+              {editingStatusUserId === row.id ? (
                 <Select
                   name="status"
                   options={statusOptions}
-                  value={statusOptions?.find(
-                    (opt) => opt.value === selectedUser?.status
-                  )}
+                  value={statusOptions?.find((opt) => opt.value === row.status)}
                   isLoading={patchUserLoading}
                   onChange={(selected) => handleStatusChange(selected, row)}
                   classNamePrefix="react-select"
                   isSearchable={false}
                   isClearable={false}
-                  isDisabled={patchUserLoading}
-                />
-                <button
-                  onClick={handleSubmit}
-                  className="btn btn-primary btn-sm"
-                  disabled={
-                    patchUserLoading || selectedUser?.status === row.status
+                  isDisabled={
+                    patchUserLoading || selectedUser?.status === row?.status
                   }
+                />
+              ) : (
+                <button
+                  className={`btn btn-status ${
+                    statusName ? statusName.toLowerCase() : ''
+                  }`}
+                  onClick={() => setEditingStatusUserId(row.id)} // Set user ID for editing status
                 >
-                  {patchUserLoading ? <Loader /> : 'Save'}
+                  {statusName || 'Unknown'}
+                  <img src="img/pen.svg" alt="edit" />
                 </button>
-              </>
-            ) : (
-              <button
-                className={`btn btn-status ${
-                  statusName ? statusName.toLowerCase() : ''
-                }`}
-                onClick={() => setEditingStatusUserId(row.id)}
-              >
-                {statusName || 'Unknown'}
-                <img src="img/pen.svg" alt="edit" />
-              </button>
-            )}
+              )}
+            </>
           </>
         );
       },
@@ -205,14 +207,16 @@ export const UserIndex = () => {
       cell: ({ row }) => (
         <div className="actions">
           <Tooltip className="tooltip-action" id="view" />
+
           <button
-            className="btn btn-action view"
+            class="btn btn-action view"
             data-tooltip-id="view"
             data-tooltip-content="View"
           >
             <img src="img/eye-circle.svg" alt="eye" />
           </button>
           <Tooltip className="tooltip-action" id="edit" />
+
           <button
             className="btn btn-action edit"
             onClick={() => {
@@ -262,23 +266,6 @@ export const UserIndex = () => {
       ),
     },
   ];
-
-  const handleStatusChange = (selected, row) => {
-    const newStatus = selected.value;
-    setSelectedUser({ ...row, status: newStatus });
-  };
-
-  const handleSubmit = async () => {
-    const newStatus = selectedUser.status;
-    try {
-      await patchUser(selectedUser.id, { status: newStatus }, null, () => {
-        setEditingStatusUserId(null);
-        setSelectedUser((prev) => ({ ...prev, status: newStatus }));
-      });
-    } catch (error) {
-      console.error('Error updating status:', error);
-    }
-  };
 
   return (
     <div className="page-body">
