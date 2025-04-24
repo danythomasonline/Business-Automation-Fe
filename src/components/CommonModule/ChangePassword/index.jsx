@@ -23,7 +23,8 @@ const ChangePassword = () => {
         updatePassword({ password: newPassword, old_password: oldPassword });
     };
 
-    const handleCancel = () => {
+    const handleCancel = (e) => {
+        e.preventDefault();
         // Optionally clear fields or redirect
         setOldPassword('');
         setNewPassword('');
@@ -39,7 +40,7 @@ const ChangePassword = () => {
                         <div className="profile-inner">
                             <div className="change-password-fields col-md-12">
                                 <div className="lead-form">
-                                    <form onSubmit={handleSubmit}>
+                                    <form>
                                         <div className="mb ">
                                             <div className="permInputs row ">
                                                 <div className="col">
@@ -81,10 +82,14 @@ const ChangePassword = () => {
                                             </div>
                                         </div>
                                         <div className="two-btn chg-pwd">
-                                            <button type="submit" className="btn btn-outline" onClick={handleCancel}>
+                                            <button className="btn btn-outline" onClick={(e) => handleCancel(e)}>
                                                 Cancel
                                             </button>
-                                            <button type="submit" className="save btn-common green-btn">
+                                            <button
+                                                type="submit"
+                                                className="save btn-common green-btn"
+                                                onSubmit={handleSubmit}
+                                            >
                                                 Submit
                                             </button>
                                         </div>
