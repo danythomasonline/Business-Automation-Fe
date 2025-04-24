@@ -1,86 +1,96 @@
 import { create } from 'zustand';
-import { changePassword, getUserById, getUserList, patchUser } from '../service/user.js';
+import {
+  changePassword,
+  getUserById,
+  getUserList,
+  patchUser,
+} from '../service/user.js';
 import toastStore from './toastReducer';
 
 const userStore = create((set, get) => ({
-    userGetData: [],
-    userDetail: {},
-    userById: {},
-    isLoading: false,
-    isGetLoading: false,
-    errorMessage: null,
-    exitModal: false,
-    patchUserLoading: false,
+  userGetData: [],
+  userDetail: {},
+  userById: {},
+  isLoading: false,
+  userByIdLoading: false,
+  isGetLoading: false,
+  errorMessage: null,
+  exitModal: false,
+  patchUserLoading: false,
 
-    getUser: async (params = {}) => {
-        const { setError } = toastStore.getState();
-        try {
-            set({ isGetLoading: true });
+  getUser: async (params = {}) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isGetLoading: true });
 
-            const response = await getUserList(params);
-            set({ userGetData: response.data, isGetLoading: false });
-        } catch (error) {
-            set({ isGetLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
-        }
-    },
+      const response = await getUserList(params);
+      set({ userGetData: response.data, isGetLoading: false });
+    } catch (error) {
+      set({ isGetLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    getUserById: async (id) => {
-        const { setError } = toastStore.getState();
-        try {
-            set({ isLoading: true });
-            const response = await getUserById(id);
-            set({ userDetail: response?.data, isLoading: false });
-        } catch (error) {
-            set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
-        }
-    },
+  getUserById: async (id) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ userByIdLoading: true });
+      const response = await getUserById(id);
+      set({ userDetail: response?.data, userByIdLoading: false });
+    } catch (error) {
+      set({ userByIdLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    patchUser: async (id, payload, message) => {
-        const { setSuccess, setError } = toastStore.getState();
-        try {
-            set({ patchUserLoading: true });
-            const response = await patchUser(id, payload);
-            set({ patchUserLoading: false, exitModal: true });
-            setSuccess(message || response?.data?.message || 'Category updated successfully');
-            get().getUser({});
-            get().getUserById(id);
-        } catch (error) {
-            set({ patchUserLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
-        }
-    },
+  patchUser: async (id, payload, message, cb) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ patchUserLoading: true });
+      const response = await patchUser(id, payload);
+      set({ patchUserLoading: false, exitModal: true });
+      setSuccess(
+        message || response?.data?.message || 'Category updated successfully'
+      );
+      get().getUser({});
+      get().getUserById(id);
+      cb && cb();
+    } catch (error) {
+      set({ patchUserLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    deleteUser: async ({ id, data }) => {
-        const { setSuccess, setError } = toastStore.getState();
-        try {
-            set({ isLoading: true });
-            const response = await patchUser(id, data);
-            set({ isLoading: false, exitModal: true });
-            setSuccess('Category deleted successfully');
-            get().getUser({});
-        } catch (error) {
-            set({ isLoading: false });
-            setError(error?.response?.data?.message || 'Something went wrong!');
-        }
-    },
+  deleteUser: async ({ id, data }) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await patchUser(id, data);
+      set({ isLoading: false, exitModal: true });
+      setSuccess('Category deleted successfully');
+      get().getUser({});
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    // Change password
-    updatePassword: async (data) => {
-        const { setError, setSuccess } = toastStore.getState();
-        try {
-            set({ isLoading: true });
+  // Change password
+  updatePassword: async (data) => {
+    const { setError, setSuccess } = toastStore.getState();
+    try {
+      set({ isLoading: true });
 
-            const response = await changePassword(data);
-            set({ isLoading: false });
-            setSuccess(response?.data?.message);
-        } catch (err) {
-            set({ isLoading: false });
-            const errorMessage = err?.response?.data?.message || err?.message || 'Something went wrong!';
-            setError(errorMessage);
-        }
-    },
+      const response = await changePassword(data);
+      set({ isLoading: false });
+      setSuccess(response?.data?.message);
+    } catch (err) {
+      set({ isLoading: false });
+      const errorMessage =
+        err?.response?.data?.message || err?.message || 'Something went wrong!';
+      setError(errorMessage);
+    }
+  },
 }));
 
 export default userStore;

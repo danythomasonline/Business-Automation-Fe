@@ -6,6 +6,7 @@ import CustomDeleteModal from '../../../Common/CommonActionModal.jsx';
 import CommonHeader from '../../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
+import EditModal from './Modal/EditModal.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -175,12 +176,13 @@ export const UserIndex = () => {
             <img src="img/eye-circle.svg" alt="eye" />
           </button>
           <Tooltip className="tooltip-action" id="edit" />
+
           <button
             className="btn btn-action edit"
-            // onClick={() => {
-            //   getUserById(row?.id);
-            //   setShowModal(row);
-            // }}
+            onClick={() => {
+              getUserById(row?.id);
+              setShowModal(row);
+            }}
             data-tooltip-id="edit"
             data-tooltip-content="Edit User"
           >
@@ -191,22 +193,21 @@ export const UserIndex = () => {
           <div
             data-tooltip-id="block"
             data-tooltip-content={
-              row?.status === '3'
-                ? 'This user is already blocked'
-                : 'Block this user'
+              row?.status === '3' ? 'Unblock user' : 'Block user'
             }
             className="tooltip-wrapper"
           >
             <button
               className="btn btn-action block"
               onClick={() => {
-                if (row?.status !== '3') {
-                  setBlockUserModal(row);
-                }
+                setBlockUserModal(row);
               }}
-              disabled={row?.status === '3'}
             >
-              <img src="img/usr-block.svg" alt="block" />
+              {row?.status === '3' ? (
+                <img src="img/usr-block.svg" alt="block" />
+              ) : (
+                <img src="img/usr-blocked.svg" alt="block" />
+              )}
             </button>
           </div>
 
@@ -270,7 +271,7 @@ export const UserIndex = () => {
           />
 
           {showModal && (
-            <AddEditModal
+            <EditModal
               closeModal={() => setShowModal(false)}
               showModal={showModal}
               isEdit={showModal?.id || false}
@@ -294,14 +295,17 @@ export const UserIndex = () => {
             <CommonActionModal
               showModal={!!blockUserModal}
               closeModal={() => setBlockUserModal(null)}
-              title={`Are you sure you want to block ${renderName(
-                blockUserModal
-              )}?`}
+              title={`Are you sure you want to ${
+                blockUserModal?.status === '3' ? 'unblock' : 'block'
+              } ${renderName(blockUserModal)}?`}
               handleAction={async () => {
+                const newStatus = blockUserModal?.status === '3' ? '1' : '3';
                 await patchUser(
                   blockUserModal?.id,
-                  { status: '3' },
-                  'User blocked successfully'
+                  { status: newStatus },
+                  `User ${
+                    newStatus === '3' ? 'blocked' : 'unblocked'
+                  } successfully`
                 );
                 setBlockUserModal(null);
               }}
