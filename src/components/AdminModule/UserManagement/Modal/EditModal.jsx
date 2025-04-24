@@ -1,49 +1,47 @@
 import React, { useEffect, useState } from 'react';
 import CustomModal from '../../../../Common/CustomModal';
 import userStore from '../../../../store/userReducer';
-import Select from 'react-select';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import { Spinner } from 'react-bootstrap';
 import Loader from '../../../../Common/Loader';
 
-const EditModal = ({ closeModal, showModal = false }) => {
-  const { userByIdLoading, userDetail, patchUser, patchUserLoading } =
-    userStore();
+const EditModal = ({ closeModal, showModal = false, user = null }) => {
+  const { userByIdLoading, patchUser, patchUserLoading } = userStore();
 
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
     email: '',
     phone_number: '',
-    status: '',
+    // status: '',
   });
 
   const [errors, setErrors] = useState({});
 
-  const USER_STATUS = {
-    DELETED: '0',
-    APPROVED: '1',
-    PENDING: '2',
-    BLOCKED: '3',
-  };
+  // const USER_STATUS = {
+  //   DELETED: '0',
+  //   APPROVED: '1',
+  //   PENDING: '2',
+  //   BLOCKED: '3',
+  // };
 
-  const statusOptions = Object.entries(USER_STATUS).map(([label, value]) => ({
-    label,
-    value,
-  }));
+  // const statusOptions = Object.entries(USER_STATUS).map(([label, value]) => ({
+  //   label,
+  //   value,
+  // }));
 
   useEffect(() => {
-    if (userDetail) {
+    if (user) {
       setFormData({
-        first_name: userDetail.first_name || '',
-        last_name: userDetail.last_name || '',
-        email: userDetail.email || '',
-        phone_number: userDetail.phone_number || '',
-        status: userDetail.status || '',
+        first_name: user.first_name || '',
+        last_name: user.last_name || '',
+        email: user.email || '',
+        phone_number: user.phone_number || '',
+        // status: user.status || '',
       });
     }
-  }, [userDetail]);
+  }, [user]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -81,9 +79,9 @@ const EditModal = ({ closeModal, showModal = false }) => {
         'Phone number must be 10–15 digits with no spaces';
     }
 
-    if (!formData.status) {
-      newErrors.status = 'Status is required';
-    }
+    // if (!formData.status) {
+    //   newErrors.status = 'Status is required';
+    // }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -92,7 +90,7 @@ const EditModal = ({ closeModal, showModal = false }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
-    patchUser(showModal?.id, formData, null, () => {
+    patchUser(user?.id, formData, null, () => {
       closeModal();
     });
   };
@@ -206,7 +204,7 @@ const EditModal = ({ closeModal, showModal = false }) => {
                   </div>
 
                   {/* Status */}
-                  <div className="col-md-6">
+                  {/* <div className="col-md-6">
                     {renderSkeletonOr(
                       <div className="form-floating react-select-wrapper">
                         <Select
@@ -234,7 +232,7 @@ const EditModal = ({ closeModal, showModal = false }) => {
                         )}
                       </div>
                     )}
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>

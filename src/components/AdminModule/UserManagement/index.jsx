@@ -7,6 +7,8 @@ import CommonHeader from '../../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import EditModal from './Modal/EditModal.jsx';
+import Select from 'react-select';
+import Loader from '../../../Common/Loader.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -14,13 +16,14 @@ export const UserIndex = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [blockUserModal, setBlockUserModal] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [editingStatusUserId, setEditingStatusUserId] = useState(null);
 
   const {
     isLoading,
     getUser,
     isGetLoading,
     userGetData,
-    getUserById,
     exitModal,
     deleteUser,
     patchUser,
@@ -100,6 +103,11 @@ export const UserIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
+  const statusOptions = Object.entries(USER_STATUS).map(([label, value]) => ({
+    label,
+    value,
+  }));
+
   const columns = [
     {
       name: 'Email Address',
@@ -148,14 +156,44 @@ export const UserIndex = () => {
           (key) => USER_STATUS[key] === row.status.toString()
         );
         return (
-          <button
-            className={`btn btn-status ${
-              statusName ? statusName.toLowerCase() : ''
-            }`}
-            data-tip={statusName === 'BLOCKED' ? 'This user is blocked' : ''}
-          >
-            {statusName || 'Unknown'}
-          </button>
+          <>
+            {editingStatusUserId === row.id ? (
+              <>
+                <Select
+                  name="status"
+                  options={statusOptions}
+                  value={statusOptions?.find(
+                    (opt) => opt.value === selectedUser?.status
+                  )}
+                  isLoading={patchUserLoading}
+                  onChange={(selected) => handleStatusChange(selected, row)}
+                  classNamePrefix="react-select"
+                  isSearchable={false}
+                  isClearable={false}
+                  isDisabled={patchUserLoading}
+                />
+                <button
+                  onClick={handleSubmit}
+                  className="btn btn-primary btn-sm"
+                  disabled={
+                    patchUserLoading || selectedUser?.status === row.status
+                  }
+                >
+                  {patchUserLoading ? <Loader /> : 'Save'}
+                </button>
+              </>
+            ) : (
+              <button
+                className={`btn btn-status ${
+                  statusName ? statusName.toLowerCase() : ''
+                }`}
+                onClick={() => setEditingStatusUserId(row.id)}
+              >
+                {statusName || 'Unknown'}
+                <img src="img/pen.svg" alt="edit" />
+              </button>
+            )}
+          </>
         );
       },
     },
@@ -167,21 +205,19 @@ export const UserIndex = () => {
       cell: ({ row }) => (
         <div className="actions">
           <Tooltip className="tooltip-action" id="view" />
-
           <button
-            class="btn btn-action view"
+            className="btn btn-action view"
             data-tooltip-id="view"
             data-tooltip-content="View"
           >
             <img src="img/eye-circle.svg" alt="eye" />
           </button>
           <Tooltip className="tooltip-action" id="edit" />
-
           <button
             className="btn btn-action edit"
             onClick={() => {
-              getUserById(row?.id);
-              setShowModal(row);
+              setSelectedUser(row);
+              setShowModal(true);
             }}
             data-tooltip-id="edit"
             data-tooltip-content="Edit User"
@@ -215,8 +251,6 @@ export const UserIndex = () => {
           <button
             className="btn btn-action delete"
             type="button"
-            data-bs-toggle="modal"
-            data-bs-target="#deleteModal"
             onClick={() => setShowDeleteModal(row)}
             data-tip="Delete user"
             data-tooltip-id="delete"
@@ -228,6 +262,23 @@ export const UserIndex = () => {
       ),
     },
   ];
+
+  const handleStatusChange = (selected, row) => {
+    const newStatus = selected.value;
+    setSelectedUser({ ...row, status: newStatus });
+  };
+
+  const handleSubmit = async () => {
+    const newStatus = selectedUser.status;
+    try {
+      await patchUser(selectedUser.id, { status: newStatus }, null, () => {
+        setEditingStatusUserId(null);
+        setSelectedUser((prev) => ({ ...prev, status: newStatus }));
+      });
+    } catch (error) {
+      console.error('Error updating status:', error);
+    }
+  };
 
   return (
     <div className="page-body">
@@ -274,7 +325,7 @@ export const UserIndex = () => {
             <EditModal
               closeModal={() => setShowModal(false)}
               showModal={showModal}
-              isEdit={showModal?.id || false}
+              user={selectedUser}
             />
           )}
 
