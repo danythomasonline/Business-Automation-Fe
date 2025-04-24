@@ -116,7 +116,7 @@ const ResetPassword = () => {
               </button>
             </div>
 
-            <a href="#" className="backtologin">
+            {/* <a href="#" className="backtologin">
               <span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -133,7 +133,7 @@ const ResetPassword = () => {
                 </svg>
               </span>
               Back to Login
-            </a>
+            </a> */}
           </form>
         </div>
       </div>
