@@ -93,7 +93,9 @@ const ResetPassword = () => {
                 />{' '}
               </span>
               {errors.password && (
-                <span className="error">{errors.password.message}</span>
+                <span className="error-txt form-error">
+                  {errors.password.message}
+                </span>
               )}
             </div>
 
@@ -121,7 +123,9 @@ const ResetPassword = () => {
                 />{' '}
               </span>
               {errors.confirmPassword && (
-                <span className="error">{errors.confirmPassword.message}</span>
+                <span className="error-txt form-error">
+                  {errors.confirmPassword.message}
+                </span>
               )}
             </div>
 
