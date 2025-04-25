@@ -94,7 +94,7 @@ const ResetPassword = () => {
               </span>
             </div>
             {errors.password && (
-              <span className="text-danger">{errors.password.message}</span>
+              <span className="error">{errors.password.message}</span>
             )}
 
             {/* Confirm Password Field */}
@@ -123,9 +123,7 @@ const ResetPassword = () => {
             </div>
 
             {errors.confirmPassword && (
-              <span className="text-danger">
-                {errors.confirmPassword.message}
-              </span>
+              <span className="error">{errors.confirmPassword.message}</span>
             )}
 
             <div className="inp-wrp reset-flx">
