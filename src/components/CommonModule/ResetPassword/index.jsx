@@ -3,9 +3,8 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import userStore from '../../../store/userReducer';
-import { useLocation, useParams } from 'react-router-dom';
 
-// Define Zod validation schema .
+// Define Zod validation schema
 const resetPasswordSchema = z
   .object({
     password: z
@@ -20,9 +19,14 @@ const resetPasswordSchema = z
     confirmPassword: z
       .string()
       .nonempty('Confirm Password is required')
-      .refine((value, ctx) => value === ctx.parent.password, {
-        message: 'Passwords do not match',
-        path: ['confirmPassword'],
+      .superRefine((value, ctx) => {
+        if (value !== ctx.parent.password) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: 'Passwords do not match',
+            path: ['confirmPassword'],
+          });
+        }
       }),
   })
   .required();
@@ -38,16 +42,10 @@ const ResetPassword = () => {
   } = useForm({
     resolver: zodResolver(resetPasswordSchema),
   });
-  console.log('errors', errors);
-
-  const params = useParams();
-  const location = useLocation();
-  console.log('location', location);
-  console.log('params', params);
 
   const onSubmit = (data) => {
     // Pass password directly from the form data
-    ResetPassword({ token: params?.id, password: data.password });
+    ResetPassword({ token: data.token, password: data.password });
   };
 
   return (
@@ -122,25 +120,6 @@ const ResetPassword = () => {
                 SUBMIT
               </button>
             </div>
-
-            {/* <a href="#" className="backtologin">
-              <span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  className="bi bi-chevron-left"
-                  viewBox="0 0 16 16"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
-                  />
-                </svg>
-              </span>
-              Back to Login
-            </a> */}
           </form>
         </div>
       </div>
