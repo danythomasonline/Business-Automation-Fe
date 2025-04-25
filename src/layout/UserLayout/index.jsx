@@ -13,7 +13,7 @@ const UserLayout = () => {
   const user = JSON.parse(localStorage.getItem('authData'));
   if (user?.user_type !== '2') return <Navigate to="/" />;
   return (
-    <div class="dashboard-outer">
+    <div className="dashboard-outer">
       <Header />
       <Outlet />
     </div>

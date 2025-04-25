@@ -7,23 +7,26 @@ import {
 
 const businessStore = create((set, get) => ({
   businessDescriptionGet: {},
-  isLoading: false,
+  isBusinessDescriptionLoading: false,
   errorMessage: null,
-  exitModal: false,
+  postResponseData: {},
 
-  postBusiness: async (payload) => {
+  postBusinessDescription: async (payload) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ isBusinessDescriptionLoading: true });
       const response = await postBusinessDescription(payload);
-      set({ isLoading: false, exitModal: true });
+      set({
+        isBusinessDescriptionLoading: false,
+        postResponseData: response?.data,
+      });
       setSuccess(response?.data?.message || 'Business added successfully');
     } catch (error) {
       set({
-        isLoading: false,
+        isBusinessDescriptionLoading: false,
         errorMessage: error?.data?.message || error.message,
       });
-      setError(error?.data?.message || 'Something went wrong!');
+      setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
 
@@ -35,7 +38,7 @@ const businessStore = create((set, get) => ({
       set({ businessDescriptionGet: response.data, isGetByIdLoading: false });
     } catch (error) {
       set({ isGetByIdLoading: false });
-      setError(error?.data?.message || 'Something went wrong!');
+      setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
 }));

@@ -1,0 +1,20 @@
+import React from 'react';
+
+const NoData = () => {
+  return (
+    <div class="row">
+      <div class="col">
+        <div class="no-data-wrp">
+          <div class="content-wrp">
+            <div class="img-wrp">
+              <img src="img/no-data-icon.svg" alt="" />
+            </div>
+            <div class="title-txt">No Data Found</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NoData;

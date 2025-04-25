@@ -11,7 +11,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
     patchCategory,
     isGetByIdLoading,
   } = categoryStore();
-  console.log('isGetByIdLoading', isGetByIdLoading);
 
   const [formData, setFormData] = useState({
     name: '',

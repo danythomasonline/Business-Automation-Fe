@@ -162,7 +162,7 @@
                 }
                 .created{
                     font: italic normal 500 13px/23px Poppins;
-                    color: $formtxtColor;
+                    color: $colorPrimary;
                     span{
                         margin-left: 6px;
                         display: inline-block;
@@ -176,6 +176,127 @@
                     padding: 0px;
                 }
             }
+        }
+        .round-img{
+            overflow: hidden;
+            border-radius: 50%;
+            width: 143px;
+            height: 143px;
+            @media ($sm-1679){
+                width: 124px;
+                height: 124px;
+            }
+            @media ($sm-1481){
+                width: 100px;
+                height: 100px;
+            }
+            img{
+                border-radius: 50%;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+        // .add-modal-img{
+        //     max-width: 120px;
+        //     @media ($sm-1679){
+        //         max-width: 110px;
+        //     }
+        //     @media ($sm-1481){
+        //         max-width: 100px;
+        //     }
+        // }
+    }
+
+    &.info-modal{
+        max-width: 1200px;
+        @media ($sm-1199){
+            max-width: 900px;
+        }
+        @media ($sm-991){
+            max-width: 750px;
+        }
+        @media ($sm-767){
+            max-width: 580px;
+        }
+        .modal-content{
+            padding: 60px;
+            @media ($sm-1679){
+                padding: 50px;
+            }
+            @media ($sm-1441){
+                padding: 40px;
+            }
+            @media ($sm-1199){
+                padding: 35px;
+                max-width: 900px;
+            }
+            @media ($sm-991){
+                padding: 30px;
+            }
+            .modal-header{
+                padding-left: 0;
+                padding-right: 0;
+            }
+            .inner-title{
+                font: normal normal 600 13px/23px Poppins;
+                color: $dark;
+                margin-bottom: 20px;
+                @media ($sm-1481){
+                    margin-bottom: 15px;
+                }
+            }
+            .inner-desc{
+                color: $txtGray;
+                font: normal normal normal 12px/23px Poppins;
+                // padding-bottom: 88px;
+                padding-bottom: 10px;
+            }
+            .two-btn{
+                @media ($sm-479){
+                    flex-direction: column;
+                }
+                button{
+                    align-items: center;
+                    justify-content: center;
+                    @media ($sm-1679){
+                        height: 38px;
+                    }
+                    @media ($sm-1199){
+                        height: 36px;
+                    }
+                    @media ($sm-479){
+                        margin-right: 0px;
+                        margin-top: 10px;
+                        display: flex;
+                        justify-content: center;
+                    }
+                }
+            }
+            .modal-ftr{
+                display: flex;
+                align-items: center;
+                padding-top: 20px;
+                @media ($sm-579){
+                    flex-direction: column;
+                }
+                .created{
+                    font: italic normal 500 13px/23px Poppins;
+                    color: $colorPrimary;
+                    span{
+                        margin-left: 6px;
+                        display: inline-block;
+                    }
+                    @media ($sm-579){
+                        margin-bottom: 10px;
+                    }
+                }
+                .two-btn{
+                    flex: 1;
+                    padding: 0px;
+                }
+            }
+
         }
         .round-img{
             overflow: hidden;
@@ -385,7 +506,7 @@
     .modal-title{
 
     letter-spacing: 0.1px;
-    color: #F83751;
+    color: $colorPrimary;;
     font-size: 20px;
     font-weight: 600;
     }

@@ -14,22 +14,9 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
     last_name: '',
     email: '',
     phone_number: '',
-    // status: '',
   });
 
   const [errors, setErrors] = useState({});
-
-  // const USER_STATUS = {
-  //   DELETED: '0',
-  //   APPROVED: '1',
-  //   PENDING: '2',
-  //   BLOCKED: '3',
-  // };
-
-  // const statusOptions = Object.entries(USER_STATUS).map(([label, value]) => ({
-  //   label,
-  //   value,
-  // }));
 
   useEffect(() => {
     if (user) {
@@ -38,12 +25,12 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
         last_name: user.last_name || '',
         email: user.email || '',
         phone_number: user.phone_number || '',
-        // status: user.status || '',
       });
     }
   }, [user]);
 
   const handleChange = (e) => {
+    setErrors({});
     const { name, value } = e.target;
     const sanitizedValue =
       name === 'phone_number' ? value.replace(/\s/g, '') : value;
@@ -75,13 +62,8 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
     if (!trimmedPhone) {
       newErrors.phone_number = 'Phone number is required';
     } else if (!/^\d{10,15}$/.test(trimmedPhone)) {
-      newErrors.phone_number =
-        'Phone number must be 10–15 digits with no spaces';
+      newErrors.phone_number = 'Phone number must be minimum 10 digits ';
     }
-
-    // if (!formData.status) {
-    //   newErrors.status = 'Status is required';
-    // }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -118,121 +100,116 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                   {/* First Name */}
                   <div className="col-md-6">
                     {renderSkeletonOr(
-                      <div className="form-floating">
-                        <input
-                          type="text"
-                          name="first_name"
-                          placeholder="First Name"
-                          className={`form-control ${
-                            errors.first_name ? 'error-border' : ''
-                          }`}
-                          value={formData.first_name}
-                          onChange={handleChange}
-                          disabled={userByIdLoading}
-                        />
-                        <label>
-                          First Name <span className="star">*</span>
-                        </label>
-                      </div>
+                      <>
+                        <div className="form-floating">
+                          <input
+                            type="text"
+                            name="first_name"
+                            placeholder="First Name"
+                            className={`form-control ${
+                              errors.first_name ? 'error-border' : ''
+                            }`}
+                            value={formData.first_name}
+                            onChange={handleChange}
+                            disabled={userByIdLoading}
+                          />
+                          <label>
+                            First Name <span className="star">*</span>
+                          </label>
+                        </div>
+                        {errors.first_name && (
+                          <small className="text-danger">
+                            {errors.first_name}
+                          </small>
+                        )}
+                      </>
                     )}
                   </div>
 
                   {/* Last Name */}
                   <div className="col-md-6">
                     {renderSkeletonOr(
-                      <div className="form-floating">
-                        <input
-                          type="text"
-                          name="last_name"
-                          placeholder="Last Name"
-                          className={`form-control ${
-                            errors.last_name ? 'error-border' : ''
-                          }`}
-                          value={formData.last_name}
-                          onChange={handleChange}
-                          disabled={userByIdLoading}
-                        />
-                        <label>
-                          Last Name <span className="star">*</span>
-                        </label>
-                      </div>
+                      <>
+                        <div className="form-floating">
+                          <input
+                            type="text"
+                            name="last_name"
+                            placeholder="Last Name"
+                            className={`form-control ${
+                              errors.last_name ? 'error-border' : ''
+                            }`}
+                            value={formData.last_name}
+                            onChange={handleChange}
+                            disabled={userByIdLoading}
+                          />
+                          <label>
+                            Last Name <span className="star">*</span>
+                          </label>
+                        </div>
+                        {errors.last_name && (
+                          <small className="text-danger">
+                            {errors.last_name}
+                          </small>
+                        )}
+                      </>
                     )}
                   </div>
 
                   {/* Email */}
                   <div className="col-md-6">
                     {renderSkeletonOr(
-                      <div className="form-floating">
-                        <input
-                          type="email"
-                          name="email"
-                          placeholder="Email"
-                          className={`form-control ${
-                            errors.email ? 'error-border' : ''
-                          }`}
-                          value={formData.email}
-                          onChange={handleChange}
-                          disabled={userByIdLoading}
-                        />
-                        <label>
-                          Email <span className="star">*</span>
-                        </label>
-                      </div>
+                      <>
+                        <div className="form-floating">
+                          <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            className={`form-control ${
+                              errors.email ? 'error-border' : ''
+                            }`}
+                            value={formData.email}
+                            onChange={handleChange}
+                            disabled={userByIdLoading}
+                          />
+                          <label>
+                            Email <span className="star">*</span>
+                          </label>
+                        </div>
+                        {errors.email && (
+                          <small className="text-danger">{errors.email}</small>
+                        )}
+                      </>
                     )}
                   </div>
 
                   {/* Phone Number */}
                   <div className="col-md-6">
                     {renderSkeletonOr(
-                      <div className="form-floating">
-                        <input
-                          type="text"
-                          name="phone_number"
-                          placeholder="Phone Number"
-                          className={`form-control ${
-                            errors.phone_number ? 'error-border' : ''
-                          }`}
-                          value={formData.phone_number}
-                          onChange={handleChange}
-                          disabled={userByIdLoading}
-                        />
-                        <label>
-                          Phone Number <span className="star">*</span>
-                        </label>
-                      </div>
+                      <>
+                        <div className="form-floating">
+                          <input
+                            type="text"
+                            name="phone_number"
+                            placeholder="Phone Number"
+                            className={`form-control ${
+                              errors.phone_number ? 'error-border' : ''
+                            }`}
+                            value={formData.phone_number}
+                            onChange={handleChange}
+                            disabled={userByIdLoading}
+                          />
+                          <label>
+                            Phone Number <span className="star">*</span>
+                          </label>
+                        </div>
+                        {errors.phone_number && (
+                          <small className="text-danger">
+                            {errors.phone_number}
+                          </small>
+                        )}
+                      </>
                     )}
                   </div>
-
-                  {/* Status */}
-                  {/* <div className="col-md-6">
-                    {renderSkeletonOr(
-                      <div className="form-floating react-select-wrapper">
-                        <Select
-                          name="status"
-                          options={statusOptions}
-                          value={statusOptions.find(
-                            (opt) => opt.value === formData.status
-                          )}
-                          onChange={(selected) =>
-                            handleChange({
-                              target: { name: 'status', value: selected.value },
-                            })
-                          }
-                          classNamePrefix="react-select"
-                          isSearchable={false}
-                          isDisabled={userByIdLoading}
-                        />
-                        <label>
-                          Status <span className="star">*</span>
-                        </label>
-                        {errors.status && (
-                          <div className="text-danger mt-1">
-                            {errors.status}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div> */}
                 </div>
               </div>
             </div>
