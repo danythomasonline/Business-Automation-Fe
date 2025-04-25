@@ -75,6 +75,12 @@
     &.bussiness-modal {
         .modal-dialog {
             max-width: 937px;
+            @media ($sm-991){
+                max-width: 90%;
+            }
+            @media ($sm-579){
+                max-width: 100%;
+            }
             .modal-content {
                 .modal-hdr {
                     border: none;
@@ -129,9 +135,149 @@
                                 height: 40px;
                             }
                         }
+                        .fetch-data-wrp{
+                            .inner-radio-wrp{
+                                display: flex;
+                                margin-top: 30px;
+                                @media ($sm-1679){
+                                    margin-top: 25px;
+                                }
+                                @media ($sm-1199){
+                                    margin-top: 20px;
+                                }
+                                @media ($sm-991){
+                                    margin-top: 15px;
+                                }
+                                @media ($sm-479){
+                                    flex-direction: column;
+                                }
+                                .form-check {
+                                    cursor: pointer;
+                                    margin-right: 33px;
+                                    @media ($sm-479){
+                                        margin-right: 0px;
+                                        margin-bottom: 10px;
+                                    }
+                                    &:last-child{
+                                        margin-bottom: 0px;
+                                    }
+                                    .form-check-label{
+                                        font-size: 16px;
+                                        margin-left: 20px;
+                                        color: $secondaryColor;
+                                        font-weight: 500;
+                                        @media ($sm-1679){
+                                            font-size: 16px;
+                                            margin-left: 15px;
+                                        }
+                                        @media ($sm-1199){
+                                            font-size: 14px;
+                                            margin-left: 10px;
+                                        }
+                                    }
+                                    .form-check-input{
+                                        width: 17px;
+                                        height: 17px;
+                                        border: 1px solid #BABABA;
+                                        border-radius: 30px;
+                                        @media ($sm-1679){
+                                            width: 15px;
+                                            height: 15px;
+                                            border-radius: 15px;
+                                        }
+                                    }
+                                    &.yes{
+                                        .form-check-input{
+                                            &:checked{
+                                                background: url(../img/check-green.svg) no-repeat center;
+                                                @media ($sm-1679){
+                                                    background-size: 25px
+                                                }
+                                                @media ($sm-1199){
+                                                    background-size: 20px;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    &.no{
+                                        .form-check-input{
+                                            &:checked{
+                                                background: url(../img/no-red.svg) no-repeat center #FF4141;
+                                                @media ($sm-1679){
+                                                    background-size: 10px
+                                                }
+                                                @media ($sm-1199){
+                                                    background-size: 8px;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        .generate-data-blk{
+                            border: 1px solid #0000000F;
+                            border-radius: 6px;
+                            padding: 26px 26px;
+                            margin-bottom: 20px;
+                            display: flex;
+                            flex-direction: column;
+                            .content-area{
+                                padding-right: 60px;
+                                font-size: 13px;
+                                font-weight: 300;
+                                color: $secondaryColor;
+                                @media ($sm-767){
+                                    padding-right: 0px;
+                                }
+                            }
+                            .btn-blk{
+                                display: flex;
+                                align-items: center;
+                                justify-content: flex-end;
+                                padding-top: 15px;
+                                @media ($sm-991){
+                                    padding-top: 10px;
+                                }
+                                .btn {
+                                    border-radius: 20px;
+                                    height: 41px;
+                                    width: 140px;
+                                    flex-grow: 0;
+                                    margin-left: 16px;
+                                    font-weight: 500;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    @media ($sm-1679) {
+                                        height: 38px;
+                                        font-size: 15px;
+                                    }
+                                    @media ($sm-1441) {
+                                        font-size: 14px;
+                                    }
+                                    @media ($sm-479){
+                                        width: 100%;
+                                        margin: 0 0 10px;
+                                    }
+                        
+                                    &.btn-secondary {
+                                        background:
+                                            linear-gradient(white, white) padding-box,
+                                            linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+                                        border: 1px solid transparent; // transparent border needed for the gradient
+                                        border-radius: 20px;
+                                        padding: 0.5rem 1rem; // adjust as needed
+                                        color: $titleColor; // optional text color
+                                    }
+                                }
+                            }
+                        }
                         .col-md-6 {
+                            @media ($lg-992){
                             padding-left: 6.5px;
                             padding-right: 6.5px;
+                            }
                         }
                         .upload-wrp {
                             border: 1px solid #0490d4;
@@ -362,6 +508,7 @@
                     .btn{
                         @media ($sm-479){
                             width: 100%;
+                            margin: 10px 0 0;
                         }
                     }
                 }
@@ -371,9 +518,15 @@
     &.generate-img-modal {
         .modal-dialog {
             max-width: 937px;
-            @media ($sm-1679) { max-width: 830px;}
-            @media ($sm-991) { max-width: 720px;}
-            @media ($sm-767) { max-width: 90%; margin: 0 auto;}
+            @media ($sm-1679) { 
+                max-width: 830px;
+            }
+            @media ($sm-991) { 
+                max-width: 720px;
+            }
+            @media ($sm-767) { 
+                max-width: 90%; margin: 0 auto;
+            }
             .modal-content {
                 background-color: #000000;
                 .modal-hdr {
@@ -448,6 +601,12 @@
                         padding: 20px 35px 35px;
                     }
                     @media ($sm-579) { padding: 20px; }
+                    .btn{
+                        @media ($sm-479){
+                            width: 100%;
+                            margin: 10px 0 0;
+                        }
+                    }
                     .btn-secondary {
                         background: transparent;
                         border: 1px solid #585454;
@@ -457,68 +616,960 @@
             }
         }
     }
+    
+&.payment-modal {
+    .modal-dialog {
+        @media (min-width:1600px){
+            max-width: 1529px;
+        }
+        max-width: 95%;
+        @media ($sm-991){
+            max-width: 90%;
+        }
+        @media ($sm-579){
+            max-width: 100%;
+        }
+        .modal-content {
+            .modal-hdr {
+                border: none;
+                padding: 53px 53px 33px;
+                @media ($sm-1679){
+                    padding: 45px 45px 30px;
+                }
+                @media ($sm-1441){
+                    padding: 40px 40px 30px;
+                }
+                @media ($sm-1199){
+                    padding: 35px 35px 25px;
+                }
+                @media ($sm-991){
+                    padding: 30px 30px 25px;
+                }
+                @media ($sm-579){
+                    padding: 20px;
+                }
+            }
+            .modal-body {
+                padding: 0 53px 60px;
+                @media ($sm-1679){
+                    padding: 0 45px 45px;
+                }
+                @media ($sm-1441){
+                    padding: 0 40px 40px;
+                }
+                @media ($sm-1199){
+                    padding: 0 35px 35px;
+                }
+                @media ($sm-991){
+                    padding: 0 30px;
+                }
+                @media ($sm-579){
+                    padding: 20px;
+                }
+                .pay-wrp{
+                    display: flex;
+                    flex-wrap: wrap;
+                    width: 100%;
+                    .adress-blk, .card-dtl-blk{
+                        display: flex;
+                        flex-grow: 1;
+                        .form-wrp{
+                            width: 100%;
+                        }
+                    }
+                    .form-wrp {
+                        .col-md-6,.col {
+                            @media ($lg-992){
+                            padding-left: 15px;
+                            padding-right: 15px;
+                            }
+                        }
+                    }
+                    .card-title{
+                        font-weight: 500;
+                        font-size: 20px;
+                        color: $secondaryColor;
+                        @media ($sm-1679){
+                            font-size: 18px;
+                        }
+                        @media ($sm-1441){
+                            font-size: 17px;
+                        }
+                        @media ($sm-1199){
+                            font-size: 16px;
+                        }
+                        @media ($sm-991){
+                            font-size: 15px;
+                        }
+                        @media ($sm-767){
+                            font-size: 14px;
+                        }
+                    }
+                    .card-dtl-blk{
+                        background: #F9F9F9A1;
+                        border-radius: 18px;
+                        padding: 49px 43px;
+                        @media ($sm-1679){
+                            padding: 45px 40px;
+                        }
+                        @media ($sm-1441){
+                            padding: 40px;
+                        }
+                        @media ($sm-1441){
+                            padding: 40px;
+                        }
+                        @media ($sm-1199){
+                            padding: 35px;
+                        }
+                        @media ($sm-991){
+                            padding: 30px;
+                        }
+                        .card-title{
+                            margin-bottom: 26px;
+                        }
+                        .cards{
+                            position: relative;
+                            &::after{
+                                position: absolute;
+                                right: 18px;
+                                top: 17px;
+                                content: "";
+                                width: 162px;
+                                height: 20px;
+                                background: url(../img/payment-icon.svg) no-repeat center;
+                                background-size: contain;
+                                @media ($sm-991){
+                                    top: 10px;
+                                }
+                            }
+                        }
+                        .act-wrp{
+                            display: flex;
+                            justify-content: flex-end;
+                            padding-top: 30px;
+                            @media ($sm-1679){
+                                padding-top: 20px;
+                            }
+                            @media ($sm-479){
+                                flex-direction: column;
+                                padding-top: 10px;
+                            }
+                            .btn {
+                                border-radius: 20px;
+                                height: 41px;
+                                width: 140px;
+                                flex-grow: 0;
+                                margin-left: 16px;
+                                font-weight: 500;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                @media ($sm-1679) {
+                                    height: 38px;
+                                    font-size: 15px;
+                                }
+                                @media ($sm-1441) {
+                                    font-size: 14px;
+                                }
+                                @media ($sm-479){
+                                    width: 100%;
+                                    margin: 0 0 10px;
+                                }
+                    
+                                &.btn-secondary {
+                                    background:
+                                        linear-gradient(white, white) padding-box,
+                                        linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+                                    border: 1px solid transparent; // transparent border needed for the gradient
+                                    border-radius: 20px;
+                                    padding: 0.5rem 1rem; // adjust as needed
+                                    color: $titleColor; // optional text color
+                                }
+                            }
+                        }
+                    }
+                    .adress-blk{
+                        margin-right: 50px;
+                        flex-direction: column;
+                        display: flex;
+                        @media ($sm-1679){
+                            margin-right: 40px;
+                        }
+                        @media ($sm-1441){
+                            margin-right: 35px;
+                        }
+                        @media ($sm-1199){
+                            margin-right: 30px;
+                        }
+                        @media ($sm-991){
+                            margin-right: 0px;
+                        }
+                        .card-title{
+                            margin-bottom: 45px;
+                            @media ($sm-1679){
+                                margin-bottom: 40px;
+                            }
+                            @media ($sm-1441){
+                                margin-bottom: 35px;
+                            }
+                            @media ($sm-1199){
+                                margin-bottom: 30px;
+                            }
+                            @media ($sm-991){
+                                margin-bottom: 20px;
+                            }
+                        }
+                    }
+                }
+                .form-wrp {
+                    display: flex;
+                    flex-direction: column;
+                    .form-control {
+                        height: 53px;
+                        box-shadow: none;
+                        outline: none;
+                        @media ($sm-1679){
+                            height: 48px;
+                        }
+                        @media ($sm-1441){
+                            height: 44px;
+                        }
+                        @media ($sm-1199){
+                            height: 40px;
+                        }
+                    }
+                    .col-md-6, .col {
+                        @media ($lg-992){
+                        padding-left: 6.5px;
+                        padding-right: 6.5px;
+                        }
+                    }
+                    .upload-wrp {
+                        border: 1px solid #0490d4;
+                        background-color: #e7ecfc29;
+                        padding: 44px 41px;
+                        border-radius: 6px;
+                        display: flex;
+                        flex-direction: column;
+                        position: relative;
+                        @media ($sm-1679){
+                            padding: 40px 37px;
+                        }
+                        @media ($sm-1441){
+                            padding: 35px 32px;
+                        }
+                        @media ($sm-1199){
+                            padding: 30px 27px;
+                        }
+                        @media ($sm-991){
+                            padding: 25px;
+                        }
+                        @media ($sm-579){
+                            padding: 20px;
+                        }
+                        .inner-blk {
+                            display: flex;
+                            flex-wrap: wrap;
+                            .logo-view {
+                                display: flex;
+                                max-width: 250px;
+                                width: 100%;
+                                align-items: center;
+                                justify-content: center;
+                                @media ($sm-1679){
+                                    max-width: 220px;
+                                }
+                                @media ($sm-1441){
+                                    max-width: 200px;
+                                }
+                                @media ($sm-1199){
+                                    max-width: 170px;
+                                }
+                                @media ($sm-991){
+                                    max-width: 120px;
+                                }
+                                img{
+                                    max-width: 100%;
+                                }
+                            }
+                            .info-box {
+                                max-width: 134px;
+                                margin: 0 20px;
+                                display: flex;
+                                flex-direction: column;
+                                @media (max-width:400px){
+                                    width: 100%;
+                                    max-width: 100%;
+                                    margin:20px 0;
+                                }
+                                .file-name {
+                                    overflow: hidden;
+                                    white-space: nowrap;
+                                    text-overflow: ellipsis;
+                                    display: block;
+                                    color: #000000;
+                                    font-size: 16px;
+                                    @media ($sm-1679){
+                                        font-size: 15px;
+                                    }
+                                    @media ($sm-1441){
+                                        font-size: 14px;
+                                    }
+                                    @media ($sm-991){
+                                        font-size: 13px;
+                                    }
+                                }
+                                .file-size{
+                                    color: $contentColor;
+                                    font-size: 16px;
+                                    @media ($sm-1679){
+                                        font-size: 15px;
+                                    }
+                                    @media ($sm-1441){
+                                        font-size: 14px;
+                                    }
+                                    @media ($sm-991){
+                                        font-size: 13px;
+                                    }
+                                }
+                            }
+                            .progress-box {
+                                flex-grow: 1;
+                                display: flex;
+                                align-items: center;
+                                @media ($sm-579){
+                                    width: 100%;
+                                    margin-top: 0px;
+                                }
+                                .progress {
+                                    width: 100%;
+                                    height: 6px;
+                                    .progress-bar {
+                                        background: linear-gradient(
+                                            107.56deg,
+                                            rgba(18, 18, 18, 0.95) 0%,
+                                            rgba(28, 64, 111, 0.95) 40.58%,
+                                            rgba(40, 121, 227, 0.95) 100%
+                                        );
+                                    }
+                                }
+                                .progress-perc {
+                                    color: $contentColor;
+                                    font-size: 13px;
+                                    margin-left: 16px;
+                                    display: inline-block;
+                                }
+                            }
+                        }
+                        .delete-blk {
+                            width: 100%;
+                            height: 100%;
+                            position: absolute;
+                            align-items: center;
+                            justify-content: center;
+                            top: 0px;
+                            left: 0px;
+                            background: linear-gradient(
+                                107.56deg,
+                                rgba(18, 18, 18, 0.15) 0%,
+                                rgba(25, 54, 93, 0.15) 40.58%,
+                                rgba(14, 73, 150, 0.15) 100%
+                            );
+                            display: none;
+                        }
+                        &:hover {
+                            .delete-blk {
+                                display: flex;
+                            }
+                        }
+                    }
+                    .create-link {
+                        margin-top: 20px;
+                        display: block;
+                        color: $titleColor;
+                        text-decoration: underline;
+                    }
+                    .logo-listing-blk {
+                        display: flex;
+                        flex-wrap: wrap;
+                        margin-left: -6.5px;
+                        margin-right: -6.5px;
+                        margin-top: 20px;
+                        @media ($sm-1679){
+                            margin-left: 5px;
+                            margin-right: 5px;
+                            margin-top: 15px;
+                        }
+                        @media ($sm-579){
+                            flex-direction: column;
+                            margin-top: 10px;
+                        }
+                        .logos {
+                            background-color: #eeeeee4d;
+                            border-radius: 10px;
+                            flex: 1 1 auto;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: calc((100% / 4) - 13px);
+                            margin: 0 6.5px;
+                            min-height: 95px;
+                            border: 1.17px solid transparent;
+                            @media ($sm-1679){
+                                width: calc((100% / 4) - 10px);
+                                margin: 0 5px;
+                            }
+                            @media ($sm-579){
+                                width: 100%;
+                                margin: 5px 0;
+                                min-height:60px;
+                            }
+                            img {
+                                max-width: 124px;
+                                height: auto;
+                                @media ($sm-1679){
+                                    max-width: 100px;
+                                }
+                                @media ($sm-1199){
+                                    max-width: 80px;
+                                }
+                            }
+                            &:hover {
+                                background:
+                                    linear-gradient(white, white) padding-box,
+                                    // inner background
+                                    linear-gradient(
+                                            107.56deg,
+                                            rgba(18, 18, 18, 0.95) 0%,
+                                            rgba(28, 64, 111, 0.95) 40.58%,
+                                            rgba(40, 121, 227, 0.95) 100%
+                                        )
+                                        border-box; // border gradient
+                                border: 1.17px solid transparent;
+                                border-radius: 10px;
+                            }
+                        }
+                    }
+                }
+            }
+            .modal-footer {
+                padding: 13px 53px 53px;
+                border-top: none;
+                @media ($sm-1679){
+                    padding: 13px 45px 45px;
+                }
+                @media ($sm-1441){
+                    padding: 13px 40px 40px;
+                }
+                @media ($sm-1199){
+                    padding: 13px 35px 35px;
+                }
+                @media ($sm-991){
+                    padding: 13px 30px 30px;
+                }
+                @media ($sm-579){
+                    padding: 10px 20px 20px;
+                }
+                .btn{
+                    @media ($sm-479){
+                        width: 100%;
+                        margin: 10px 0 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
-/* Settings */
+&.payment-success-modal{
+    .modal-dialog {
+        max-width: 539px;
+        .modal-content {
+            .modal-hdr {
+                border: none;
+                padding: 53px 53px 33px;
+                @media ($sm-1679) {
+                    padding: 45px 45px 30px;
+                }
+                @media ($sm-1441) {
+                    padding: 40px 40px 30px;
+                }
+                @media ($sm-1199) {
+                    padding: 35px 35px 20px;
+                }
+                @media ($sm-579) { padding:30px 20px 20px 20px}
+                .modal-title {
+                    .icon {
+                        width: 25px;
+                        display: inline-block;
+                        margin-left: 16px;
+                        img {
+                            max-width: 100%;
+                        }
+                    }
+                }
+            }
+            .modal-body {
+                padding: 0 53px;
+                @media ($sm-1679) {
+                    padding: 0 45px;
+                }
+                @media ($sm-1441) {
+                    padding: 0px 40px;
+                }
+                @media ($sm-1199) {
+                    padding: 0px 35px;
+                }
+                @media ($sm-579) { padding: 0 20px; }
+                .success-wrp{
+                    display: flex;
+                    flex-direction: column;
+                    .success-icon{
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-bottom: 37px;
+                        @media ($sm-1679){
+                            margin-bottom: 30px;
+                        }
+                        @media ($sm-1199){
+                            margin-bottom: 20px;
+                        }
+                        img{
+                            max-width: 127px;
+                            @media ($sm-1679){
+                                max-width: 110px;
+                            }
+                            @media ($sm-1199){
+                                max-width: 100px;
+                            }
+                        }
+                    }
+                    .greeting-box{
+                        display: flex;
+                        flex-direction: column;
+                        padding-bottom: 53px;
+                        @media ($sm-1679){
+                            padding-bottom: 45px;
+                        }
+                        @media ($sm-1441){
+                            padding-bottom: 40px;
+                        }
+                        @media ($sm-1199){
+                            padding-bottom: 35px;
+                        }
+                        @media ($sm-991){
+                            padding-bottom: 30px;
+                        }
+                        @media ($sm-767){
+                            padding-bottom: 20px;
+                        }
+                        .title{
+                            color: $titleColor;
+                            font-weight: 500;
+                            margin-bottom: 16px;
+                            font-size: 26px;
+                            line-height: 26px;
+                            text-align: center;
+                            @media ($sm-1679){
+                                font-size: 24px;
+                                margin-bottom: 15px;
+                            }
+                            @media ($sm-1199){
+                                font-size: 22px;
+                                margin-bottom: 10px;
+                            }
+                            @media ($sm-991){
+                                font-size: 20px;
+                            }
+                        }
+                        .amt{
+                            color: #62AF16;
+                            font-weight: 500;
+                            font-size: 36px;
+                            line-height: 36px;
+                            text-align: center;
+                            @media ($sm-1679){
+                                font-size: 32px;
+                                margin-bottom: 15px;
+                                line-height: 32px;
+                            }
+                            @media ($sm-1441){
+                                font-size: 30px;
+                                line-height: 30px;
+                            }
+                            @media ($sm-1199){
+                                font-size: 28px;
+                                margin-bottom: 10px;
+                                line-height: 28px;
+                            }
+                            @media ($sm-991){
+                                font-size: 26px;
+                                line-height: 26px;
+                            }
+                            @media ($sm-767){
+                                font-size: 24px;
+                                line-height: 24px;
+                            }
+                        }
+                    }
+                    .info-wrp{
+                        border-top: 1px solid #CCD6E4;
+                        padding: 33px 0 36px;
+                        display: flex;
+                        flex-direction: column;
+                        @media ($sm-1679){
+                            padding: 30px 0 35px;
+                        }
+                        @media ($sm-1441){
+                            padding: 30px;
+                        }
+                        @media ($sm-1199){
+                            padding: 25px;
+                        }
+                        @media ($sm-991){
+                            padding: 20px;
+                        }
+                        .info-blk{
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 16px;
+                            @media  ($sm-1199){
+                                margin-bottom: 10px;
+                            }
+                            @media (max-width:400px){
+                                flex-direction: column;
+                            }
+                            .blks{
+                                color: $contentColor;
+                                font-size: 16px;
+                                line-height: 23px;
+                                &.dtls{
+                                    color: $secondaryColor;
+                                }
+                            }
+                        }
+                    }
+                }
 
-// .settings-modal-wrap {
-//     .modal-dialog {
-//         width: 935px;
-//         max-width: 100%;
-//     }
-// }
-// .settings-modal-content {
-//     padding: 50px;
-//     .sub-title {
-//         margin: 0;
-//         padding: 0 0 30px 0;
-//         font-size: 26px;
-//         color: #003171;
-//         font-weight: 500;
-//     }
-//     .content-wrap {
-//         color: #000000;
-//         font-size: 14px;
-//         line-height: 2.3;
-//         font-weight: 400;
-//         border: 1px solid rgba(0, 0, 0, 0.06);
-//         padding: 35px;
-//         margin: 0 0 20px 0;
-//         background: rgba(161, 161, 161, 0.04);
-//     }
+            }
+            .modal-footer {
+                padding: 24px 53px 53px;
+                border-top: none;
+                @media ($sm-1679) {
+                    padding: 20px 45px 45px;
+                }
+                @media ($sm-1441) {
+                    padding: 20px 40px 40px;
+                }
+                @media ($sm-1199) {
+                    padding: 20px 35px 35px;
+                }
+                @media ($sm-579) { padding: 20px; }
+                .btn{
+                    @media ($sm-479){
+                        width: 100%;
+                        margin: 10px 0 0;
+                    }
+                }
+                .btn-secondary {
+                    background: transparent;
+                    border: 1px solid #585454;
+                    color: #c7c7c7;
+                }
+            }
+        }
+    }
+}
 
-//     .button-wrap {
-//         padding: 0 0 0 0;
-//         display: flex;
-//         align-items: center;
-//         justify-content: right;
-//         gap: 15px;
-//         .btn {
-//             width: 140px;
-//             display: flex;
-//             align-items: center;
-//             justify-content: center;
-//             border-radius: 30px;
-//             span {
-//                 font-size: 17px;
-//                 font-weight: 500;
-//             }
-//             &.cancel {
-//                 border: 1px solid #1849d6;
-//                 color: #003171;
-//             }
-//             &.submit {
-//                 color: #ffffff;
-//                 background: linear-gradient(
-//                     107.56deg,
-//                     rgba(18, 18, 18, 0.95) 0%,
-//                     rgba(28, 64, 111, 0.95) 40.58%,
-//                     rgba(40, 121, 227, 0.95) 100%
-//                 );
-//             }
-//         }
-//     }
-// }
+&.startup-guide-modal {
+    .modal-dialog {
+        @media (min-width:1450px){
+            max-width: 1364px;
+        }
+        @media (min-width:1199px){
+            max-width: 1100px;
+        }
+        // max-width: 95%;
+        @media ($lg-992){
+            max-width: 90%;
+        }
+        @media ($sm-991){
+            max-width: 90%;
+        }
+        @media ($sm-579){
+            max-width: 100%;
+        }
+        .modal-content {
+            .modal-hdr {
+                border: none;
+                padding: 53px 53px 33px;
+                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                position: relative;
+                display: flex;
+                @media ($sm-1679){
+                    padding: 45px 45px 30px;
+                }
+                @media ($sm-1441){
+                    padding: 40px 40px 30px;
+                }
+                @media ($sm-1199){
+                    padding: 35px 35px 25px;
+                }
+                @media ($sm-991){
+                    padding: 30px 30px 25px;
+                }
+                @media ($sm-579){
+                    padding: 20px;
+                }
+                .modal-title{
+                    color: $white;
+                }
+                &::after{
+                    content: "";
+                    background: url(../img/start-guide-bg.svg) no-repeat center;
+                    position: absolute;
+                    left: 224px;
+                    bottom: 0px;
+                    width: 161px;
+                    height: 67px;
+                    opacity: 0.3;
+                    background-size: contain;
+                    @media ($sm-1679){
+                        left: 200px;
+                    }
+                    @media ($sm-1441){
+                        left: 180px;
+                    }
+                }
+                .list-items{
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    margin:0;
+                    max-width: 416px;
+                    width: 100%;
+                    margin-left: auto;
+                    @media ($sm-1199){
+                        max-width: 300px;
+                    }
+                    @media ($sm-991){
+                        max-width: 200px;
+                    }
+                    @media ($sm-579){
+                        max-width: 120px;
+                    }
+                    .item-title{
+                        font-size: 18px;
+                        line-height: 22px;
+                        color:$white;
+                        @media ($sm-579){
+                            font-size: 13px;
+                            line-height: 19px;
+                        }
+                    }
+                    .progress-wrp{
+                        max-width: 100%;
+                        width: 100%;
+                        margin-left: auto;
+                        display: flex;
+                        align-items: center;
+                        .progress{
+                            max-width: 384px;
+                            width: 100%;
+                            height: 6px;
+                            border-radius: 20px;
+                            background-color: #7194C2;
+                            .progress-bar{
+                                background: #FFFFFFF2;
+                            }
+                        }
+                        .progress-perc{
+                            margin-left: 10px;
+                            font-size: 13px;
+                            line-height: 23px;
+                            display: inline-block;
+                            color: $white;
+                        }
+                    }
+                }
+            }
+            .modal-body {
+                padding: 73px 53px 47px;
+                @media ($sm-1679){
+                    padding: 60px 45px 45px;
+                }
+                @media ($sm-1441){
+                    padding: 50px 40px 40px;
+                }
+                @media ($sm-1199){
+                    padding: 40px 35px 35px;
+                }
+                @media ($sm-991){
+                    padding: 30px;
+                }
+                @media ($sm-579){
+                    padding: 20px;
+                }
+
+                .stepper {
+                    // border-left: 3px solid #3b82f6;
+                    margin-left: 20px;
+                    padding-left: 20px;
+                    position: relative;
+                    width: calc(100% - 20px);
+
+                    &:before{
+                        content: "";
+                        width: 3px;
+                        height: calc(100% - 50px);
+                        position: absolute;
+                        background-color: #E8E8E8;
+                        left: 0px;
+                        top: 16px;
+                        @media ($sm-991){
+                            height: calc(100% - 70px);
+                        }
+                    }
+                  }
+                  
+                  .step {
+                    display: flex;
+                    align-items: flex-start;
+                    position: relative;
+                    margin-bottom: 23px;
+                    @media ($sm-1679){
+                        margin-bottom: 20px;
+                    }
+                    @media ($sm-1199){
+                        margin-bottom: 15px;
+                    }
+                  }
+                  
+                  .circle {
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    background-color: #d1d5db; /* gray-300 */
+                    color: white;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 12px;
+                    position: absolute;
+                    left: -29px;
+                    top: 16px;
+                    z-index: 1;
+                  }
+                  .content{
+                    border-radius: 6px;
+                    border: 1px solid #0000000F;
+                    padding: 14px 21px;
+                    flex-grow: 1;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    overflow: hidden;
+                    margin-left: 32px;
+                    width: calc(100% - 32px);
+                    @media ($sm-1679){
+                        margin-left: 25px;
+                        width: calc(100% - 25px);
+                    }
+                    @media ($sm-1199){
+                        margin-left: 20px;
+                        width: calc(100% - 20px);
+                    }
+                    @media ($sm-991){
+                        margin-left: 15px;
+                        width: calc(100% - 15px);
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    @media ($sm-767){
+                        margin-left: 10px;
+                        width: calc(100% - 10px);
+                    }
+                  }
+                  .completed {
+                    &:first-child{
+                        &::after{
+                            display: none;
+                        }
+                    }
+                    &:after{
+                        content: "";
+                        width: 3px;
+                        // height: calc(100% + 39px);
+                        height: calc(100% + 10px);
+                        position: absolute;
+                        background-color: #10b981;
+                        left: -20px;
+                        bottom: 50px;
+                        @media ($sm-991){
+                            height: 100%;
+                            bottom: 70px;
+                        }
+                    }
+                  }
+                  .completed .circle {
+                    background-color: #10b981; /* green-500 */
+                  }
+                  
+                  .step-title {
+                    font-weight: 600;
+                    margin-bottom: 0px;
+                    display: flex;
+                    max-width: 280px;
+                    width: 100%;
+                    word-wrap: break-word;
+                    word-break: break-word;
+                    color: #000000;
+                    font-size: 14px;
+                    white-space: nowrap;
+                    @media ($sm-991){
+                        flex-direction: column;
+                        white-space: break-word;
+                    }
+                  }
+                  
+                  .step-title span {
+                    color: $contentColor; /* gray-500 */
+                    font-weight: 400;
+                    margin-right: 30px;
+                  }
+                  
+                  .step-desc {
+                    color: #6b7280;
+                    font-size: 14px;
+                    margin-left: 90px;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    font-size: 13px;
+                    width: 100%;
+                    @media ($sm-1679){
+                        margin-left: 60px;
+                    }
+                    @media ($sm-1441){
+                        margin-left: 50px;
+                    }
+                    @media ($sm-1199){
+                        margin-left: 40px;
+                    }
+                    @media ($sm-991){
+                        margin-left: 0px;
+                    }
+                  }
+                  
+
+            }
+        }
+    }
+}
+
+}
+
 
 .modal.settings-modal-wrap {
     .modal-dialog {
@@ -536,13 +1587,21 @@
                     .prompt-text {
                         color: #000000;
                         font-size: 14px;
-                        line-height: 2.3;
+                        line-height: 24px;
                         font-weight: 400;
                         border: 1px solid rgba(0, 0, 0, 0.06);
                         padding: 35px;
                         margin: 0 0 0 0;
                         background: rgba(161, 161, 161, 0.04);
-                        @media ($sm-1679) { padding: 20px;}
+                        @media ($sm-1679) { 
+                            padding: 30px;
+                        }
+                        @media ($sm-1441) { 
+                            padding: 25px;
+                        }
+                        @media ($sm-1199) { 
+                            padding: 20px;
+                        }
                     }
                 }
             }
@@ -555,4 +1614,7 @@
             }
         }
     }
+}
+.error-border{
+    border: 1px solid red !important;
 }

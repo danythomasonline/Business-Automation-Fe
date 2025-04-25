@@ -15,37 +15,35 @@
         flex-direction: column;
         background-color: $white;
         border-radius: 26px;
-        padding: 66px 20px 33px;
+        padding: 66px 34px 33px;
         @media ($sm-1679){
-            padding: 50px 20px 30px;
+            padding: 50px 30px 30px;
         }
         @media ($sm-1441){
-            padding: 40px 20px 25px;
+            padding: 40px 30px 25px;
         }
         @media ($sm-1199){
-            padding: 30px 20px 25px;
+            padding: 30px;
         }
         @media ($sm-991){
             max-width: 700px;
         }
         @media ($sm-767){
-            max-width: 580px;
-            padding: 20px 20px 20px;
+            max-width: 550px;
         }
         @media ($sm-579){
             max-width: 90%;
+            padding: 20px;
         }
         .inner-container{
             padding: 0 20px;
             overflow-y: auto;
-            @media (max-width:1750px){
-                height: calc(100vh - 250px);
-            }
+                max-height: calc(100vh - 250px);
             @media ($sm-1679){
-                height: calc(100vh - 180px);
+                max-height: calc(100vh - 180px);
             }
             @media ($sm-1441){
-                height: calc(100vh - 180px);
+                max-height: calc(100vh - 180px);
             }
             @media ($sm-767){
                 padding: 0;
@@ -150,7 +148,7 @@
                                 @media ($sm-1199){
                                     padding: 15px;
                                 }
-                                @media ($sm-579){
+                                @media ($sm-767){
                                     padding: 10px;
                                 }
                                 img{
@@ -284,6 +282,16 @@
                     .link{
                         margin-left: 5px;
                         display: inline-block;
+                        font-size: 16px;
+                        @media ($sm-1679){
+                            font-size: 15px;
+                        }
+                        @media ($sm-1199){
+                            font-size: 14px;
+                        }
+                        @media ($sm-767){
+                            font-size: 13px;
+                        }
                     }
                 }
                 .or-blk{
@@ -375,7 +383,7 @@
             .privacy{
                 color: $contentColor;
                 font-size: 13px;
-                font-weight: 400;
+                font-weight: 300;
             }
         }
         &.otp{
@@ -464,6 +472,7 @@
                         &.error{
                             border-color:red;
                             color: red;
+                            position: static;
                         }
                     }
                 }

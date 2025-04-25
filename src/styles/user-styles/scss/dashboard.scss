@@ -14,10 +14,10 @@
         flex-direction: column;
         align-items: stretch;
         @media ($sm-1679){
-            padding: 60px 0 20px;
+            padding: 50px 0 20px;
         }
         @media ($sm-1441){
-            padding: 50px 0 20px;
+            padding: 45px 0 20px;
         }
         @media ($sm-1199){
             padding: 40px 0 20px;
@@ -30,6 +30,270 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+        }
+        .dash-top-info{
+            display: flex;
+            flex-wrap: wrap;
+            @media ($sm-579){
+                flex-direction: column;
+            }
+            .greetings-blk{
+                max-width: calc(67% - 32px);
+                width: 100%;
+                margin-right: 32px;
+                border-radius: 13px;
+                background: url(../img/greet-bg-bnr.png) no-repeat right;
+                background-size: cover;
+                padding: 44px 36px;
+                .greet-txt{
+                    font-size: 20px;
+                    line-height: 25px;
+                    color: $white;
+                    max-width: 447px;
+                    @media ($sm-1679){
+                        font-size: 18px;
+                        line-height: 23px;
+                    }
+                    @media ($sm-1441){
+                        font-size: 16px;
+                        line-height: 21px;
+                    }
+                    @media ($sm-991){
+                        font-size: 15px;
+                        line-height: 20px;
+                    }
+                    @media ($sm-767){
+                        font-size: 14px;
+                        line-height: 19px;
+                    }
+                }
+                @media ($sm-1679){
+                    padding: 40px 30px;
+                }
+                @media ($sm-1441){
+                    padding: 35px 30px;
+                }
+                @media ($sm-1199){
+                    padding: 30px 25px;
+                    max-width: calc(64% - 25px);
+                    margin-right: 25px;
+                }
+                @media ($sm-991){
+                    padding: 25px 20px;
+                    margin-right: 20px;
+                    max-width: calc(64% - 20px);
+                }
+                @media ($sm-767){
+                    padding: 20px;
+                }
+                @media ($sm-579){
+                    width: 100%;
+                    max-width: 100%;
+                    margin-right: 0;
+                    margin-bottom: 15px;
+                    min-height: 92px;
+                }
+            }
+            .total-count-blk{
+                flex-grow: 1;
+                border-radius: 13px;
+                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                padding: 39px 43px;
+                position: relative;
+                max-width: 36%;
+                @media ($sm-1679){
+                    padding: 34px 40px;
+                }
+                @media ($sm-1441){
+                    padding: 30px 35px;
+                }
+                @media ($sm-1199){
+                    padding: 25px 30px;
+                }
+                @media ($sm-991){
+                    padding: 20px 25px;
+                }
+                @media ($sm-767){
+                    padding: 20px;
+                }
+                @media ($sm-579){
+                    width: 100%;
+                    max-width: 100%;
+                    margin-right: 0;
+                    margin-bottom: 0px;
+                }
+                &::after{
+                    content: "";
+                    width: 148px;
+                    height: 106px;   
+                    background-image: url(../img/total-count-icon.svg);
+                    background-size: cover;
+                    background-repeat: no-repeat;
+                    position: absolute;
+                    right: 0;
+                    bottom: 0;
+                }
+                .count-box-title{
+                    color: $white;
+                    font-size: 23px;
+                    @media ($sm-1679){
+                        font-size: 20px;
+                        line-height: 25px;
+                        margin-bottom: 10px;
+                    }
+                    @media ($sm-1441){
+                        font-size: 18px;
+                        line-height: 23px;
+                    }
+                    @media ($sm-1199){
+                        font-size: 16px;
+                        line-height: 21px;
+                    }
+                    @media ($sm-991){
+                        font-size: 15px;
+                        line-height: 20px;
+                    }
+                    @media ($sm-767){
+                        font-size: 14px;
+                        line-height: 18px;
+                    }
+                }
+                .count{
+                    font-weight: 500;
+                    font-size: 36px;
+                    line-height: 1;
+                    color: $white;
+                    @media ($sm-1679){
+                        font-size: 34px;
+                    }
+                    @media ($sm-1441){
+                        font-size: 32px;
+                    }
+                    @media ($sm-1199){
+                        font-size: 26px;
+                    }
+                    @media ($sm-991){
+                        font-size: 24px;
+                    }
+                    @media ($sm-767){
+                        font-size: 20px;
+                    }
+                }
+            }
+        }
+        .dash-listing-wrp{
+            display: flex;
+            flex-direction: column;
+            margin-top: 90px;
+            @media ($sm-1679){
+                margin-top: 70px;
+            }
+            @media ($sm-1441){
+                margin-top: 60px;
+            }
+            @media ($sm-1199){
+                margin-top: 50px;
+            }
+            @media ($sm-991){
+                margin-top: 40px;
+            }
+            @media ($sm-767){
+                margin-top: 30px;
+            }
+            @media ($sm-579){
+                margin-top: 20px;
+            }
+            .board-title{
+                margin-bottom: 10px;
+                color: $titleColor;
+                font-size: 23px;
+                font-weight: 500;
+                @media ($sm-1679){
+                    font-size: 22px;
+                }
+                @media ($sm-1441){
+                    font-size: 21px;
+                }
+                @media ($sm-1199){
+                    font-size: 20px;
+                }
+                @media ($sm-991){
+                    font-size: 18px;
+                }
+            }
+            .dash-listings{
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                .list-items{
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    padding: 24px 35px;
+                    border: 1px solid #0000000F;
+                    border-radius: 6px;
+                    margin-top: 13px;
+                    @media ($sm-1679){
+                        padding: 20px 30px;
+                    }
+                    @media ($sm-1199){
+                        padding: 15px 25px;
+                    }
+                    @media ($sm-1199){
+                        padding: 15px 20px;
+                    }
+                    @media ($sm-991){
+                        padding: 10px 20px;
+                    }
+                    .item-title{
+                        font-size: 18px;
+                        font-weight: 500;
+                        line-height: 30px;
+                        color:$secondaryColor;
+                        @media ($sm-1679){
+                            font-size: 16px;
+                        }
+                        @media ($sm-1199){
+                            font-size: 15px;
+                        }
+                        @media ($sm-991){
+                            font-size: 14px;
+                        }
+                        @media ($sm-579){
+                            font-size: 13px;
+                        }
+                    }
+                    .progress-wrp{
+                        max-width: 417px;
+                        width: 100%;
+                        margin-left: auto;
+                        display: flex;
+                        align-items: center;
+                        @media ($sm-991){
+                            max-width: 320px;
+                        }
+                        @media ($sm-767){
+                            max-width: 100%;
+                        }
+                        .progress{
+                            max-width: 384px;
+                            width: 100%;
+                            height: 6px;
+                            border-radius: 20px;
+                            .progress-bar{
+                                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                            }
+                        }
+                        .progress-perc{
+                            margin-left: 10px;
+                            font-size: 13px;
+                            line-height: 23px;
+                            display: inline-block;
+                            color: $secondaryColor;
+                        }
+                    }
+                }
+            }
         }
         .top-info-wrp{
             display: flex;
@@ -51,7 +315,7 @@
             .sec-rt{
                 margin-left: auto;
                 .btn-primary{
-                    width: 140px;
+                    min-width: 140px;
                     height: 41px;
                     color: $white;
                     display: flex;
@@ -67,7 +331,10 @@
                     }
                     @media ($sm-1199){
                         height: 34px;
-                        width: 120px;
+                        min-width: 120px;
+                    }
+                    @media ($sm-767){
+                        height: 32px;
                     }
                     .ico{
                         margin-right: 16px;
@@ -97,15 +364,18 @@
                 margin-top: 20px;
                 @media ($sm-1679){
                     max-width: 390px;
+                    margin-right: 20px;
                 }
                 @media ($sm-1441){
                     max-width: 360px;
                 }
                 @media ($sm-1199){
                     max-width: 320px;
+                    margin-right: 15px;
                 }
                 @media ($sm-991){
                     max-width: 280px;
+                    margin-right: 10px;
                 }
                 @media ($sm-767){
                     max-width: 200px;
@@ -565,41 +835,6 @@
                                 justify-content: center;
                             }
                         }
-                    }
-                }
-            }
-        }
-        .generator-loader-wrp{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-grow: 1;
-            .loader-cont{
-                display: flex;
-                flex-direction: column;
-                .icon-img{
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    img{
-                        max-width: 90px;
-                        @media ($sm-1679){
-                            max-width: 70px;
-                        }
-                        @media ($sm-1441){
-                            max-width: 60px;
-                        }
-                    }
-                }
-                .loder-txt{
-                    color: $titleColor;
-                    font-size: 47px;
-                    font-weight: 500;
-                    @media ($sm-1679){
-                        font-size: 36px;
-                    }
-                    @media ($sm-1441){
-                        font-size: 32px;
                     }
                 }
             }

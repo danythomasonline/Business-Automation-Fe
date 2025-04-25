@@ -101,6 +101,16 @@
 .modal.bussiness-modal .modal-dialog {
   max-width: 937px;
 }
+@media (max-width: 991px) {
+  .modal.bussiness-modal .modal-dialog {
+    max-width: 90%;
+  }
+}
+@media (max-width: 579px) {
+  .modal.bussiness-modal .modal-dialog {
+    max-width: 100%;
+  }
+}
 .modal.bussiness-modal .modal-dialog .modal-content .modal-hdr {
   border: none;
   padding: 53px 53px 33px;
@@ -182,9 +192,170 @@
     height: 40px;
   }
 }
-.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .col-md-6 {
-  padding-left: 6.5px;
-  padding-right: 6.5px;
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp {
+  display: flex;
+  margin-top: 30px;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp {
+    margin-top: 25px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp {
+    flex-direction: column;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check {
+  cursor: pointer;
+  margin-right: 33px;
+}
+@media (max-width: 479px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check {
+    margin-right: 0px;
+    margin-bottom: 10px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check:last-child {
+  margin-bottom: 0px;
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check .form-check-label {
+  font-size: 16px;
+  margin-left: 20px;
+  color: #121212;
+  font-weight: 500;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check .form-check-label {
+    font-size: 16px;
+    margin-left: 15px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check .form-check-label {
+    font-size: 14px;
+    margin-left: 10px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check .form-check-input {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #BABABA;
+  border-radius: 30px;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check .form-check-input {
+    width: 15px;
+    height: 15px;
+    border-radius: 15px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.yes .form-check-input:checked {
+  background: url(../img/check-green.svg) no-repeat center;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.yes .form-check-input:checked {
+    background-size: 25px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.yes .form-check-input:checked {
+    background-size: 20px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.no .form-check-input:checked {
+  background: url(../img/no-red.svg) no-repeat center #FF4141;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.no .form-check-input:checked {
+    background-size: 10px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .fetch-data-wrp .inner-radio-wrp .form-check.no .form-check-input:checked {
+    background-size: 8px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk {
+  border: 1px solid rgba(0, 0, 0, 0.0588235294);
+  border-radius: 6px;
+  padding: 26px 26px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .content-area {
+  padding-right: 60px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #121212;
+}
+@media (max-width: 767px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .content-area {
+    padding-right: 0px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 15px;
+}
+@media (max-width: 991px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk {
+    padding-top: 10px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk .btn {
+  border-radius: 20px;
+  height: 41px;
+  width: 140px;
+  flex-grow: 0;
+  margin-left: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 1679px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk .btn {
+    height: 38px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk .btn {
+    font-size: 14px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk .btn {
+    width: 100%;
+    margin: 0 0 10px;
+  }
+}
+.modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .generate-data-blk .btn-blk .btn.btn-secondary {
+  background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: #003171;
+}
+@media (min-width: 992px) {
+  .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .col-md-6 {
+    padding-left: 6.5px;
+    padding-right: 6.5px;
+  }
 }
 .modal.bussiness-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
   border: 1px solid #0490d4;
@@ -449,6 +620,7 @@
 @media (max-width: 479px) {
   .modal.bussiness-modal .modal-dialog .modal-content .modal-footer .btn {
     width: 100%;
+    margin: 10px 0 0;
   }
 }
 .modal.generate-img-modal .modal-dialog {
@@ -578,13 +750,1187 @@
     padding: 20px;
   }
 }
+@media (max-width: 479px) {
+  .modal.generate-img-modal .modal-dialog .modal-content .modal-footer .btn {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
 .modal.generate-img-modal .modal-dialog .modal-content .modal-footer .btn-secondary {
   background: transparent;
   border: 1px solid #585454;
   color: #c7c7c7;
 }
+.modal.payment-modal .modal-dialog {
+  max-width: 95%;
+}
+@media (min-width: 1600px) {
+  .modal.payment-modal .modal-dialog {
+    max-width: 1529px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog {
+    max-width: 90%;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog {
+    max-width: 100%;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+  border: none;
+  padding: 53px 53px 33px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 45px 45px 30px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 40px 40px 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 35px 35px 25px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 30px 30px 25px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 20px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body {
+  padding: 0 53px 60px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 45px 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 40px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 35px 35px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 30px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body {
+    padding: 20px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk, .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+  display: flex;
+  flex-grow: 1;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .form-wrp, .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .form-wrp {
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .form-wrp .col-md-6, .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .form-wrp .col {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+  font-weight: 500;
+  font-size: 20px;
+  color: #121212;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+    font-size: 17px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+    font-size: 16px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+    font-size: 15px;
+  }
+}
+@media (max-width: 767px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-title {
+    font-size: 14px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+  background: rgba(249, 249, 249, 0.631372549);
+  border-radius: 18px;
+  padding: 49px 43px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+    padding: 45px 40px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+    padding: 40px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+    padding: 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+    padding: 35px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk {
+    padding: 30px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .card-title {
+  margin-bottom: 26px;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .cards {
+  position: relative;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .cards::after {
+  position: absolute;
+  right: 18px;
+  top: 17px;
+  content: "";
+  width: 162px;
+  height: 20px;
+  background: url(../img/payment-icon.svg) no-repeat center;
+  background-size: contain;
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .cards::after {
+    top: 10px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 30px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp {
+    flex-direction: column;
+    padding-top: 10px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp .btn {
+  border-radius: 20px;
+  height: 41px;
+  width: 140px;
+  flex-grow: 0;
+  margin-left: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp .btn {
+    height: 38px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp .btn {
+    font-size: 14px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp .btn {
+    width: 100%;
+    margin: 0 0 10px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .card-dtl-blk .act-wrp .btn.btn-secondary {
+  background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: #003171;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk {
+  margin-right: 50px;
+  flex-direction: column;
+  display: flex;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk {
+    margin-right: 40px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk {
+    margin-right: 35px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk {
+    margin-right: 30px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk {
+    margin-right: 0px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .card-title {
+  margin-bottom: 45px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .card-title {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .card-title {
+    margin-bottom: 35px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .card-title {
+    margin-bottom: 30px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .pay-wrp .adress-blk .card-title {
+    margin-bottom: 20px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp {
+  display: flex;
+  flex-direction: column;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .form-control {
+  height: 53px;
+  box-shadow: none;
+  outline: none;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .form-control {
+    height: 48px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .form-control {
+    height: 44px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .form-control {
+    height: 40px;
+  }
+}
+@media (min-width: 992px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .col-md-6, .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .col {
+    padding-left: 6.5px;
+    padding-right: 6.5px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+  border: 1px solid #0490d4;
+  background-color: rgba(231, 236, 252, 0.1607843137);
+  padding: 44px 41px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+    padding: 40px 37px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+    padding: 35px 32px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+    padding: 30px 27px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+    padding: 25px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp {
+    padding: 20px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk {
+  display: flex;
+  flex-wrap: wrap;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view {
+  display: flex;
+  max-width: 250px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view {
+    max-width: 220px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view {
+    max-width: 200px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view {
+    max-width: 170px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view {
+    max-width: 120px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .logo-view img {
+  max-width: 100%;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box {
+  max-width: 134px;
+  margin: 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 400px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+  color: #000000;
+  font-size: 16px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-name {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-name {
+    font-size: 13px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-size {
+  color: #727171;
+  font-size: 16px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-size {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-size {
+    font-size: 14px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .info-box .file-size {
+    font-size: 13px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .progress-box {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .progress-box {
+    width: 100%;
+    margin-top: 0px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .progress-box .progress {
+  width: 100%;
+  height: 6px;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .progress-box .progress .progress-bar {
+  background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .inner-blk .progress-box .progress-perc {
+  color: #727171;
+  font-size: 13px;
+  margin-left: 16px;
+  display: inline-block;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp .delete-blk {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  top: 0px;
+  left: 0px;
+  background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.15) 0%, rgba(25, 54, 93, 0.15) 40.58%, rgba(14, 73, 150, 0.15) 100%);
+  display: none;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .upload-wrp:hover .delete-blk {
+  display: flex;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .create-link {
+  margin-top: 20px;
+  display: block;
+  color: #003171;
+  text-decoration: underline;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -6.5px;
+  margin-right: -6.5px;
+  margin-top: 20px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk {
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 15px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos {
+  background-color: rgba(238, 238, 238, 0.3019607843);
+  border-radius: 10px;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(25% - 13px);
+  margin: 0 6.5px;
+  min-height: 95px;
+  border: 1.17px solid transparent;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos {
+    width: calc(25% - 10px);
+    margin: 0 5px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos {
+    width: 100%;
+    margin: 5px 0;
+    min-height: 60px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos img {
+  max-width: 124px;
+  height: auto;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos img {
+    max-width: 100px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos img {
+    max-width: 80px;
+  }
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-body .form-wrp .logo-listing-blk .logos:hover {
+  background: linear-gradient(white, white) padding-box, linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%) border-box;
+  border: 1.17px solid transparent;
+  border-radius: 10px;
+}
+.modal.payment-modal .modal-dialog .modal-content .modal-footer {
+  padding: 13px 53px 53px;
+  border-top: none;
+}
+@media (max-width: 1679px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer {
+    padding: 13px 45px 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer {
+    padding: 13px 40px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer {
+    padding: 13px 35px 35px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer {
+    padding: 13px 30px 30px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer {
+    padding: 10px 20px 20px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.payment-modal .modal-dialog .modal-content .modal-footer .btn {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
+.modal.payment-success-modal .modal-dialog {
+  max-width: 539px;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-hdr {
+  border: none;
+  padding: 53px 53px 33px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 45px 45px 30px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 40px 40px 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 35px 35px 20px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 30px 20px 20px 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-hdr .modal-title .icon {
+  width: 25px;
+  display: inline-block;
+  margin-left: 16px;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-hdr .modal-title .icon img {
+  max-width: 100%;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body {
+  padding: 0 53px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body {
+    padding: 0px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body {
+    padding: 0px 35px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body {
+    padding: 0 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp {
+  display: flex;
+  flex-direction: column;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 37px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon {
+    margin-bottom: 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon {
+    margin-bottom: 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon img {
+  max-width: 127px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon img {
+    max-width: 110px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .success-icon img {
+    max-width: 100px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 53px;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+    padding-bottom: 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+    padding-bottom: 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+    padding-bottom: 35px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+    padding-bottom: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box {
+    padding-bottom: 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .title {
+  color: #003171;
+  font-weight: 500;
+  margin-bottom: 16px;
+  font-size: 26px;
+  line-height: 26px;
+  text-align: center;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .title {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .title {
+    font-size: 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+  color: #62AF16;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 36px;
+  text-align: center;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+    font-size: 32px;
+    margin-bottom: 15px;
+    line-height: 32px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+    font-size: 30px;
+    line-height: 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+    font-size: 28px;
+    margin-bottom: 10px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+    font-size: 26px;
+    line-height: 26px;
+  }
+}
+@media (max-width: 767px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .greeting-box .amt {
+    font-size: 24px;
+    line-height: 24px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp {
+  border-top: 1px solid #CCD6E4;
+  padding: 33px 0 36px;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp {
+    padding: 30px 0 35px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp {
+    padding: 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp {
+    padding: 25px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp {
+    padding: 20px;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp .info-blk {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp .info-blk {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp .info-blk {
+    flex-direction: column;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp .info-blk .blks {
+  color: #727171;
+  font-size: 16px;
+  line-height: 23px;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-body .success-wrp .info-wrp .info-blk .blks.dtls {
+  color: #121212;
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-footer {
+  padding: 24px 53px 53px;
+  border-top: none;
+}
+@media (max-width: 1679px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-footer {
+    padding: 20px 45px 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-footer {
+    padding: 20px 40px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-footer {
+    padding: 20px 35px 35px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-footer {
+    padding: 20px;
+  }
+}
+@media (max-width: 479px) {
+  .modal.payment-success-modal .modal-dialog .modal-content .modal-footer .btn {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
+.modal.payment-success-modal .modal-dialog .modal-content .modal-footer .btn-secondary {
+  background: transparent;
+  border: 1px solid #585454;
+  color: #c7c7c7;
+}
+@media (min-width: 1450px) {
+  .modal.startup-guide-modal .modal-dialog {
+    max-width: 1364px;
+  }
+}
+@media (min-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog {
+    max-width: 1100px;
+  }
+}
+@media (min-width: 992px) {
+  .modal.startup-guide-modal .modal-dialog {
+    max-width: 90%;
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog {
+    max-width: 90%;
+  }
+}
+@media (max-width: 579px) {
+  .modal.startup-guide-modal .modal-dialog {
+    max-width: 100%;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+  border: none;
+  padding: 53px 53px 33px;
+  background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+  position: relative;
+  display: flex;
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 45px 45px 30px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 40px 40px 30px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 35px 35px 25px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 30px 30px 25px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr {
+    padding: 20px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .modal-title {
+  color: #fff;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr::after {
+  content: "";
+  background: url(../img/start-guide-bg.svg) no-repeat center;
+  position: absolute;
+  left: 224px;
+  bottom: 0px;
+  width: 161px;
+  height: 67px;
+  opacity: 0.3;
+  background-size: contain;
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr::after {
+    left: 200px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr::after {
+    left: 180px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  max-width: 416px;
+  width: 100%;
+  margin-left: auto;
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items {
+    max-width: 300px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items {
+    max-width: 200px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items {
+    max-width: 120px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .item-title {
+  font-size: 18px;
+  line-height: 22px;
+  color: #fff;
+}
+@media (max-width: 579px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .item-title {
+    font-size: 13px;
+    line-height: 19px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .progress-wrp {
+  max-width: 100%;
+  width: 100%;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .progress-wrp .progress {
+  max-width: 384px;
+  width: 100%;
+  height: 6px;
+  border-radius: 20px;
+  background-color: #7194C2;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .progress-wrp .progress .progress-bar {
+  background: rgba(255, 255, 255, 0.9490196078);
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-hdr .list-items .progress-wrp .progress-perc {
+  margin-left: 10px;
+  font-size: 13px;
+  line-height: 23px;
+  display: inline-block;
+  color: #fff;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+  padding: 73px 53px 47px;
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+    padding: 60px 45px 45px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+    padding: 50px 40px 40px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+    padding: 40px 35px 35px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+    padding: 30px;
+  }
+}
+@media (max-width: 579px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body {
+    padding: 20px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .stepper {
+  margin-left: 20px;
+  padding-left: 20px;
+  position: relative;
+  width: calc(100% - 20px);
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .stepper:before {
+  content: "";
+  width: 3px;
+  height: calc(100% - 50px);
+  position: absolute;
+  background-color: #E8E8E8;
+  left: 0px;
+  top: 16px;
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .stepper:before {
+    height: calc(100% - 70px);
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: 23px;
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step {
+    margin-bottom: 15px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #d1d5db; /* gray-300 */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  position: absolute;
+  left: -29px;
+  top: 16px;
+  z-index: 1;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .content {
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.0588235294);
+  padding: 14px 21px;
+  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  overflow: hidden;
+  margin-left: 32px;
+  width: calc(100% - 32px);
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .content {
+    margin-left: 25px;
+    width: calc(100% - 25px);
+  }
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .content {
+    margin-left: 20px;
+    width: calc(100% - 20px);
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .content {
+    margin-left: 15px;
+    width: calc(100% - 15px);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .content {
+    margin-left: 10px;
+    width: calc(100% - 10px);
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .completed:first-child::after {
+  display: none;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .completed:after {
+  content: "";
+  width: 3px;
+  height: calc(100% + 10px);
+  position: absolute;
+  background-color: #10b981;
+  left: -20px;
+  bottom: 50px;
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .completed:after {
+    height: 100%;
+    bottom: 70px;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .completed .circle {
+  background-color: #10b981; /* green-500 */
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-title {
+  font-weight: 600;
+  margin-bottom: 0px;
+  display: flex;
+  max-width: 280px;
+  width: 100%;
+  word-wrap: break-word;
+  word-break: break-word;
+  color: #000000;
+  font-size: 14px;
+  white-space: nowrap;
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-title {
+    flex-direction: column;
+    white-space: break-word;
+  }
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-title span {
+  color: #727171; /* gray-500 */
+  font-weight: 400;
+  margin-right: 30px;
+}
+.modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-desc {
+  color: #6b7280;
+  font-size: 14px;
+  margin-left: 90px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+  width: 100%;
+}
+@media (max-width: 1679px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-desc {
+    margin-left: 60px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-desc {
+    margin-left: 50px;
+  }
+}
+@media (max-width: 1199px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-desc {
+    margin-left: 40px;
+  }
+}
+@media (max-width: 991px) {
+  .modal.startup-guide-modal .modal-dialog .modal-content .modal-body .step-desc {
+    margin-left: 0px;
+  }
+}
 
-/* Settings */
 .modal.settings-modal-wrap .modal-dialog .modal-content {
   background: #fff;
 }
@@ -594,7 +1940,7 @@
 .modal.settings-modal-wrap .modal-dialog .modal-content .modal-body .prompt-wrp .prompt-text {
   color: #000000;
   font-size: 14px;
-  line-height: 2.3;
+  line-height: 24px;
   font-weight: 400;
   border: 1px solid rgba(0, 0, 0, 0.06);
   padding: 35px;
@@ -602,6 +1948,16 @@
   background: rgba(161, 161, 161, 0.04);
 }
 @media (max-width: 1679px) {
+  .modal.settings-modal-wrap .modal-dialog .modal-content .modal-body .prompt-wrp .prompt-text {
+    padding: 30px;
+  }
+}
+@media (max-width: 1441px) {
+  .modal.settings-modal-wrap .modal-dialog .modal-content .modal-body .prompt-wrp .prompt-text {
+    padding: 25px;
+  }
+}
+@media (max-width: 1199px) {
   .modal.settings-modal-wrap .modal-dialog .modal-content .modal-body .prompt-wrp .prompt-text {
     padding: 20px;
   }
