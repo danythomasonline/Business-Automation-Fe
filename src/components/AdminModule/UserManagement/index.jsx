@@ -8,6 +8,7 @@ import { Tooltip } from 'react-tooltip';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import EditModal from './Modal/EditModal.jsx';
 import CustomSelect from '../../../Common/CustomSelect.jsx';
+import ViewModal from './Modal/viewModal.jsx';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -378,7 +379,14 @@ export const UserIndex = () => {
             />
           )}
 
-          {showViewModal && console.log('view')}
+          {showViewModal && (
+            <ViewModal
+              showModal={showViewModal}
+              closeModal={() => setShowViewModal(false)}
+              data={userDetail}
+              isLoading={userByIdLoading}
+            />
+          )}
         </div>
       </div>
     </div>
