@@ -69,7 +69,7 @@ const ResetPassword = () => {
         </div>
       </div>
       <div className="inner-blks">
-        <div className="form-area login forget">
+        <div className="form-area login reset">
           <div className="logo">
             <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
           </div>
@@ -92,10 +92,10 @@ const ResetPassword = () => {
                   alt="toggle visibility"
                 />{' '}
               </span>
+              {errors.password && (
+                <span className="error">{errors.password.message}</span>
+              )}
             </div>
-            {errors.password && (
-              <span className="error">{errors.password.message}</span>
-            )}
 
             {/* Confirm Password Field */}
             <div className="loginDesc">Confirm Password</div>
@@ -120,11 +120,10 @@ const ResetPassword = () => {
                   alt="toggle visibility"
                 />{' '}
               </span>
+              {errors.confirmPassword && (
+                <span className="error">{errors.confirmPassword.message}</span>
+              )}
             </div>
-
-            {errors.confirmPassword && (
-              <span className="error">{errors.confirmPassword.message}</span>
-            )}
 
             <div className="inp-wrp reset-flx">
               <button
