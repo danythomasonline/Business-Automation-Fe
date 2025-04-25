@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import userStore from '../../../store/userReducer';
+import { useLocation, useParams } from 'react-router-dom';
 
 // Define Zod validation schema
 const resetPasswordSchema = z
@@ -37,6 +38,11 @@ const ResetPassword = () => {
   } = useForm({
     resolver: zodResolver(resetPasswordSchema),
   });
+
+  const params = useParams();
+  const location = useLocation();
+  console.log('location', location);
+  console.log('params', params);
 
   const onSubmit = (data) => {
     // Pass password directly from the form data
