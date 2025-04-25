@@ -1,6 +1,7 @@
 import React from 'react';
 import CustomModal from '../../../../Common/CustomModal';
 import Skeleton from 'react-loading-skeleton';
+import moment from 'moment';
 
 const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
   const renderSkeletonOr = (content) =>
@@ -81,7 +82,11 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
             <span className="title">Created At</span>
           </div>
           <div className="label-value">
-            {renderSkeletonOr(data?.created_at)}
+            {renderSkeletonOr(
+              data?.created_at
+                ? moment(data?.created_at).format('DD/MM/YYYY hh:mm A')
+                : 'N/A'
+            )}
           </div>
         </div>
       </div>
