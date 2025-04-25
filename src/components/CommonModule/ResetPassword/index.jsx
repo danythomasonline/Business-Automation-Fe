@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import userStore from '../../../store/userReducer';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
 
 // Define Yup validation schema
@@ -37,8 +37,19 @@ const ResetPassword = () => {
 
   const params = useParams();
 
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+
+  const togglePasswordVisibility = () => setPasswordVisible(!passwordVisible);
+  const toggleConfirmPasswordVisibility = () =>
+    setConfirmPasswordVisible(!confirmPasswordVisible);
+
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
-    ResetPassword({ token: params?.id, password: data.password });
+    ResetPassword({ token: params?.id, password: data.password }, () => {
+      navigate('/login');
+    });
   };
 
   return (
@@ -60,26 +71,27 @@ const ResetPassword = () => {
       <div className="inner-blks">
         <div className="form-area login forget">
           <div className="logo">
-            <img
-              className="form-logo"
-              src="/public/img/logo-dark.svg"
-              alt="logo"
-            />
+            <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
           </div>
           <div className="form-title">Reset password?</div>
           <div className="loginDesc">New Password</div>
           <form onSubmit={handleSubmit(onSubmit)}>
             {/* Password Field */}
             <div className="inp-wrp">
-              <span className="inp_ico">
-                <img src="/public/img/icon-lock.svg" alt="password" />
-              </span>
               <input
-                type="password"
+                type={passwordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="New Password"
                 {...register('password')}
               />
+              <span className="inp_ico" onClick={togglePasswordVisibility}>
+                <img
+                  src={
+                    passwordVisible ? '/img/eye.svg' : '/img/eye-icon-cross.svg'
+                  }
+                  alt="toggle visibility"
+                />{' '}
+              </span>
             </div>
             {errors.password && (
               <span className="text-danger">{errors.password.message}</span>
@@ -89,16 +101,27 @@ const ResetPassword = () => {
             <div className="loginDesc">Confirm Password</div>
 
             <div className="inp-wrp">
-              <span className="inp_ico">
-                <img src="/public/img/icon-lock.svg" alt="confirm password" />
-              </span>
               <input
-                type="password"
+                type={confirmPasswordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="Confirm Password"
                 {...register('confirmPassword')}
               />
+              <span
+                className="inp_ico"
+                onClick={toggleConfirmPasswordVisibility}
+              >
+                <img
+                  src={
+                    confirmPasswordVisible
+                      ? '/img/eye.svg'
+                      : '/img/eye-icon-cross.svg'
+                  }
+                  alt="toggle visibility"
+                />{' '}
+              </span>
             </div>
+
             {errors.confirmPassword && (
               <span className="text-danger">
                 {errors.confirmPassword.message}

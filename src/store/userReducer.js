@@ -112,14 +112,15 @@ const userStore = create((set, get) => ({
     }
   },
 
-  ResetPassword: async ({ token, password }) => {
+  ResetPassword: async ({ token, password }, cb) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ resetLoading: true });
-      await ResetPassword(token, password);
+      const response = await ResetPassword(token, password);
       set({ resetLoading: false, exitModal: true });
-      setSuccess('Category deleted successfully');
+      setSuccess(response?.data?.message);
       get().getUser({});
+      cb && cb();
     } catch (error) {
       set({ resetLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
