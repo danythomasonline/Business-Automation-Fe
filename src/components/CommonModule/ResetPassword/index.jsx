@@ -1,37 +1,25 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+import * as yup from 'yup'; // Importing yup
+import { yupResolver } from '@hookform/resolvers/yup'; // Importing yup resolver
 import userStore from '../../../store/userReducer';
 
-// Define Zod validation schema
-const resetPasswordSchema = z
-  .object({
-    password: z
-      .string()
-      .nonempty('Password is required')
-      .min(8, 'Password must be at least 8 characters')
-      .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
-        'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character'
-      )
-      .refine((value) => !/\s/.test(value), 'Password cannot contain spaces'), // Ensure no spaces in password
-    confirmPassword: z
-      .string()
-      .nonempty('Confirm Password is required')
-      .min(8, 'Confirm Password must be at least 8 characters')
-      .refine((value, ctx) => {
-        if (value !== ctx.parent.password) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: 'Passwords do not match',
-            path: ['confirmPassword'],
-          });
-        }
-        return true; // Always return true to pass validation
-      }),
-  })
-  .required();
+// Define Yup validation schema
+const resetPasswordSchema = yup.object().shape({
+  password: yup
+    .string()
+    .required('Password is required')
+    .min(8, 'Password must be at least 8 characters')
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
+      'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character'
+    )
+    .matches(/^\S*$/, 'Password cannot contain spaces'), // Ensure no spaces in password
+  confirmPassword: yup
+    .string()
+    .required('Confirm Password is required')
+    .oneOf([yup.ref('password'), null], 'Passwords must match'),
+});
 
 const ResetPassword = () => {
   const { ResetPassword } = userStore();
@@ -42,7 +30,7 @@ const ResetPassword = () => {
     formState: { errors },
     reset,
   } = useForm({
-    resolver: zodResolver(resetPasswordSchema),
+    resolver: yupResolver(resetPasswordSchema), // Using yup resolver for form validation
   });
 
   const onSubmit = (data) => {
