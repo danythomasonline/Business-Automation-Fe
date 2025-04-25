@@ -4,6 +4,7 @@ import Header from './Header';
 import { Navigate, Outlet } from 'react-router-dom';
 
 import '../../styles/admin-styles/scss/common.scss';
+import '../../styles/user-styles/scss/forms.scss';
 import '../../styles/admin-styles/scss/dashboard.scss';
 import '../../styles/admin-styles/scss/sidebar.scss';
 import '../../styles/admin-styles/scss/table-common.scss';

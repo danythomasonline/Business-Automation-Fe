@@ -1,6 +1,6 @@
 import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, NavLink } from 'react-router-dom';
 import loginStore from '../../../store/loginReducer';
@@ -21,7 +21,9 @@ const UserLogin = () => {
   } = useForm();
   const isFacebookSdkLoaded = useFacebookSDK('1018566980376461');
   const facebookLogin = useFacebookLogin();
+  const [passwordVisible, setPasswordVisible] = useState(false);
 
+  const togglePasswordVisibility = () => setPasswordVisible(!passwordVisible);
   const { loginAction, loginLoading } = loginStore();
   const { setError } = toastStore();
 
@@ -133,7 +135,7 @@ const UserLogin = () => {
                         validate: (value) =>
                           !/\s/.test(value) || 'Password cannot contain spaces',
                       })}
-                      type={'password'}
+                      type={passwordVisible ? 'text' : 'password'}
                       className="form-contrl"
                       placeholder="Enter Your Password"
                       onKeyDown={(e) => {
@@ -142,6 +144,20 @@ const UserLogin = () => {
                         }
                       }}
                     />
+                    <button
+                      type="button"
+                      className="eye-icon show"
+                      onClick={togglePasswordVisibility}
+                    >
+                      <img
+                        src={
+                          passwordVisible
+                            ? '/img/eye-icon-cross.svg'
+                            : '/img/eye.svg'
+                        }
+                        alt=""
+                      />
+                    </button>
                     {errors?.password?.message && (
                       <span className="error">{errors?.password?.message}</span>
                     )}
@@ -161,7 +177,7 @@ const UserLogin = () => {
                         Remember me
                       </label>
                     </div>
-                    <Link to='/forgot-password' className="link" href="#">
+                    <Link to="/forgot-password" className="link" href="#">
                       Forgot Password?
                     </Link>
                   </div>

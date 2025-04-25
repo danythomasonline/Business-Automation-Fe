@@ -1,33 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+import * as yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
 import userStore from '../../../store/userReducer';
+import { useNavigate, useParams } from 'react-router-dom';
+import Loader from '../../../Common/Loader';
 
-// Define Zod validation schema
-const resetPasswordSchema = z
-  .object({
-    password: z
-      .string()
-      .nonempty('Password is required')
-      .min(8, 'Password must be at least 8 characters')
-      .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
-        'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character'
-      )
-      .refine((value) => !/\s/.test(value), 'Password cannot contain spaces'), // Ensure no spaces in password
-    confirmPassword: z
-      .string()
-      .nonempty('Confirm Password is required')
-      .refine((value, ctx) => value === ctx.parent.password, {
-        message: 'Passwords do not match',
-        path: ['confirmPassword'],
-      }),
-  })
-  .required();
+const resetPasswordSchema = yup.object().shape({
+  password: yup
+    .string()
+    .required('Password is required')
+    .min(8, 'Password must be at least 8 characters')
+    .matches(
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
+      'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character'
+    )
+    .matches(/^\S*$/, 'Password cannot contain spaces'),
+
+  confirmPassword: yup
+    .string()
+    .required('Confirm Password is required')
+    .oneOf([yup.ref('password'), null], 'Passwords must match'),
+});
 
 const ResetPassword = () => {
-  const { ResetPassword } = userStore();
+  const { ResetPassword, resetLoading } = userStore();
 
   const {
     register,
@@ -35,12 +32,24 @@ const ResetPassword = () => {
     formState: { errors },
     reset,
   } = useForm({
-    resolver: zodResolver(resetPasswordSchema),
+    resolver: yupResolver(resetPasswordSchema),
   });
 
+  const params = useParams();
+
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
+
+  const togglePasswordVisibility = () => setPasswordVisible(!passwordVisible);
+  const toggleConfirmPasswordVisibility = () =>
+    setConfirmPasswordVisible(!confirmPasswordVisible);
+
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
-    // Pass password directly from the form data
-    ResetPassword({ password: data.password });
+    ResetPassword({ token: params?.id, password: data.password }, () => {
+      navigate('/login');
+    });
   };
 
   return (
@@ -60,9 +69,9 @@ const ResetPassword = () => {
         </div>
       </div>
       <div className="inner-blks">
-        <div className="form-area login forget">
+        <div className="form-area login reset">
           <div className="logo">
-            <img className="form-logo" src="img/logo-dark.svg" alt="logo" />
+            <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
           </div>
           <div className="form-title">Reset password?</div>
           <div className="loginDesc">New Password</div>
@@ -70,38 +79,66 @@ const ResetPassword = () => {
             {/* Password Field */}
             <div className="inp-wrp">
               <span className="inp_ico">
-                <img src="img/icon-lock.svg" alt="password" />
+                <img src="/img/icon-lock.svg" alt="pw" />
               </span>
               <input
-                type="password"
+                type={passwordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="New Password"
                 {...register('password')}
               />
+              <button
+                type="button"
+                className="eye-icon show"
+                onClick={togglePasswordVisibility}
+              >
+                <img
+                  src={
+                    passwordVisible ? '/img/eye-icon-cross.svg' : '/img/eye.svg'
+                  }
+                  alt=""
+                />
+              </button>
+              {errors.password && (
+                <span className="error-txt form-error">
+                  {errors.password.message}
+                </span>
+              )}
             </div>
-            {errors.password && (
-              <span className="error-msg">{errors.password.message}</span>
-            )}
 
             {/* Confirm Password Field */}
             <div className="loginDesc">Confirm Password</div>
 
             <div className="inp-wrp">
               <span className="inp_ico">
-                <img src="img/icon-lock.svg" alt="confirm password" />
+                <img src="/img/icon-lock.svg" alt="pw" />
               </span>
               <input
-                type="password"
+                type={confirmPasswordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="Confirm Password"
                 {...register('confirmPassword')}
               />
+              <button
+                type="button"
+                className="eye-icon show"
+                onClick={toggleConfirmPasswordVisibility}
+              >
+                <img
+                  src={
+                    confirmPasswordVisible
+                      ? '/img/eye-icon-cross.svg'
+                      : '/img/eye.svg'
+                  }
+                  alt=""
+                />
+              </button>
+              {errors.confirmPassword && (
+                <span className="error-txt form-error">
+                  {errors.confirmPassword.message}
+                </span>
+              )}
             </div>
-            {errors.confirmPassword && (
-              <span className="error-msg">
-                {errors.confirmPassword.message}
-              </span>
-            )}
 
             <div className="inp-wrp reset-flx">
               <button
@@ -111,29 +148,14 @@ const ResetPassword = () => {
               >
                 RESET
               </button>
-              <button className="btn btn-primary btn-login" type="submit">
-                SUBMIT
+              <button
+                className="btn btn-primary btn-login"
+                type="submit"
+                disabled={resetLoading}
+              >
+                {resetLoading ? <Loader /> : 'SUBMIT'}
               </button>
             </div>
-
-            {/* <a href="#" className="backtologin">
-              <span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  className="bi bi-chevron-left"
-                  viewBox="0 0 16 16"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
-                  />
-                </svg>
-              </span>
-              Back to Login
-            </a> */}
           </form>
         </div>
       </div>
