@@ -1,9 +1,10 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import * as yup from 'yup'; // Importing yup
-import { yupResolver } from '@hookform/resolvers/yup'; // Importing yup resolver
+import * as yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
 import userStore from '../../../store/userReducer';
 import { useParams } from 'react-router-dom';
+import Loader from '../../../Common/Loader';
 
 // Define Yup validation schema
 const resetPasswordSchema = yup.object().shape({
@@ -15,7 +16,7 @@ const resetPasswordSchema = yup.object().shape({
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/,
       'Password must include at least one uppercase letter, one lowercase letter, one number, and one special character'
     )
-    .matches(/^\S*$/, 'Password cannot contain spaces'), // Ensure no spaces in password
+    .matches(/^\S*$/, 'Password cannot contain spaces'),
   confirmPassword: yup
     .string()
     .required('Confirm Password is required')
@@ -23,7 +24,7 @@ const resetPasswordSchema = yup.object().shape({
 });
 
 const ResetPassword = () => {
-  const { ResetPassword } = userStore();
+  const { ResetPassword, resetLoading } = userStore();
 
   const {
     register,
@@ -31,13 +32,12 @@ const ResetPassword = () => {
     formState: { errors },
     reset,
   } = useForm({
-    resolver: yupResolver(resetPasswordSchema), // Using yup resolver for form validation
+    resolver: yupResolver(resetPasswordSchema),
   });
 
   const params = useParams();
 
   const onSubmit = (data) => {
-    // Pass password directly from the form data
     ResetPassword({ token: params?.id, password: data.password });
   };
 
@@ -113,8 +113,12 @@ const ResetPassword = () => {
               >
                 RESET
               </button>
-              <button className="btn btn-primary btn-login" type="submit">
-                SUBMIT
+              <button
+                className="btn btn-primary btn-login"
+                type="submit"
+                disabled={resetLoading}
+              >
+                {resetLoading ? <Loader /> : 'SUBMIT'}
               </button>
             </div>
           </form>
