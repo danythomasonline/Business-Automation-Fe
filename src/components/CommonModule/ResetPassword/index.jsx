@@ -69,7 +69,7 @@ const ResetPassword = () => {
         </div>
       </div>
       <div className="inner-blks">
-        <div className="form-area login forget">
+        <div className="form-area login reset">
           <div className="logo">
             <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
           </div>

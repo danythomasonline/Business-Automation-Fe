@@ -206,9 +206,6 @@
                 @media ($sm-1679){
                     margin-bottom: 20px;
                 }
-                @media ($sm-1481){
-                    // margin-bottom: 18px;
-                }
                 @media($sm-991){
                     margin-top: 10px !important;
                 }
@@ -325,6 +322,12 @@
                         }
                     }
                 }
+                .error-txt{
+                    font-size: 14px;
+                    @media ($sm-1199){
+                        font-size: 13px;
+                    }
+                }
                 
             }
             .backtologin{
@@ -391,6 +394,11 @@
                     @media ($sm-991){
                         margin-bottom: 30px;
                     }
+                }
+            }
+            &.reset{
+                .inp-wrp{
+                    margin-bottom: 40px;
                 }
             }
         }
