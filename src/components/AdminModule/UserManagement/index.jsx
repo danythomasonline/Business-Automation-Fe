@@ -84,10 +84,10 @@ export const UserIndex = () => {
     `${first_name}${last_name ? ' ' + last_name : ''}`;
 
   const USER_STATUS = {
-    DELETED: '0',
+    // DELETED: '0',
     APPROVED: '1',
     PENDING: '2',
-    BLOCKED: '3',
+    REJECTED: '3',
   };
 
   const handleSearchChange = (e) => {
@@ -105,10 +105,10 @@ export const UserIndex = () => {
   };
 
   const statusOptions = [
-    { label: 'DELETED', value: '0' },
+    // { label: 'DELETED', value: '0' },
     { label: 'APPROVED', value: '1' },
     { label: 'PENDING', value: '2' },
-    { label: 'BLOCKED', value: '3' },
+    { label: 'REJECTED', value: '3' },
   ];
 
   const selectRef = useRef(null);
