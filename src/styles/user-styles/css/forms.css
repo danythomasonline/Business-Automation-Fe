@@ -67,11 +67,22 @@
 
 .form-group {
   margin-bottom: 20px;
+  position: relative;
 }
 @media (max-width: 1679px) {
   .form-group {
     margin-bottom: 17px;
   }
+}
+
+.error {
+  position: absolute;
+  bottom: -20px;
+  display: block;
+  color: red;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
 }
 
 .form-label {

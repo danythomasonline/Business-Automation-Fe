@@ -84,8 +84,17 @@
                     display: inline-block;
                     max-width: 143px;
                     width: 100%;
-                    @media ($sm-991) {
+                    @media ($sm-1679) {
+                        max-width: 130px;
+                    }
+                    @media ($sm-1199) {
                         max-width: 100px;
+                    }
+                    @media ($sm-991) {
+                        max-width: 90px;
+                    }
+                    @media ($sm-767) {
+                        max-width: 70px;
                     }
                     img {
                         max-width: 100%;

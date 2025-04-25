@@ -3,6 +3,12 @@
     .navbar{
     padding: 19px 0;
     background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+    @media ($sm-1679){
+        padding: 15px 0;
+    }
+    @media ($sm-579){
+        padding: 10px 0;
+    }
     .navbar-toggler{
         border: 0;
         @media ($sm-991){
@@ -12,7 +18,41 @@
     }
     .navbar-collapse{
         @media ($sm-991){
+        position: fixed;
+        bottom: 0px;
+        top: 60px;
+        left: 0px;
+        right: 0px;
+        z-index: 9;
+        background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+        padding: 20px 12px;
+        transition: -webkit-transform .3s ease-in-out;
+        transition: transform .3s ease-in-out;
+        transition: transform .3s ease-in-out, -webkit-transform .3s ease-in-out;
+        -webkit-transform: translateX(-100%);
+        transform: translateX(-100%);
+        height: 100%;
+    }
+        @media ($sm-991){
             order: 3;
+        }
+        &.show{
+            -webkit-transform: translateX(0);
+            transform: translateX(0);
+        }
+        .navbar-nav{
+            @media (min-width:579px){
+                max-width: 540px;
+                margin: 0 auto;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            @media ($lg-768){
+                max-width: 720px;
+                margin: 0 auto;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
         }
     }
     .nav-link {
@@ -45,6 +85,12 @@
             }
             @media ($sm-1441){
                 max-width: 120px;
+            }
+            @media ($sm-1199){
+                max-width: 100px;
+            }
+            @media ($sm-991){
+                max-width: 90px;
             }
         }
     }
@@ -110,7 +156,7 @@
                         right: -20px;
                         top: 20px;
                         border: none;
-                        background: url("../img/toggle-dwn-arrow.svg") no-repeat center;
+                        background: url(../img/toggle-dwn-arrow.svg) no-repeat center;
                         background-size: contain;
                         width: 12px;
                         height: 8px;
@@ -151,13 +197,39 @@
                 right: -25px;
                 left: auto;
                 min-width: 190px;
+                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
                 @media ($sm-479){
                     top: 20px;
                 }
                 .dropdown-item{
                     color: $contentColor;
                     font-weight: 300;
+                    font-size: 16px;
+                    color: $white;
+                    @media ($sm-1679){
+                        font-size: 15px;
+                    }
+                    @media ($sm-1441){
+                        font-size: 14px;
+                    }
+                    @media ($sm-1199){
+                        font-size: 13px;
+                    }
+                    &:hover{
+                        background: linear-gradient(107.180deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                    }
                 }
+                // &::before {
+                //     content: '';
+                //     position: absolute;
+                //     top: -6px;
+                //     right: 20px;
+                //     width: 12px;
+                //     height: 12px;
+                //     background: white;
+                //     transform: rotate(45deg);
+                //     box-shadow: -1px -1px 2px rgba(0,0,0,0.05);
+                // }
             }
         }
 

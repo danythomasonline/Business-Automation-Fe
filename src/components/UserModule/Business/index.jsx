@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import AddEditModal from './Models/AddEditModal';
+import AddEditModal from './Modal/AddEditModal';
 
 const index = (props) => {
   const [showModal, setShowModal] = useState(true);

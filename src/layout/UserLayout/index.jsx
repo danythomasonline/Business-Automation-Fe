@@ -6,6 +6,8 @@ import '../../styles/user-styles/scss/common.scss';
 import '../../styles/user-styles/scss/dashboard.scss';
 import '../../styles/user-styles/scss/header.scss';
 import '../../styles/user-styles/scss/footer.scss';
+import '../../styles/user-styles/scss/forms.scss';
+import '../../styles/user-styles/scss/modal.scss';
 
 const UserLayout = () => {
   const user = JSON.parse(localStorage.getItem('authData'));

@@ -1,9 +1,5 @@
 import { useLocation } from 'react-router-dom';
 import { Modal } from 'react-bootstrap';
-import '../styles/admin-styles/scss/modal-designs.scss';
-import '../styles/admin-styles/scss/form-designs.scss';
-import '../styles/admin-styles/scss/prospect-modal.scss';
-import '../styles/admin-styles/scss/table-common.scss';
 
 export default function CustomModal({
   defaultHeader,
@@ -20,6 +16,7 @@ export default function CustomModal({
   contentClassName,
   isLoading,
   isNoCloseButton,
+  headerClass,
 }) {
   // const titleName = getSidenavTitle(location?.pathname);
 
@@ -34,10 +31,10 @@ export default function CustomModal({
       centered={!disableCenter}
     >
       {(header || defaultHeader || isLoading) && (
-        <Modal.Header>
+        <Modal.Header className={headerClass}>
           {header ||
             (defaultHeader && (
-              <h5 className="modal-title">{`${defaultHeader}`}</h5>
+              <h5 className={`modal-title`}>{`${defaultHeader}`}</h5>
             )) ||
             ''}
           {!isNoCloseButton && (
@@ -54,7 +51,7 @@ export default function CustomModal({
       ) : (
         body
       )}
-      {footer || null}
+      {footer ? <Modal.Footer> {footer}</Modal.Footer> : null}
     </Modal>
   );
 }

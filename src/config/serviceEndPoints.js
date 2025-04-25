@@ -5,6 +5,7 @@ const serviceEndPoints = {
   common: '/common',
   adminDashboard: '/dashboard/admin',
   login: 'auth/login',
+  business: '/buisness-profile/generate-content/',
 };
 
 export default serviceEndPoints;

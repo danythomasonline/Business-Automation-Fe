@@ -1,4 +1,4 @@
-import Gateway from '../config/gateway.js';
+import {Gateway} from '../config/gateway.js';
 import serviceEndPoints from '../config/serviceEndPoints.js';
 
 export const getSubCategoryList = (params) => Gateway.get(serviceEndPoints.sub_cateory, { params });

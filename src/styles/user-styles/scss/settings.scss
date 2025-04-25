@@ -40,6 +40,12 @@
             height: 80px;
             flex: 0 0 80px;
         }
+        @media ($sm-767){
+            margin: 0 auto 20px;
+            width: 60px;
+            height: 60px;
+            flex: 0 0 60px;
+        }
 
         img {
             width: 100%;
@@ -212,8 +218,13 @@
             @media ($sm-991) {
                 padding: 50px 0 0 0;
             }
+            @media ($sm-579) {
+                padding: 30px 0 0 0;
+            }
             @media ($sm-479) {
                 gap: 5px;
+                padding: 20px 0 0 0;
+                flex-direction: column;
             }
             .btn {
                 width: 140px;
@@ -225,6 +236,9 @@
                 @media ($sm-1679) {
                     width: 130px;
                     height: 38px;
+                }
+                @media ($sm-479) {
+                    width: 100%;
                 }
                 span {
                     font-size: 17px;
@@ -344,7 +358,13 @@
                     line-height: 1.6;
                     display: block;
                     @media ($sm-1679) {
+                        font-size: 15px;
+                    }
+                    @media ($sm-1199) {
                         font-size: 14px;
+                    }
+                    @media ($sm-579) {
+                        font-size: 13px;
                     }
                 }
                 & + li {
@@ -360,6 +380,18 @@
         display: flex;
         justify-content: center;
         padding-bottom: 50px;
+        @media ($sm-1679){
+            padding-bottom: 40px;
+        }
+        @media ($sm-1441){
+            padding-bottom: 35px;
+        }
+        @media ($sm-1199){
+            padding-bottom: 30px;
+        }
+        @media ($sm-991){
+            padding-bottom: 25px;
+        }
     }
     .nav-pills {
         margin: 0;
@@ -369,9 +401,7 @@
         background: #f8f8f7;
         border-radius: 30px;
         @media ($sm-479) {
-            border-radius: 0;
-            background: #fff;
-            gap: 10px;
+            gap: 0px;
         }
         .nav-item {
             .nav-link {
@@ -388,24 +418,31 @@
                 box-shadow: none;
                 @media ($sm-1679) {
                     font-size: 20px;
-                    height: 56px;
+                    height: 50px;
                     width: 295px;
                 }
-                @media ($sm-991) {
+                @media ($sm-1441) {
                     font-size: 18px;
-                    height: 52px;
+                    height: 45px;
+                }
+                @media ($sm-991) {
+                    font-size: 16px;
+                    height: 40px;
                     width: 255px;
                 }
                 @media ($sm-767) {
                     width: 205px;
-                    height: 48px;
-                    font-size: 16px;
+                    height: 40px;
+                    font-size: 14px;
                 }
                 @media ($sm-579) {
                     width: 170px;
+                    font-size: 14px;
+                    height: 40px;
                 }
                 @media ($sm-479) {
                     height: 40px;
+                    width: 120px;
                 }
                 &.active {
                     background: linear-gradient(
