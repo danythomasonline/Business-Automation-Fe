@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import userStore from '../../../store/userReducer';
 import { useLocation, useParams } from 'react-router-dom';
 
-// Define Zod validation schema
+// Define Zod validation schema .
 const resetPasswordSchema = z
   .object({
     password: z
