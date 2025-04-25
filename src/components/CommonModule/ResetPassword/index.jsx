@@ -38,6 +38,7 @@ const ResetPassword = () => {
   } = useForm({
     resolver: zodResolver(resetPasswordSchema),
   });
+  console.log('errors', errors);
 
   const params = useParams();
   const location = useLocation();
@@ -46,7 +47,7 @@ const ResetPassword = () => {
 
   const onSubmit = (data) => {
     // Pass password directly from the form data
-    ResetPassword({ password: data.password });
+    ResetPassword({ token: params?.id, password: data.password });
   };
 
   return (
