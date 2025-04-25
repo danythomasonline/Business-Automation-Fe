@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
   getBusinessDescription,
+  patchBusiness,
+  postBusiness,
   postBusinessDescription,
 } from '../service/business';
 
@@ -10,6 +12,9 @@ const businessStore = create((set, get) => ({
   isBusinessDescriptionLoading: false,
   errorMessage: null,
   postResponseData: {},
+  isBusinessLoading: false,
+  businessData: {},
+  existModal: false,
 
   postBusinessDescription: async (payload) => {
     const { setSuccess, setError } = toastStore.getState();
@@ -20,7 +25,7 @@ const businessStore = create((set, get) => ({
         isBusinessDescriptionLoading: false,
         postResponseData: response?.data,
       });
-      setSuccess(response?.data?.message || 'Business added successfully');
+      setSuccess(response?.data?.message || 'Success');
     } catch (error) {
       set({
         isBusinessDescriptionLoading: false,
@@ -38,6 +43,41 @@ const businessStore = create((set, get) => ({
       set({ businessDescriptionGet: response.data, isGetByIdLoading: false });
     } catch (error) {
       set({ isGetByIdLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+  postBusiness: async (payload) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isBusinessLoading: true });
+      const response = await postBusiness(payload);
+      set({
+        isBusinessLoading: false,
+        businessData: response?.data,
+      });
+    } catch (error) {
+      set({
+        isBusinessLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+    }
+  },
+  patchBusiness: async (id, payload, message) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isBusinessLoading: true });
+      const response = await patchBusiness(id, payload);
+      set({
+        isBusinessLoading: false,
+        businessData: response?.data,
+        existModal: true,
+      });
+      setSuccess(response?.data?.message || message);
+    } catch (error) {
+      set({
+        isBusinessLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
