@@ -78,20 +78,27 @@ const ResetPassword = () => {
           <form onSubmit={handleSubmit(onSubmit)}>
             {/* Password Field */}
             <div className="inp-wrp">
+              <span className="inp_ico">
+                <img src="/img/icon-lock.svg" alt="pw" />
+              </span>
               <input
                 type={passwordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="New Password"
                 {...register('password')}
               />
-              <span className="inp_ico" onClick={togglePasswordVisibility}>
+              <button
+                type="button"
+                className="eye-icon show"
+                onClick={togglePasswordVisibility}
+              >
                 <img
                   src={
                     passwordVisible ? '/img/eye-icon-cross.svg' : '/img/eye.svg'
                   }
-                  alt="toggle visibility"
-                />{' '}
-              </span>
+                  alt=""
+                />
+              </button>
               {errors.password && (
                 <span className="error-txt form-error">
                   {errors.password.message}
@@ -103,14 +110,18 @@ const ResetPassword = () => {
             <div className="loginDesc">Confirm Password</div>
 
             <div className="inp-wrp">
+              <span className="inp_ico">
+                <img src="/img/icon-lock.svg" alt="pw" />
+              </span>
               <input
                 type={confirmPasswordVisible ? 'text' : 'password'}
                 className="form-control"
                 placeholder="Confirm Password"
                 {...register('confirmPassword')}
               />
-              <span
-                className="inp_ico"
+              <button
+                type="button"
+                className="eye-icon show"
                 onClick={toggleConfirmPasswordVisibility}
               >
                 <img
@@ -119,9 +130,9 @@ const ResetPassword = () => {
                       ? '/img/eye-icon-cross.svg'
                       : '/img/eye.svg'
                   }
-                  alt="toggle visibility"
-                />{' '}
-              </span>
+                  alt=""
+                />
+              </button>
               {errors.confirmPassword && (
                 <span className="error-txt form-error">
                   {errors.confirmPassword.message}
