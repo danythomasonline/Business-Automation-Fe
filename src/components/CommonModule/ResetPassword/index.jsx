@@ -87,7 +87,7 @@ const ResetPassword = () => {
               <span className="inp_ico" onClick={togglePasswordVisibility}>
                 <img
                   src={
-                    passwordVisible ? '/img/eye.svg' : '/img/eye-icon-cross.svg'
+                    passwordVisible ? '/img/eye-icon-cross.svg' : '/img/eye.svg'
                   }
                   alt="toggle visibility"
                 />{' '}
@@ -116,8 +116,8 @@ const ResetPassword = () => {
                 <img
                   src={
                     confirmPasswordVisible
-                      ? '/img/eye.svg'
-                      : '/img/eye-icon-cross.svg'
+                      ? '/img/eye-icon-cross.svg'
+                      : '/img/eye.svg'
                   }
                   alt="toggle visibility"
                 />{' '}
