@@ -57,7 +57,11 @@ const ResetPassword = () => {
       <div className="inner-blks">
         <div className="form-area login forget">
           <div className="logo">
-            <img className="form-logo" src="img/logo-dark.svg" alt="logo" />
+            <img
+              className="form-logo"
+              src="/public/img/logo-dark.svg"
+              alt="logo"
+            />
           </div>
           <div className="form-title">Reset password?</div>
           <div className="loginDesc">New Password</div>
@@ -65,7 +69,7 @@ const ResetPassword = () => {
             {/* Password Field */}
             <div className="inp-wrp">
               <span className="inp_ico">
-                <img src="img/icon-lock.svg" alt="password" />
+                <img src="/public/img/icon-lock.svg" alt="password" />
               </span>
               <input
                 type="password"
@@ -75,7 +79,7 @@ const ResetPassword = () => {
               />
             </div>
             {errors.password && (
-              <span className="error-msg">{errors.password.message}</span>
+              <span className="text-danger">{errors.password.message}</span>
             )}
 
             {/* Confirm Password Field */}
@@ -83,7 +87,7 @@ const ResetPassword = () => {
 
             <div className="inp-wrp">
               <span className="inp_ico">
-                <img src="img/icon-lock.svg" alt="confirm password" />
+                <img src="/public/img/icon-lock.svg" alt="confirm password" />
               </span>
               <input
                 type="password"
@@ -93,7 +97,7 @@ const ResetPassword = () => {
               />
             </div>
             {errors.confirmPassword && (
-              <span className="error-msg">
+              <span className="text-danger">
                 {errors.confirmPassword.message}
               </span>
             )}
