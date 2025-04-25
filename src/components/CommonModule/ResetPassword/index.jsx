@@ -19,7 +19,8 @@ const resetPasswordSchema = z
     confirmPassword: z
       .string()
       .nonempty('Confirm Password is required')
-      .superRefine((value, ctx) => {
+      .min(8, 'Confirm Password must be at least 8 characters')
+      .refine((value, ctx) => {
         if (value !== ctx.parent.password) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
@@ -27,6 +28,7 @@ const resetPasswordSchema = z
             path: ['confirmPassword'],
           });
         }
+        return true; // Always return true to pass validation
       }),
   })
   .required();
