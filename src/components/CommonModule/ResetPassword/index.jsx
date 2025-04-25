@@ -92,10 +92,11 @@ const ResetPassword = () => {
                   alt="toggle visibility"
                 />{' '}
               </span>
-            </div>
-            {errors.password && (
+              {errors.password && (
               <span className="text-danger">{errors.password.message}</span>
             )}
+            </div>
+
 
             {/* Confirm Password Field */}
             <div className="loginDesc">Confirm Password</div>
@@ -120,13 +121,12 @@ const ResetPassword = () => {
                   alt="toggle visibility"
                 />{' '}
               </span>
-            </div>
-
-            {errors.confirmPassword && (
+              {errors.confirmPassword && (
               <span className="text-danger">
                 {errors.confirmPassword.message}
               </span>
             )}
+            </div>
 
             <div className="inp-wrp reset-flx">
               <button
