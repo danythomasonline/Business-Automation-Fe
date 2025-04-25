@@ -7,8 +7,6 @@ import CommonHeader from '../../../Common/CommonHeader.jsx';
 import { Tooltip } from 'react-tooltip';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import EditModal from './Modal/EditModal.jsx';
-import Select from 'react-select';
-import Loader from '../../../Common/Loader.jsx';
 import CustomSelect from '../../../Common/CustomSelect.jsx';
 
 export const UserIndex = () => {
@@ -18,7 +16,8 @@ export const UserIndex = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [blockUserModal, setBlockUserModal] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [editingStatusUserId, setEditingStatusUserId] = useState(null); // State for tracking which user is being edited
+  const [editingStatusUserId, setEditingStatusUserId] = useState(null);
+  const [showViewModal, setShowViewModal] = useState(null);
 
   const {
     isLoading,
@@ -29,6 +28,9 @@ export const UserIndex = () => {
     deleteUser,
     patchUser,
     patchUserLoading,
+    getUserById,
+    userByIdLoading,
+    userDetail,
   } = userStore();
 
   const [pagination, setPagination] = useState({
@@ -233,6 +235,10 @@ export const UserIndex = () => {
             class="btn btn-action view"
             data-tooltip-id="view"
             data-tooltip-content="View"
+            onClick={() => {
+              getUserById(row?.id);
+              setShowViewModal(true);
+            }}
           >
             <img src="img/eye-circle.svg" alt="eye" />
           </button>
@@ -371,6 +377,8 @@ export const UserIndex = () => {
               isLoading={patchUserLoading}
             />
           )}
+
+          {showViewModal && console.log('view')}
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@ import moment from 'moment';
 import React, { useEffect, useRef, useState } from 'react';
 import '../styles/admin-styles/scss/table-common.scss';
 import CustomLoader from './CustomLoader';
+import NoTableData from './NoTableData';
 
 const CommonTable = ({
   data = [],
@@ -254,136 +255,136 @@ const CommonTable = ({
         ref={scrollRef}
       >
         <table className="table table-striped">
-          <thead>
-            <tr>
-              {showSlNo && <th className="sl-no">Sl. No.</th>}
-              {columns?.map(
-                (
-                  {
-                    thclass,
-                    sort,
-                    selector,
-                    name,
-                    permission = true,
-                    thProps,
-                    width,
-                    style,
-                  },
-                  headIndex
-                ) =>
-                  permission && (
-                    <th
-                      className={thclass}
-                      key={`head${name}${headIndex}`}
-                      width={width}
-                      style={style}
-                      {...thProps}
-                    >
-                      <div className="tb-head">
-                        <span>{name}</span>
-                        {sort && (
-                          <span
-                            className="sort"
-                            role="button"
-                            onClick={() => handleSorting(selector)}
-                          >
-                            <img src="img/sort.svg" alt="sort" />
-                          </span>
-                        )}
-                      </div>
-                    </th>
-                  )
-              )}
-            </tr>
-          </thead>
+          {data?.length > 0 && (
+            <thead>
+              <tr>
+                {showSlNo && <th className="sl-no">Sl. No.</th>}
+                {columns?.map(
+                  (
+                    {
+                      thclass,
+                      sort,
+                      selector,
+                      name,
+                      permission = true,
+                      thProps,
+                      width,
+                      style,
+                    },
+                    headIndex
+                  ) =>
+                    permission && (
+                      <th
+                        className={thclass}
+                        key={`head${name}${headIndex}`}
+                        width={width}
+                        style={style}
+                        {...thProps}
+                      >
+                        <div className="tb-head">
+                          <span>{name}</span>
+                          {sort && (
+                            <span
+                              className="sort"
+                              role="button"
+                              onClick={() => handleSorting(selector)}
+                            >
+                              <img src="img/sort.svg" alt="sort" />
+                            </span>
+                          )}
+                        </div>
+                      </th>
+                    )
+                )}
+              </tr>
+            </thead>
+          )}
 
           {isLoading ? (
             <CustomLoader showSlNo={showSlNo} columns={columns} limit={limit} />
           ) : !data?.length ? (
-            <tbody>
-              <tr>
-                <td colSpan={columns.length}>No data</td>
-              </tr>
-            </tbody>
+            <NoTableData columns={columns} />
           ) : (
             <tbody>
-              {data.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {columns?.map(
-                    (
-                      {
-                        selector,
-                        cell,
-                        colClassName = '',
-                        contentClass = '',
-                        disableViewClick,
-                        capitalizedText,
-                        isDescription,
-                        isTextEditor,
-                        isDate,
-                        isValue = '-',
-                        minWidth = 0,
-                        maxWidth = 25,
-                        permission = true,
-                        ...rest
-                      },
-                      colIndex
-                    ) => {
-                      if (!permission) return null;
-
-                      const handleClick = () => {
-                        if (disableViewClick) return;
-                        onView && onView(row);
-                      };
-
-                      const commonProps = {
-                        onClick: handleClick,
-                        style: {
-                          cursor: !disableViewClick && onView ? 'pointer' : '',
+              {data?.length &&
+                data?.map((row, rowIndex) => (
+                  <tr key={rowIndex}>
+                    {columns?.map(
+                      (
+                        {
+                          selector,
+                          cell,
+                          colClassName = '',
+                          contentClass = '',
+                          disableViewClick,
+                          capitalizedText,
+                          isDescription,
+                          isTextEditor,
+                          isDate,
+                          isValue = '-',
+                          minWidth = 0,
+                          maxWidth = 25,
+                          permission = true,
+                          ...rest
                         },
-                        className: `${contentClass} ${colClassName} ${
-                          !disableViewClick && onView ? 'cursor-pointer' : ''
-                        } ${capitalizedText ? 'text-capitalize' : ''}`,
-                      };
+                        colIndex
+                      ) => {
+                        if (!permission) return null;
 
-                      let content = null;
+                        const handleClick = () => {
+                          if (disableViewClick) return;
+                          onView && onView(row);
+                        };
 
-                      if (cell) {
-                        // If a custom cell function is provided, use it
-                        content = (
-                          <td {...commonProps}>
-                            {cell({ row, selector, ...rest }) ?? '-'}
-                          </td>
-                        );
-                      } else {
-                        // Default cell content rendering
-                        if (isTextEditor) {
-                          content = `${removeHTMLTags(row[selector])?.slice(
-                            minWidth,
-                            maxWidth
-                          )}${row[selector]?.length > maxWidth ? '...' : ''}`;
-                        } else if (isDescription) {
-                          content = handleTableDesc(row[selector]);
-                        } else if (isDate) {
-                          content = dateFormat(row?.[selector]);
-                        } else {
-                          content = row[selector] || isValue;
-                        }
+                        const commonProps = {
+                          onClick: handleClick,
+                          style: {
+                            cursor:
+                              !disableViewClick && onView ? 'pointer' : '',
+                          },
+                          className: `${contentClass} ${colClassName} ${
+                            !disableViewClick && onView ? 'cursor-pointer' : ''
+                          } ${capitalizedText ? 'text-capitalize' : ''}`,
+                        };
 
-                        if (colClassName.includes('table-content')) {
+                        let content = null;
+
+                        if (cell) {
+                          // If a custom cell function is provided, use it
                           content = (
-                            <div className="table-content">{content}</div>
+                            <td {...commonProps}>
+                              {cell({ row, selector, ...rest }) ?? '-'}
+                            </td>
                           );
+                        } else {
+                          // Default cell content rendering
+                          if (isTextEditor) {
+                            content = `${removeHTMLTags(row[selector])?.slice(
+                              minWidth,
+                              maxWidth
+                            )}${row[selector]?.length > maxWidth ? '...' : ''}`;
+                          } else if (isDescription) {
+                            content = handleTableDesc(row[selector]);
+                          } else if (isDate) {
+                            content = dateFormat(row?.[selector]);
+                          } else {
+                            content = row[selector] || isValue;
+                          }
+
+                          if (colClassName.includes('table-content')) {
+                            content = (
+                              <div className="table-content">{content}</div>
+                            );
+                          }
+
+                          content = <td {...commonProps}>{content}</td>;
                         }
 
-                        content = <td {...commonProps}>{content}</td>;
+                        return content;
                       }
-
-                      return content;
-                    }
-                  )}
-                </tr>
-              ))}
+                    )}
+                  </tr>
+                ))}
             </tbody>
           )}
         </table>
