@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup'; // Importing yup
 import { yupResolver } from '@hookform/resolvers/yup'; // Importing yup resolver
 import userStore from '../../../store/userReducer';
+import { useParams } from 'react-router-dom';
 
 // Define Yup validation schema
 const resetPasswordSchema = yup.object().shape({
@@ -33,9 +34,11 @@ const ResetPassword = () => {
     resolver: yupResolver(resetPasswordSchema), // Using yup resolver for form validation
   });
 
+  const params = useParams();
+
   const onSubmit = (data) => {
     // Pass password directly from the form data
-    ResetPassword({ token: data.token, password: data.password });
+    ResetPassword({ token: params?.id, password: data.password });
   };
 
   return (

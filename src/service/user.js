@@ -10,8 +10,8 @@ export const getUserById = (id) =>
 export const patchUser = (id, params) =>
   Gateway.patch(`${serviceEndPoints.user}/${id}`, params);
 
-export const ResetPassword = (token, params) =>
-  Gateway.patch(`${serviceEndPoints.user}/${token}`, params);
+export const ResetPassword = (token, password) =>
+  Gateway.post(`${serviceEndPoints.reset}/token=${token}`, { password });
 
 export const changePassword = (data) =>
   Gateway.post(`${serviceEndPoints.user}/change-password`, data);
