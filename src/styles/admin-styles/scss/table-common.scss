@@ -646,6 +646,18 @@ line-height: 22px;
     }
     &.status{
         display: flex;
+        .loan-status-wrp{
+            width: 100%;
+            .react-select__control{
+                border-radius: 30px !important;
+                @media ($sm-1679){
+                    height: 36px;
+                }
+                @media ($sm-1199){
+                    height: 34px;
+                }
+            }
+        }
         .edit-btn{
             margin-left: 5px;
         }
