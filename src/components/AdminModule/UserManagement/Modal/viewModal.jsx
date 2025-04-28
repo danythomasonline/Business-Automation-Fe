@@ -37,7 +37,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-              <img src="img/store-icon.svg" alt="" />
+              <img src="img/usr-mngmnt.svg" alt="" />
             </span>
             <span className="title">First Name</span>
           </div>
@@ -48,7 +48,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-              <img src="img/store-locator.svg" alt="" />
+            <img src="img/usr-mngmnt.svg" alt="" />
             </span>
             <span className="title">Last Name</span>
           </div>
@@ -57,7 +57,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-              <img src="img/phone-icon.svg" alt="" />
+              <img src="img/envelope-icon.svg" alt="" />
             </span>
             <span className="title">Email</span>
           </div>
@@ -77,7 +77,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-              <img src="img/Website.svg" alt="" />
+            <img src="img/usr-mngmnt.svg" alt="" />
             </span>
             <span className="title">Created At</span>
           </div>
@@ -96,7 +96,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
   return (
     <CustomModal
       className="modal fade"
-      dialgName="modal-dialog-scrollable create-modal info-view"
+      dialgName="modal-dialog-scrollable modal-medium"
       contentClassName="modal-content"
       show={showModal}
       closeModal={closeModal}

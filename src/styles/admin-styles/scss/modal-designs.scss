@@ -686,7 +686,10 @@
             }
             .label-title{
                 .icon{
-                    margin-right: 4px;
+                    margin-right: 10px;
+                    img{
+                        width: 14px;
+                    }
                 }
                 .title{
                     color: $colorPrimary;
@@ -696,7 +699,7 @@
             .label-value{
                 color: $txtGray;
                 font: normal normal normal 13px/20px $font-primary;
-                padding-left: 19px;
+                padding-left: 24px;
             }
         }
     }
