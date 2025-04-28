@@ -12,13 +12,6 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
       <h5 className="modal-title" id="categoryInfoModalLabel">
         User Info
       </h5>
-      <button
-        type="button"
-        className="btn-close"
-        data-bs-dismiss="modal"
-        aria-label="Close"
-        onClick={closeModal}
-      ></button>
     </>
   );
 
