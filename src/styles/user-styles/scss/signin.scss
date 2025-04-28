@@ -167,6 +167,19 @@
                                     }
                                 }
                             }
+                            .eye-icon{
+                                background-color: transparent;
+                                border: none;
+                                outline: none;
+                                padding: 0;
+                                margin-right: 20px;
+                                @media ($sm-1679){
+                                    margin-right: 15px;
+                                }
+                                @media ($sm-767){
+                                    margin-right: 10px;
+                                }
+                            }
                             .form-contrl{
                                 border: none;
                                 height: 64px;
