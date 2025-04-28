@@ -43,6 +43,13 @@ const Sidemenu = () => {
   return (
     <>
       <div className="sidebar">
+      <div class="st-wrp">
+        <button class="sidebar-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
         <div className="logoWrp">
           <a href="#" className="logo">
             <img src="img/logo-dark.svg" alt="dashboard" />
