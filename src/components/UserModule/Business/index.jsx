@@ -2,17 +2,25 @@ import React, { useEffect, useState } from 'react';
 import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
+import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 
 export const Business = () => {
   const [showModal, setShowModal] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleDropdownToggle = (idx) => {
     setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
   };
 
-  const { getBusinessList, businessList, getByIdBusiness } = businessStore();
+  const {
+    getBusinessList,
+    businessList,
+    getByIdBusiness,
+    isBusinessLoading,
+    exitModal,
+  } = businessStore();
 
   const [pagination, setPagination] = useState({
     page: 1,
@@ -31,7 +39,12 @@ export const Business = () => {
     pagination?.sortOrder,
     searchQuery,
   ]);
-
+  useEffect(() => {
+    if (exitModal) showDeleteModal(false);
+  }, [exitModal]);
+  const handleDelete = () => {
+    // deleteUser({ id: showDeleteModal?.id, data: { status: '0' } });
+  };
   return (
     <div className="inner-wrp">
       <div className="container custom-container">
@@ -77,7 +90,7 @@ export const Business = () => {
                           className="dropdown-item"
                           href="#"
                           onClick={() => {
-                            setShowModal(item?.id);
+                            setShowModal(item);
                             getByIdBusiness(item?.id);
                           }}
                         >
@@ -88,7 +101,11 @@ export const Business = () => {
                         </a>
                       </li>
                       <li>
-                        <a className="dropdown-item" href="#">
+                        <a
+                          className="dropdown-item"
+                          href="#"
+                          onClick={() => setShowDeleteModal(item)}
+                        >
                           <span className="icon">
                             <img src="/img/delete-drp.svg" alt="" />
                           </span>
@@ -148,7 +165,6 @@ export const Business = () => {
           )}
         </div>
       </div>
-
       {!!showModal && (
         <AddEditModal
           closeModal={() => {
@@ -157,10 +173,21 @@ export const Business = () => {
               postResponseData: {},
               businessData: {},
               existModal: false,
+              businessDetail: {},
             });
           }}
           showModal={showModal}
           isEdit={showModal?.id || false}
+        />
+      )}
+      {showDeleteModal && (
+        <CommonActionModal
+          showModal={showDeleteModal}
+          closeModal={() => setShowDeleteModal(false)}
+          isLoading={isBusinessLoading}
+          title={`Are you sure you want to delete busniss ${showDeleteModal?.name}?`}
+          isDelete
+          handleAction={handleDelete}
         />
       )}
     </div>

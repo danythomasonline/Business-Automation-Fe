@@ -15,7 +15,7 @@ function CommonActionModal({
     <div className="modal-body">
       <div className="modal-data-content">
         <div className="delete-modal-area">
-          <div class="profile-img">
+          <div className="profile-img">
             {isDelete ? (
               <img src="img/delete.svg" alt="sign" />
             ) : isLogout ? (
@@ -24,11 +24,11 @@ function CommonActionModal({
               <img src="img/warning.svg" alt="sign" />
             )}
           </div>
-          <div class="popup-title">{title}</div>
-          <div class="two-btn logout-btn">
+          <div className="popup-title">{title}</div>
+          <div className="two-btn logout-btn">
             <button
               type="submit"
-              class="btn-common close"
+              className="btn-common close"
               data-bs-dismiss="modal"
               onClick={() => closeModal()}
             >
@@ -58,7 +58,7 @@ function CommonActionModal({
   const renderHeader = () => (
     <button
       type="button"
-      class="btn-close"
+      className="btn-close"
       data-bs-dismiss="modal"
       aria-label="Close"
       onClick={() => closeModal()}

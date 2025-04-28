@@ -21,6 +21,7 @@ const businessStore = create((set, get) => ({
   businessDetail: {},
   isLoading: false,
   businessList: [],
+  isDeleteLoading: false,
 
   getBusinessList: async () => {
     const { setError } = toastStore.getState();
@@ -66,22 +67,25 @@ const businessStore = create((set, get) => ({
   postBusiness: async (payload, message) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isBusinessLoading: true });
+      if (message) set({ isBusinessLoading: true });
       const response = await postBusiness(payload);
       set({
         isBusinessLoading: false,
         businessData: response?.data,
       });
-      if (message)
+      if (message) {
         set({
           existModal: true,
         });
-      setSuccess(message);
+        get().getBusinessList({});
+        setSuccess(message);
+      }
     } catch (error) {
       set({
         isBusinessLoading: false,
         errorMessage: error?.data?.message || error.message,
       });
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
   patchBusiness: async (id, payload, message) => {
@@ -95,6 +99,7 @@ const businessStore = create((set, get) => ({
         existModal: true,
       });
       setSuccess(response?.data?.message || message);
+      get().getBusinessList({});
     } catch (error) {
       set({
         isBusinessLoading: false,
@@ -110,15 +115,27 @@ const businessStore = create((set, get) => ({
       const response = await getByIdBusiness(id);
       set({
         isGetByIdLoading: false,
-        businessDetail: response?.data,
+        businessDetail: response?.data?.businessDetails,
       });
     } catch (error) {
       set({
         isGetByIdLoading: false,
         errorMessage: error?.data?.message || error.message,
       });
-      console.log('error', error);
       setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+  deleteBusiness: async ({ id, data }) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isDeleteLoading: true });
+      await patchBusiness(id, data);
+      set({ isDeleteLoading: false, exitModal: true });
+      setSuccess('Business deleted successfully');
+      get().getBusinessList({});
+    } catch (error) {
+      set({ isDeleteLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
     }
   },
 }));
