@@ -12,12 +12,12 @@ import { useDynamicCss } from '../useDynamicCss';
 
 const UserLayout = () => {
   useDynamicCss([
-    'src/styles/user-styles/scss/common.scss',
-    'src/styles/user-styles/scss/dashboard.scss',
-    'src/styles/user-styles/scss/header.scss',
-    'src/styles/user-styles/scss/footer.scss',
-    'src/styles/user-styles/scss/forms.scss',
-    'src/styles/user-styles/scss/modal.scss',
+    '/src/styles/user-styles/scss/common.scss',
+    '/src/styles/user-styles/scss/dashboard.scss',
+    '/src/styles/user-styles/scss/header.scss',
+    '/src/styles/user-styles/scss/footer.scss',
+    '/src/styles/user-styles/scss/forms.scss',
+    '/src/styles/user-styles/scss/modal.scss',
   ]);
   const user = JSON.parse(localStorage.getItem('authData'));
   if (user?.user_type !== '2') return <Navigate to="/" />;
