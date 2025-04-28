@@ -35,7 +35,7 @@ $primary-font:"Poppins", sans-serif;
     }
  }
  .modal-dialog {
-    max-width: 1231px;
+    // max-width: 1231px;
     // width: 100%;
       
   }
@@ -180,6 +180,17 @@ $primary-font:"Poppins", sans-serif;
           background: $formBorder;
           border-color: $formBorder;
         }
+        &.btn-common{
+          @media ($sm-479){
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+    }
+    @media ($sm-479){
+      flex-direction: column;
     }
 }
 

@@ -85,6 +85,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
       isLoading={userByIdLoading}
       show={showModal}
       closeModal={closeModal}
+      dialgName="modal-medium"
       header={
         <>
           <h5 className="modal-title">Edit User</h5>
@@ -96,7 +97,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
           <form onSubmit={handleSubmit} noValidate>
             <div className="scroll-modal-wrp">
               <div className="container-fluid">
-                <div className="row g-3">
+                <div className="row">
                   {/* First Name */}
                   <div className="col-md-6">
                     {renderSkeletonOr(
@@ -116,12 +117,12 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                           <label>
                             First Name <span className="star">*</span>
                           </label>
-                        </div>
-                        {errors.first_name && (
-                          <small className="text-danger">
+                          {errors.first_name && (
+                          <small className="error">
                             {errors.first_name}
                           </small>
                         )}
+                        </div>
                       </>
                     )}
                   </div>
@@ -145,12 +146,12 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                           <label>
                             Last Name <span className="star">*</span>
                           </label>
-                        </div>
-                        {errors.last_name && (
-                          <small className="text-danger">
+                          {errors.last_name && (
+                          <small className="error">
                             {errors.last_name}
                           </small>
                         )}
+                        </div>
                       </>
                     )}
                   </div>
@@ -174,10 +175,10 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                           <label>
                             Email <span className="star">*</span>
                           </label>
-                        </div>
-                        {errors.email && (
-                          <small className="text-danger">{errors.email}</small>
+                          {errors.email && (
+                          <small className="error">{errors.email}</small>
                         )}
+                        </div>
                       </>
                     )}
                   </div>
@@ -201,12 +202,12 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                           <label>
                             Phone Number <span className="star">*</span>
                           </label>
-                        </div>
-                        {errors.phone_number && (
-                          <small className="text-danger">
+                          {errors.phone_number && (
+                          <small className="error">
                             {errors.phone_number}
                           </small>
                         )}
+                        </div>
                       </>
                     )}
                   </div>
@@ -214,7 +215,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
               </div>
             </div>
 
-            <div className="two-btn mt-3">
+            <div className="two-btn">
               <button
                 type="button"
                 className="btn-common close"
