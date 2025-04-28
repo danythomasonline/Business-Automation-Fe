@@ -4,11 +4,21 @@ import serviceEndPoints from '../config/serviceEndPoints.js';
 export const getBusinessDescription = (id) =>
   PythonGateway.get(`${serviceEndPoints.ml_business}/${id}`);
 
+export const getBusinessList = () =>
+  Gateway.get(`${serviceEndPoints.business}`);
+
 export const postBusinessDescription = (params) =>
   PythonGateway.post(serviceEndPoints.ml_business, params);
 
 export const postBusiness = (data) =>
-  Gateway.post(serviceEndPoints.business, data);
+  Gateway.post(serviceEndPoints.business, data, {
+    headers: { 'Content-Type': 'Multipart/formdata' },
+  });
 
 export const patchBusiness = (id, data) =>
-  Gateway.put(`${serviceEndPoints.business}/${id}`, data);
+  Gateway.put(`${serviceEndPoints.business}/${id}`, data, {
+    headers: { 'Content-Type': 'Multipart/formdata' },
+  });
+
+export const getByIdBusiness = () =>
+  Gateway.get(`${serviceEndPoints.business}/${id}`);

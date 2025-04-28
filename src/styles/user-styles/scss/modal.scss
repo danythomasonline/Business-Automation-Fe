@@ -21,7 +21,7 @@
         }
     }
     .btn-close {
-        background: url(../img/modal-close-icon.svg) no-repeat center;
+        background: url(/img/modal-close-icon.svg) no-repeat center;
         background-size: contain;
         width: 29px;
         height: 29px;
@@ -189,7 +189,7 @@
                                     &.yes{
                                         .form-check-input{
                                             &:checked{
-                                                background: url(../img/check-green.svg) no-repeat center;
+                                                background: url(/img/check-green.svg) no-repeat center;
                                                 @media ($sm-1679){
                                                     background-size: 25px
                                                 }
@@ -202,7 +202,7 @@
                                     &.no{
                                         .form-check-input{
                                             &:checked{
-                                                background: url(../img/no-red.svg) no-repeat center #FF4141;
+                                                background: url(/img/no-red.svg) no-repeat center #FF4141;
                                                 @media ($sm-1679){
                                                     background-size: 10px
                                                 }
@@ -543,7 +543,7 @@
                     }
                     @media ($sm-579) { padding:30px 20px 20px 20px}
                     .btn-close {
-                        background: url("../img/dark-close-btn.svg") no-repeat center;
+                        background: url("/img/dark-close-btn.svg") no-repeat center;
                     }
                     .modal-title {
                         color: #fff;
@@ -736,7 +736,7 @@
                                 content: "";
                                 width: 162px;
                                 height: 20px;
-                                background: url(../img/payment-icon.svg) no-repeat center;
+                                background: url(/img/payment-icon.svg) no-repeat center;
                                 background-size: contain;
                                 @media ($sm-991){
                                     top: 10px;
@@ -1327,7 +1327,7 @@
                 }
                 &::after{
                     content: "";
-                    background: url(../img/start-guide-bg.svg) no-repeat center;
+                    background: url(/img/start-guide-bg.svg) no-repeat center;
                     position: absolute;
                     left: 224px;
                     bottom: 0px;
@@ -1606,7 +1606,7 @@
                 }
             }
             .modal-hdr .btn-close {
-                background: url(../img/modal-close-icon.svg) no-repeat center;
+                background: url(/img/modal-close-icon.svg) no-repeat center;
             }
             .modal-footer .btn-secondary {
                 border: 1px solid #1849d6;

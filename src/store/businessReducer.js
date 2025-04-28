@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
   getBusinessDescription,
+  getBusinessList,
+  getByIdBusiness,
   patchBusiness,
   postBusiness,
   postBusinessDescription,
@@ -15,6 +17,22 @@ const businessStore = create((set, get) => ({
   isBusinessLoading: false,
   businessData: {},
   existModal: false,
+  isGetByIdLoading: false,
+  businessDetail: {},
+  isLoading: false,
+  businessList: [],
+
+  getBusinessList: async () => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isGetByIdLoading: true });
+      const response = await getBusinessList();
+      set({ businessList: response.data?.data, isLoading: false });
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
   postBusinessDescription: async (payload) => {
     const { setSuccess, setError } = toastStore.getState();
@@ -34,7 +52,6 @@ const businessStore = create((set, get) => ({
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
-
   getBusinessDescriptionGet: async (id) => {
     const { setError } = toastStore.getState();
     try {
@@ -46,7 +63,7 @@ const businessStore = create((set, get) => ({
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
-  postBusiness: async (payload) => {
+  postBusiness: async (payload, message) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ isBusinessLoading: true });
@@ -55,6 +72,11 @@ const businessStore = create((set, get) => ({
         isBusinessLoading: false,
         businessData: response?.data,
       });
+      if (message)
+        set({
+          existModal: true,
+        });
+      setSuccess(message);
     } catch (error) {
       set({
         isBusinessLoading: false,
@@ -76,6 +98,23 @@ const businessStore = create((set, get) => ({
     } catch (error) {
       set({
         isBusinessLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+  getByIdBusiness: async (id) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isGetByIdLoading: true });
+      const response = await getByIdBusiness(id);
+      set({
+        isGetByIdLoading: false,
+        businessDetail: response?.data,
+      });
+    } catch (error) {
+      set({
+        isGetByIdLoading: false,
         errorMessage: error?.data?.message || error.message,
       });
       setError(error?.response?.data?.message || 'Something went wrong!');
