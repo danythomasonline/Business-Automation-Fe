@@ -20,13 +20,10 @@
             border: 1px solid #fff;
             border-radius: 8px;
             @media($sm-1679){
-                padding: 24px 18px;
+                padding: 15px 20px;
             }
             @media($sm-1481){
-                padding: 20px 16px;
-            }
-            @media($sm-1441){
-                padding: 15px 16px;
+                padding: 15px;
             }
             li{
                 width: 100vw;
@@ -41,10 +38,10 @@
             .dropdown-divider{
                 border-bottom: 1px solid $formBorder;
                 border-top: none;
-                margin: 12px 0px;
+                margin: 5px 0px;
                 opacity: 0.8;
                 @media($sm-1679){
-                    margin: 12px 0px;
+                    margin: 5px 0px;
                 }
 
                 @media($sm-991){
@@ -103,6 +100,9 @@
                     }
                     .dropdown-item{
                         padding: 10px 0;
+                        @media ($sm-1679){
+                            padding: 5px 0;
+                        }
                         &:hover{
                             cursor: pointer;
                             color: $colorPrimary;
@@ -119,16 +119,16 @@
 
                         
                         @media($sm-1679){
-                            font-size: 15px;
+                            font-size: 16px;
                         }
                         @media($sm-1481){
-                            font-size: 14px;
+                            font-size: 15px;
                         }
                         @media($sm-1281){
-                            font-size: 13px;
+                            font-size: 14px;
                         }
                         @media($sm-1199){
-                            font-size: 12px;
+                            font-size: 13px;
                         }
                         &.nav-link{
                             align-items: center;
