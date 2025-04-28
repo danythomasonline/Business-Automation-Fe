@@ -7,11 +7,14 @@
         max-width: calc(100% - 300px);
         display: flex;
         flex-direction: column;
-        @media($sm-1481){
-            max-width: calc(100% - 266px);   
+        margin-left: 300px;
+        @media($sm-1441){
+            max-width: calc(100% - 280px);  
+            margin-left: 280px; 
         }
-        @media($sm-1281){
-            max-width: calc(100% - 220px);  
+        @media($sm-1199){
+            max-width: calc(100% - 250px);  
+            margin-left: 250px;
         }
         @media($sm-991){
             max-width: calc(100% - 72px);

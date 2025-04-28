@@ -3,13 +3,14 @@
 .sidebar{
     background-color: $sidenavBg;
     max-width: 300px;
+    width: 100%;
     transition: all ease-in-out 0.1s;
-    position: relative;
+    position: fixed;
     @media($sm-1481){
-        max-width: 266px;
+        max-width: 280px;
     } 
     @media($sm-1281){
-        max-width: 220px;
+        max-width: 250px;
     } 
     @media ($sm-991){
         max-width: 72px;
@@ -149,11 +150,8 @@
                 @media ($sm-1679){
                     font-size: 14px;
                 }
-                @media ($sm-1441){
+                @media ($sm-1199){
                     font-size: 13px;
-                }
-                @media ($sm-1281){
-                    font-size: 12px;
                 }
                 @media ($sm-991){
                      padding: 4px;
