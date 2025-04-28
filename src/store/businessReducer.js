@@ -25,7 +25,7 @@ const businessStore = create((set, get) => ({
   getBusinessList: async () => {
     const { setError } = toastStore.getState();
     try {
-      set({ isGetByIdLoading: true });
+      set({ isLoading: true });
       const response = await getBusinessList();
       set({ businessList: response.data?.data, isLoading: false });
     } catch (error) {
@@ -117,6 +117,7 @@ const businessStore = create((set, get) => ({
         isGetByIdLoading: false,
         errorMessage: error?.data?.message || error.message,
       });
+      console.log('error', error);
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },

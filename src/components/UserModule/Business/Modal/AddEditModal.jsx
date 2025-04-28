@@ -350,7 +350,7 @@ export default function AddEditModal({
               className={`form-control ${
                 errors?.projectName ? 'error-border' : ''
               }`}
-              value={formDataValue.projectName}
+              value={formDataValue.projectName||""}
               onChange={handleChange}
             />
             {errors?.projectName && (
@@ -371,7 +371,7 @@ export default function AddEditModal({
               id="url"
               name="url"
               className={`form-control ${errors?.url ? 'error-border' : ''}`}
-              value={formDataValue.url}
+              value={formDataValue.url||""}
               onChange={handleChange}
             />
             {errors?.url && <div className="error-message">{errors.url}</div>}
@@ -576,7 +576,7 @@ export default function AddEditModal({
               className={`form-control ${
                 errors?.manual_desc ? 'error-border' : ''
               }`}
-              value={formDataValue?.manual_desc}
+              value={formDataValue?.manual_desc||""}
               onChange={handleChange}
               rows="4"
               disabled={formDataValue?.descType === 'auto'}
