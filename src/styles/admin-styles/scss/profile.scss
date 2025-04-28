@@ -20,16 +20,19 @@
     .top-img{
         // padding-bottom: 20px;
         width: 30%;
-        padding-top: 30px;
+        padding-top: 0;
         padding-bottom: 26px;
         @media ($sm-1679){
-            padding-top: 25px;
+            padding-top: 0;
             padding-bottom: 20px;
         }
         @media ($sm-991){
-            width: 100%;
-            padding-top:20px;
+            width: calc((100% /2) - 20px);
+            padding-top:0px;
             padding-bottom: 10px;
+        }
+        @media ($sm-579){
+            width: 100%;
         }
         &:last-child{
             // padding-bottom: 0px;
@@ -57,6 +60,8 @@
         {
             @media($sm-991){
                 width: 100%;
+                justify-content: center;
+                display: flex;
             }
         } 
     .profile-inner{
@@ -126,20 +131,26 @@
             }
         }
         span.details {
-        font-size: 12px;
+        font-size: 14px;
             line-height: 17px;
             font-weight: 300;
             margin-left: 5px;
             letter-spacing: 0px;
             color: $colorPrimary;
+            @media ($sm-991){
+                font-size: 13px;
+            }
         }
         span.icon{
             color: $colorPrimary;
         }
         .text-sec {
-            font-size: 13px;
+            font-size: 14px;
             line-height: 20px;
             padding-left: 19px;
+            @media ($sm-991){
+                font-size: 13px;
+            }
            
         }
         .edit-sec{
@@ -147,6 +158,14 @@
             width: 100%;
             @media ($sm-991){
                 margin-top: 20px;
+                max-width: 85px;
+                position: absolute;
+                margin: 0px;
+                top: 20px;
+                right: 20px;
+            }
+            @media ($sm-479){
+                max-width: 40px;
             }
         }
         .edit-btn{
@@ -158,14 +177,30 @@
             padding-left: 23px;
             margin-right: 0px;
             width: 100%;
+            line-height: 14px;
             @media ($sm-1679){
                 padding-left: 18px;
                 padding-top: 9px;
                 padding-bottom: 9px;
             }
+            @media ($sm-991){
+                padding-left: 15px;
+            }
+            @media ($sm-479){
+                padding-left: 12px;
+                padding-top: 6px;
+            }
+
             cursor: pointer;
             .icon{
                 margin-right: 16px;
+            }
+            span{
+                &:not(.icon){
+                    @media ($sm-479){
+                        display: none;
+                    }
+                }
             }
         }
         .two-btn {
@@ -248,8 +283,11 @@
         padding-bottom: 26px;
         flex-wrap: wrap;
         flex: 1;
+        justify-content: space-between;
         @media($sm-991){
             padding-bottom: 0px;
+        }
+        @media ($sm-579){
             flex-direction: column;
         }
         form{
