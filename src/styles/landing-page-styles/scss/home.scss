@@ -11,7 +11,7 @@ body {
 }
 
 .home-banner {
-    background: url(../../../../public/img/home-banner.png) no-repeat top center / cover;
+    background: url(/img/home-banner.png) no-repeat top center / cover;
     height: 100vh;
     min-height: 1080px;
     position: relative;
@@ -152,7 +152,7 @@ body {
             position: absolute;
             width: 1202px;
             height: 1130px;
-            background: url(../../../../public/img/about-gradient.png) no-repeat top center;
+            background: url(/img/about-gradient.png) no-repeat top center;
             content: "";
             top: -280px;
             right: 0;
@@ -183,7 +183,7 @@ body {
             position: absolute;
             width: 1059px;
             height: 1002px;
-            background: url(../../../../public/img/about-gradien2.png) no-repeat top center;
+            background: url(/img/about-gradien2.png) no-repeat top center;
             content: "";
             top: 240px;
             right: 0;
@@ -222,7 +222,7 @@ body {
         right: 0;
         top: -220px;
         content: "";
-        background: url(../../../../public/img/feature-gradient.png) no-repeat top center;
+        background: url(/img/feature-gradient.png) no-repeat top center;
         width: 1793px;
         height: 1430px;
         margin: 0 auto;
@@ -343,7 +343,7 @@ body {
             right: -580px;
             bottom: -430px;
             content: "";
-            background: url(../../../../public/img/feature-gradient-2.png) no-repeat top center;
+            background: url(/img/feature-gradient-2.png) no-repeat top center;
             width: 1201px;
             height: 1130px;
             margin: 0 auto;
@@ -383,7 +383,7 @@ body {
             right: 0;
             top: -180px;
             content: "";
-            background: url(../../../../public/img/faq-gradient-1.png) no-repeat top center;
+            background: url(/img/faq-gradient-1.png) no-repeat top center;
             width: 1059px;
             height: 1002px;
             margin: 0 auto;
@@ -411,7 +411,7 @@ body {
             left: 0;
             bottom: -640px;
             content: "";
-            background: url(../../../../public/img/faq-gradient-2.png) no-repeat top center;
+            background: url(/img/faq-gradient-2.png) no-repeat top center;
             width: 1793px;
             height: 1430px;
             margin: 0 auto;
@@ -507,7 +507,7 @@ body {
                     padding: 15px 40px 15px 15px;
                 }
                 &::after {
-                    background: url(../../../../public/img/plus.svg) no-repeat center center;
+                    background: url(/img/plus.svg) no-repeat center center;
                     width: 18px;
                     height: 18px;
                     position: absolute;
@@ -527,7 +527,7 @@ body {
                 }
                 &:not(.collapsed) {
                     &::after {
-                        background: url(../../../../public/img/neg.svg) no-repeat center center;
+                        background: url(/img/neg.svg) no-repeat center center;
                     }
                 }
             }
@@ -672,7 +672,7 @@ body {
         position: relative;
         z-index: 1;
         &::after {
-            background: url(../../../../public/img/getstart-gradient.png) no-repeat top center;
+            background: url(/img/getstart-gradient.png) no-repeat top center;
             content: "";
             width: 1201px;
             height: 1130px;
@@ -702,7 +702,7 @@ body {
 .footer-wrap {
     position: relative;
     &::after {
-        background: url(../../../../public/img/footer-gradient.png) no-repeat top center;
+        background: url(/img/footer-gradient.png) no-repeat top center;
         content: "";
         width: 1059px;
         height: 1002px;
@@ -827,7 +827,7 @@ body {
         position: relative;
         z-index: 1;
         &::before {
-            background: url(../../../../public/img/footer-gradient2.png) no-repeat top center;
+            background: url(/img/footer-gradient2.png) no-repeat top center;
             content: "";
             width: 1793px;
             height: 549px;
@@ -959,7 +959,7 @@ body {
                 content: "";
                 margin: auto;
                 inset: 0 0 0 -10px;
-                background: url(../../../../public/img/star.svg) no-repeat;
+                background: url(/img/star.svg) no-repeat;
                 width: 26px;
                 height: 25px;
                 background-size: auto 100%;

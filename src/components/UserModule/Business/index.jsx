@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
+import businessStore from '../../../store/businessReducer.js';
 
 const businessList = [
   {
@@ -94,7 +95,14 @@ export const Business = () => {
       </div>
       {!!showModal && (
         <AddEditModal
-          closeModal={() => setShowModal(false)}
+          closeModal={() => {
+            setShowModal(false);
+            businessStore.setState({
+              postResponseData: {},
+              businessData: {},
+              existModal: false,
+            });
+          }}
           showModal={showModal}
           isEdit={showModal?.id || false}
         />
