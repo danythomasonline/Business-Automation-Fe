@@ -83,9 +83,20 @@ export const router = createBrowserRouter([
                   { path: 'dashboard', element: <UserDashboard /> },
                   {
                     path: 'change-password',
-                    element: <ChangePassword />,
+                    element: (
+                      <div className=" inner-wrp">
+                        <ChangePassword />
+                      </div>
+                    ),
                   },
-                  { path: 'userProfile', element: <UserProfile /> },
+                  {
+                    path: 'userProfile',
+                    element: (
+                      <div className=" inner-wrp">
+                        <UserProfile />{' '}
+                      </div>
+                    ),
+                  },
                   { path: 'business', element: <Business /> },
                 ],
               },

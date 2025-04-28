@@ -63,43 +63,40 @@ const Header = () => {
               className="nav-link d-flex align-items-center gap-2 p-0"
               id="profileDropdown"
             >
-              {/* avatar */}
               <div className="profile-pic">
                 <img src={authData?.image || 'img/user.png'} alt="user" />
               </div>
 
-              {/* name + role */}
               <div className="profile-cont">
                 <span className="usr-title">
                   {authData?.first_name}
                   {authData?.last_name ? ` ${authData.last_name}` : ''}
                 </span>
-                <span className="usr-desig d-block">Admin</span>
+                <span className="usr-desig d-block">User</span>
+                <Dropdown.Menu align="end">
+                  <Dropdown.Item as={Link} to="/userProfile">
+                    Profile
+                  </Dropdown.Item>
+
+                  <Dropdown.Item
+                    as={Link}
+                    to="/change-password"
+                    className="mob-only-items"
+                  >
+                    Change password
+                  </Dropdown.Item>
+
+                  <Dropdown.Item
+                    as="button"
+                    type="button"
+                    className="mob-only-items"
+                    onClick={logOutAction}
+                  >
+                    Logout
+                  </Dropdown.Item>
+                </Dropdown.Menu>
               </div>
             </Dropdown.Toggle>
-
-            <Dropdown.Menu align="end">
-              <Dropdown.Item as={Link} to="/userProfile">
-                Profile
-              </Dropdown.Item>
-
-              <Dropdown.Item
-                as={Link}
-                to="/change-password"
-                className="mob-only-items"
-              >
-                Change password
-              </Dropdown.Item>
-
-              <Dropdown.Item
-                as="button"
-                type="button"
-                className="mob-only-items"
-                onClick={logOutAction}
-              >
-                Logout
-              </Dropdown.Item>
-            </Dropdown.Menu>
           </Dropdown>
         </div>
       </nav>

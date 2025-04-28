@@ -12,7 +12,7 @@ export const Business = () => {
     setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
   };
 
-  const { getBusinessList, businessList } = businessStore();
+  const { getBusinessList, businessList, getByIdBusiness } = businessStore();
 
   const [pagination, setPagination] = useState({
     page: 1,
@@ -31,8 +31,6 @@ export const Business = () => {
     pagination?.sortOrder,
     searchQuery,
   ]);
-
-  console.log('businessList', businessList);
 
   return (
     <div className="inner-wrp">
@@ -75,7 +73,14 @@ export const Business = () => {
                       }`}
                     >
                       <li>
-                        <a className="dropdown-item" href="#">
+                        <a
+                          className="dropdown-item"
+                          href="#"
+                          onClick={() => {
+                            setShowModal(item?.id);
+                            getByIdBusiness(item?.id);
+                          }}
+                        >
                           <span className="icon">
                             <img src="/img/edit-drp.svg" alt="" />
                           </span>
