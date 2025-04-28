@@ -209,8 +209,15 @@
             justify-content: end;
             margin-top: 100px;
             button{
+                justify-content: center;
+                align-items: center;
+                display: flex;
                 @media ($sm-1679){
                     border-radius: 12px;
+                    height: 36px;
+                }
+                @media ($sm-991){
+                    height: 34px;
                 }
             }
             &.chg-pwd{
