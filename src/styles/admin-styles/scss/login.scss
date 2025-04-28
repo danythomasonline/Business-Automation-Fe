@@ -283,10 +283,11 @@
                     justify-content: center;
                     @media($sm-1679){
                         padding: 15px;
-                        font-size: 12px;
+                        font-size: 14px;
                     }
                     @media($sm-991){
                         padding: 10px;
+                        font-size: 13px;
                     }
                     &.btn-outline{
                         border: 1px solid $btnOutline;

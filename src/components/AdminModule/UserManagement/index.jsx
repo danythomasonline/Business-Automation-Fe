@@ -9,6 +9,7 @@ import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import EditModal from './Modal/EditModal.jsx';
 import CustomSelect from '../../../Common/CustomSelect.jsx';
 import ViewModal from './Modal/viewModal.jsx';
+import editPenIcon from '../../../../public/img/pen-edit.svg';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -165,15 +166,13 @@ export const UserIndex = () => {
     }
 
     return (
-      <button
-        className={`btn btn-status ${
-          statusName ? statusName.toLowerCase() : ''
-        }`}
-        onClick={() => setEditingStatusUserId(row.id)}
+      <><button
+        className={`btn btn-status ${statusName ? statusName.toLowerCase() : ''}`}
       >
         {statusName || 'Unknown'}
-        <img src="img/pen.svg" alt="edit" />
       </button>
+          <img className='edit-btn' onClick={() => setEditingStatusUserId(row.id)} src={editPenIcon} alt="edit" />
+        </>
     );
   };
 

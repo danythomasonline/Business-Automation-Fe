@@ -645,6 +645,12 @@ line-height: 22px;
         }
     }
     &.status{
+        display: flex;
+        .edit-btn{
+            margin-left: 5px;
+        }
+    }
+    &.status{
         .btn-status{
             min-width: 160px;
             height: 38px;
