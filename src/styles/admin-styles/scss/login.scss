@@ -299,7 +299,14 @@
                     }
                 }
                 &.reset-flx{
+                    @media ($sm-479){
+                        flex-direction: column;
+                    }
                     .btn{
+                        @media ($sm-479){
+                            width: 100%;
+                            margin: 0 0 10px;
+                        }
                         &.btn-login{
                             margin-left: 15px;
                             border-radius: 16px;
@@ -309,6 +316,10 @@
                             @media($sm-991){
                                 padding: 12px;
                                 border-radius: 9px;
+                            }
+                            @media ($sm-479){
+                                margin-left: 0px;
+                                margin-bottom: 0;
                             }
                         }
                         &.btn-outline{
