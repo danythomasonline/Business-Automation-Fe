@@ -1618,3 +1618,9 @@
 .error-border{
     border: 1px solid red !important;
 }
+.error-border-select{
+    border: none !important;
+    .react-select__control{
+        border: 1px solid red !important;
+    }
+}

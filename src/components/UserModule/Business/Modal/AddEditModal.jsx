@@ -389,7 +389,7 @@ export default function AddEditModal({
               id="category"
               name="category"
               classNamePrefix="react-select"
-              className={errors?.category ? 'error-border' : ''}
+              className={errors?.category ? 'error-border-select' : ''}
               options={categoryOptions}
               value={
                 categoryOptions.find(
@@ -449,7 +449,7 @@ export default function AddEditModal({
               id="subCategory"
               name="subCategory"
               classNamePrefix="react-select"
-              className={errors?.subCategory ? 'error-border' : ''}
+              className={errors?.subCategory ? 'error-border-select' : ''}
               options={subCategorySelectOptions}
               value={
                 subCategorySelectOptions.find(
@@ -484,7 +484,7 @@ export default function AddEditModal({
                 <input
                   type="text"
                   className={`form-control mt-2 ${
-                    errors?.otherSubcategory ? 'error-border' : ''
+                    errors?.otherSubcategory ? 'error-border-select' : ''
                   }`}
                   placeholder="Enter custom sub-category"
                   name="otherSubcategory"
