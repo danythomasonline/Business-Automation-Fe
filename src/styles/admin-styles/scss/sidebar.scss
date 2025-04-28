@@ -314,9 +314,9 @@
 
 .st-wrp{
     // display: none;
-    @media ($lg-992){
-        display: none;
-    }
+    // @media ($lg-992){
+    //     display: none;
+    // }
     position: absolute;
     left: calc(100% + 15px);
     top: 5px;
