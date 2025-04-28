@@ -88,6 +88,21 @@ const UserLogin = () => {
     },
   });
 
+  const loginWithInstagram = () => {
+    const authUrl = `https://api.instagram.com/oauth/authorize?client_id=1018566980376461&redirect_uri=http://localhost:5000&scope=user_profile,user_media&response_type=code`;
+
+    const width = 600,
+      height = 700;
+    const left = (window.innerWidth - width) / 2;
+    const top = (window.innerHeight - height) / 2;
+
+    window.open(
+      authUrl,
+      '_blank',
+      `width=${width},height=${height},top=${top},left=${left}`
+    );
+  };
+
   const onSubmit = (data) => {
     loginAction({ ...data, user_type: '2' });
   };
@@ -207,7 +222,11 @@ const UserLogin = () => {
                 </button>
               </div>
               <div className="acc-blk">
-                Don’t have an account? <a className='link' href="#"> Sign up</a>
+                Don’t have an account?{' '}
+                <a className="link" href="#">
+                  {' '}
+                  Sign up
+                </a>
               </div>
               <div className="or-blk">
                 <span className="txt">Or</span>
@@ -226,9 +245,18 @@ const UserLogin = () => {
                 >
                   <img src="/img/soc-2.svg" alt="" />
                 </NavLink>
-                <a href="#" className="soc-link">
+
+                <NavLink
+                  to=""
+                  className="soc-link"
+                  onClick={() => {
+                    if (isFacebookSdkLoaded) loginWithInstagram();
+                  }}
+                  disabled={!isFacebookSdkLoaded}
+                >
                   <img src="/img/soc-3.svg" alt="" />
-                </a>
+                </NavLink>
+
                 <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
                   <img src="/img/soc-4.svg" alt="" />
                 </NavLink>
