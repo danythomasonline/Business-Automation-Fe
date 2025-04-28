@@ -363,6 +363,9 @@ line-height: 22px;
                 @media($sm-991){
                     height: 36px;
                 }
+                @media ($sm-479){
+                    margin-bottom: 0px;
+                }
                 img{
                     filter: brightness(20.5);
                 }
