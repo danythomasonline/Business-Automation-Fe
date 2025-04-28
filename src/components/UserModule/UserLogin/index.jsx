@@ -207,7 +207,7 @@ const UserLogin = () => {
                 </button>
               </div>
               <div className="acc-blk">
-                Don’t have an account? <a href="#"> Sign up</a>
+                Don’t have an account? <a className='link' href="#"> Sign up</a>
               </div>
               <div className="or-blk">
                 <span className="txt">Or</span>
