@@ -32,7 +32,7 @@
             height: 100vh;
         }
         &.bg-left{
-            background: url('../img/login-left-bg.png') no-repeat;
+            background: url('/img/login-left-bg.png') no-repeat;
             background-size: cover;
             background-position: center;
             @media ($sm-991){

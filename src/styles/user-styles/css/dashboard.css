@@ -71,7 +71,7 @@
   width: 100%;
   margin-right: 32px;
   border-radius: 13px;
-  background: url(../img/greet-bg-bnr.png) no-repeat right;
+  background: url(/img/greet-bg-bnr.png) no-repeat right;
   background-size: cover;
   padding: 44px 36px;
 }
@@ -188,7 +188,7 @@
   content: "";
   width: 148px;
   height: 106px;
-  background-image: url(../img/total-count-icon.svg);
+  background-image: url(/img/total-count-icon.svg);
   background-size: cover;
   background-repeat: no-repeat;
   position: absolute;
@@ -609,7 +609,7 @@
   content: "";
   width: 30px;
   height: 68px;
-  background: url(../img/ediatble-before.png) no-repeat center;
+  background: url(/img/ediatble-before.png) no-repeat center;
   background-size: contain;
   display: block;
   margin-left: auto;
@@ -805,7 +805,7 @@
   }
 }
 .dashboard-outer .inner-wrp .builder-start-wrp .builder-right .questionair-blk .lists .inner-radio-wrp .form-check.yes .form-check-input:checked {
-  background: url(../img/check-green.svg) no-repeat center;
+  background: url(/img/check-green.svg) no-repeat center;
 }
 @media (max-width: 1679px) {
   .dashboard-outer .inner-wrp .builder-start-wrp .builder-right .questionair-blk .lists .inner-radio-wrp .form-check.yes .form-check-input:checked {
@@ -818,7 +818,7 @@
   }
 }
 .dashboard-outer .inner-wrp .builder-start-wrp .builder-right .questionair-blk .lists .inner-radio-wrp .form-check.no .form-check-input:checked {
-  background: url(../img/no-red.svg) no-repeat center #FF4141;
+  background: url(/img/no-red.svg) no-repeat center #FF4141;
 }
 @media (max-width: 1679px) {
   .dashboard-outer .inner-wrp .builder-start-wrp .builder-right .questionair-blk .lists .inner-radio-wrp .form-check.no .form-check-input:checked {
@@ -872,7 +872,7 @@
   content: "";
   width: 22px;
   height: 22px;
-  background: url(../img/search-gray-icon.svg) no-repeat center;
+  background: url(/img/search-gray-icon.svg) no-repeat center;
   background-size: contain;
   display: inline-block;
   position: absolute;
