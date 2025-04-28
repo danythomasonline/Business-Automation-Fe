@@ -1,45 +1,38 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
 
-const businessList = [
-  {
-    title: 'Acme Corporation',
-    description: 'Leading provider of innovative tech solutions.',
-    category: 'Technology',
-    image: '',
-    url: 'https://www.acmecorp.com',
-    urlText: 'Visit Website',
-    progress: 25,
-  },
-  {
-    title: 'Green Gardens',
-    description: 'Eco-friendly landscaping services.',
-    category: 'Environment',
-    image: '',
-    url: 'https://www.greengardens.com',
-    urlText: 'Visit Green Gardens',
-    progress: 45,
-  },
-  {
-    title: 'Blue Ocean Marketing',
-    description: 'Digital marketing solutions for small businesses.',
-    category: 'Marketing',
-    image: '',
-    url: 'https://www.blueoceanmarketing.com',
-    urlText: 'Explore Services',
-    progress: 65,
-  },
-];
-
 export const Business = () => {
   const [showModal, setShowModal] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null); // <-- Change
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleDropdownToggle = (idx) => {
     setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
   };
+
+  const { getBusinessList, businessList } = businessStore();
+
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 10,
+    totalCount: 0,
+    sortBy: 'created_at',
+    sortOrder: 'DESC',
+  });
+
+  useEffect(() => {
+    getBusinessList({ ...pagination, search: searchQuery });
+  }, [
+    pagination.limit,
+    pagination.page,
+    pagination?.sortBy,
+    pagination?.sortOrder,
+    searchQuery,
+  ]);
+
+  console.log('businessList', businessList);
 
   return (
     <div className="inner-wrp">
@@ -60,9 +53,9 @@ export const Business = () => {
         </div>
 
         <div className="bussiness-blks-wrp">
-          {businessList.length > 0 ? (
-            businessList.map((item, idx) => (
-              <div className="blks" key={idx}>
+          {businessList?.rows?.length > 0 ? (
+            businessList.rows.map((item, idx) => (
+              <div className="blks" key={item.id}>
                 <div className="blk-top">
                   <img
                     src={item.image || '/img/no-image-category.png'}
@@ -102,11 +95,11 @@ export const Business = () => {
                 </div>
 
                 <div className="blk-cont">
-                  <div className="box-title">{item.title}</div>
+                  <div className="box-title">{item.name}</div>
                   <div className="box-desc">{item.description}</div>
                   <div className="category-list">
                     <span>Category:</span>
-                    <span className="list-item">{item.category}</span>
+                    <span className="list-item">{item.category_name}</span>
                   </div>
                   <div className="list-items">
                     <div className="item-title">Website Progress</div>
@@ -130,16 +123,18 @@ export const Business = () => {
                     </div>
                   </div>
 
-                  <div className="box-url">
-                    <a
-                      className="link"
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.urlText}
-                    </a>
-                  </div>
+                  {item.domain && item.domain !== 'undefined' && (
+                    <div className="box-url">
+                      <a
+                        className="link"
+                        href={item.domain}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.domain}
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             ))

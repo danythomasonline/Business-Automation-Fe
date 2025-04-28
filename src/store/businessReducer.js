@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
   getBusinessDescription,
+  getBusinessList,
   getByIdBusiness,
   patchBusiness,
   postBusiness,
@@ -18,6 +19,20 @@ const businessStore = create((set, get) => ({
   existModal: false,
   isGetByIdLoading: false,
   businessDetail: {},
+  isLoading: false,
+  businessList: [],
+
+  getBusinessList: async () => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isGetByIdLoading: true });
+      const response = await getBusinessList();
+      set({ businessList: response.data?.data, isLoading: false });
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
   postBusinessDescription: async (payload) => {
     const { setSuccess, setError } = toastStore.getState();
