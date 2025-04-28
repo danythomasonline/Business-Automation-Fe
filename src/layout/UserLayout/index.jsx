@@ -18,6 +18,7 @@ const UserLayout = () => {
     '/src/styles/user-styles/scss/footer.scss',
     '/src/styles/user-styles/scss/forms.scss',
     '/src/styles/user-styles/scss/modal.scss',
+    '/src/styles/admin-styles/scss/prospect-modal.scss',
   ]);
   const user = JSON.parse(localStorage.getItem('authData'));
   if (user?.user_type !== '2') return <Navigate to="/" />;

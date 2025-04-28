@@ -20,5 +20,5 @@ export const patchBusiness = (id, data) =>
     headers: { 'Content-Type': 'Multipart/formdata' },
   });
 
-export const getByIdBusiness = () =>
+export const getByIdBusiness = (id) =>
   Gateway.get(`${serviceEndPoints.business}/${id}`);

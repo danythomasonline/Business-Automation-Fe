@@ -19,7 +19,7 @@ export default function AddEditModal({
     description: '',
     logo: '',
     descType: '',
-    manual_desc: '',
+    // manual_desc: '',
     ai_uid: '',
     otherSubcategory: '',
     otherCategory: '',
@@ -36,6 +36,7 @@ export default function AddEditModal({
     isGetByIdLoading,
     businessDetail,
     existModal,
+    isBusinessLoading,
   } = businessStore();
   const {
     getAllCategory,
@@ -73,8 +74,22 @@ export default function AddEditModal({
   }, [existModal]);
 
   useEffect(() => {
-    console.log('businessDetail', businessDetail);
-    setFormDataValue(businessDetail);
+    setFormDataValue({
+      projectName: businessDetail?.name,
+      url: businessDetail?.domain,
+      category: businessDetail?.category_id,
+      subCategory: businessDetail?.sub_category_id,
+      description: businessDetail?.description,
+      logo: '',
+      descType: '',
+      // manual_desc: '',
+      ai_uid: businessDetail?.ai_uid,
+      otherSubcategory: '',
+      otherCategory: '',
+    });
+    setId(businessDetail?.id);
+    if (businessDetail?.category_id)
+      getSubCategoryByCategory(businessDetail?.category_id);
   }, [businessDetail]);
 
   useEffect(() => {
@@ -88,7 +103,8 @@ export default function AddEditModal({
         description: postResponseData?.data?.Buisness_Content,
       });
     }
-    if (postResponseData?.data) postBusiness({ ai_uid: formDataValue?.ai_uid });
+    if (postResponseData?.data && !id)
+      postBusiness({ ai_uid: formDataValue?.ai_uid });
   }, [postResponseData]);
 
   const handleChange = (e) => {
@@ -101,30 +117,35 @@ export default function AddEditModal({
       });
     }
 
-    if (name === 'descType') {
-      setFormDataValue((prev) => ({
-        ...prev,
-        description: '',
-        manual_desc: value === 'auto' ? '' : prev.manual_desc,
-        [name]: value,
-      }));
-    } else {
-      setFormDataValue((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    }
+    // if (name === 'descType') {
+    //   setFormDataValue((prev) => ({
+    //     ...prev,
+    //     // description: '',
+    //     // manual_desc: value === 'auto' ? '' : prev.manual_desc,
+    //     [name]: value,
+    //   }));
+    // } else {
+    setFormDataValue((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    // }
   };
 
   const validate = (descType = '') => {
     const _errors = {};
 
-    const isRequired = (field, fieldName) => {
-      if (typeof field === 'string' && !field?.trim()) {
-        _errors[fieldName] = `${fieldName} required`;
+    const isRequired = (field, fieldName, message) => {
+      if (typeof field === 'string' && !field.trim()) {
+        _errors[fieldName] = message || 'Required';
       }
     };
-    isRequired(formDataValue.projectName || '', 'projectName');
+
+    isRequired(
+      formDataValue.projectName || '',
+      'projectName',
+      'Project Name is required'
+    );
 
     if (descType === 'auto') {
       if (!formDataValue.url?.trim() || !isValidUrl(formDataValue.url)) {
@@ -133,32 +154,68 @@ export default function AddEditModal({
     }
 
     if (descType === 'ai') {
-      isRequired(formDataValue.category, 'Category');
+      isRequired(
+        formDataValue.category || '',
+        'category',
+        'Category is required'
+      );
 
       if (formDataValue.category === 'other') {
-        isRequired(formDataValue.otherCategory, 'Other category name');
+        isRequired(
+          formDataValue.otherCategory || '',
+          'otherCategory',
+          'Category name is required'
+        );
       }
 
-      isRequired(formDataValue.subCategory, 'Sub-category');
+      isRequired(
+        formDataValue.subCategory || '',
+        'subCategory',
+        'Sub-category is required'
+      );
 
       if (formDataValue.subCategory === 'other') {
-        isRequired(formDataValue.otherSubcategory, 'Other sub-category name');
+        isRequired(
+          formDataValue.otherSubcategory || '',
+          'otherSubcategory',
+          'Sub-category name is required'
+        );
       }
 
-      isRequired(formDataValue.manual_desc, 'Description');
+      isRequired(
+        formDataValue.description || '',
+        'description',
+        'Description is required'
+      );
     }
 
     if (!descType) {
-      isRequired(formDataValue.category || '', 'category');
+      isRequired(
+        formDataValue.category || '',
+        'category',
+        'Category is required'
+      );
 
       if (formDataValue.category === 'other') {
-        isRequired(formDataValue.otherCategory || '', 'Other category name');
+        isRequired(
+          formDataValue.otherCategory || '',
+          'otherCategory',
+          'Category name is required'
+        );
       }
 
-      isRequired(formDataValue.subCategory || '', 'subCategory');
+      isRequired(
+        formDataValue.subCategory || '',
+        'subCategory',
+        'Sub-category is required'
+      );
 
       if (formDataValue.subCategory === 'other') {
-        isRequired(formDataValue.otherSubcategory || '', 'Other name');
+        isRequired(
+          formDataValue.otherSubcategory || '',
+          'otherSubcategory',
+          'Sub-category name is required'
+        );
       }
 
       if (formDataValue.url?.trim() && !isValidUrl(formDataValue.url)) {
@@ -166,17 +223,17 @@ export default function AddEditModal({
       }
 
       if (
-        !formDataValue.manual_desc?.trim() &&
-        !formDataValue?.description?.trim() &&
-        formDataValue?.descType !== 'auto'
+        // !formDataValue.manual_desc?.trim() &&
+        !formDataValue.description?.trim() &&
+        formDataValue.descType !== 'auto'
       ) {
-        _errors.manual_desc = 'Description required';
+        _errors.description = 'Description is required';
       }
     }
+
     setErrors(_errors);
-    return !Object.keys(_errors).length;
+    return Object.keys(_errors).length === 0;
   };
-  console.log('oooo', errors);
 
   const handleSubmit = (e) => {
     const isValid = validate();
@@ -200,10 +257,7 @@ export default function AddEditModal({
       formData.append('other_subcategory', formDataValue?.otherSubcategory);
     }
 
-    const description =
-      formDataValue?.descType && formDataValue?.description
-        ? formDataValue?.description
-        : formDataValue?.manual_desc;
+    const description = formDataValue?.description;
     formData.append('description', description);
 
     if (formDataValue?.logo) {
@@ -260,7 +314,7 @@ export default function AddEditModal({
                 ...commonData,
                 category: categoryName,
                 subcategory: subCategoryName,
-                description: formDataValue.manual_desc,
+                description: formDataValue.description,
               };
 
         postBusinessDescription(postData);
@@ -350,11 +404,11 @@ export default function AddEditModal({
               className={`form-control ${
                 errors?.projectName ? 'error-border' : ''
               }`}
-              value={formDataValue.projectName||""}
+              value={formDataValue.projectName || ''}
               onChange={handleChange}
             />
             {errors?.projectName && (
-              <div className="error-message">{errors.projectName}</div>
+              <div className="error">{errors.projectName}</div>
             )}
           </div>
         </div>
@@ -371,10 +425,10 @@ export default function AddEditModal({
               id="url"
               name="url"
               className={`form-control ${errors?.url ? 'error-border' : ''}`}
-              value={formDataValue.url||""}
+              value={formDataValue.url || ''}
               onChange={handleChange}
             />
-            {errors?.url && <div className="error-message">{errors.url}</div>}
+            {errors?.url && <div className="error">{errors.url}</div>}
           </div>
         </div>
       </div>
@@ -416,9 +470,7 @@ export default function AddEditModal({
               isClearable
               placeholder="Select…"
             />
-            {errors?.category && (
-              <div className="error-message">{errors.category}</div>
-            )}
+            {errors?.category && <div className="error">{errors.category}</div>}
 
             {formDataValue.category === 'other' && (
               <>
@@ -433,7 +485,7 @@ export default function AddEditModal({
                   onChange={handleChange}
                 />
                 {errors?.otherCategory && (
-                  <div className="error-message">{errors.otherCategory}</div>
+                  <div className="error">{errors.otherCategory}</div>
                 )}
               </>
             )}
@@ -475,7 +527,7 @@ export default function AddEditModal({
               isClearable
             />
             {errors?.subCategory && (
-              <div className="error-message">{errors.subCategory}</div>
+              <div className="error">{errors.subCategory}</div>
             )}
 
             {(formDataValue.subCategory === 'other' ||
@@ -484,14 +536,14 @@ export default function AddEditModal({
                 <input
                   type="text"
                   className={`form-control mt-2 ${
-                    errors?.otherSubcategory ? 'error-border-select' : ''
+                    errors?.otherSubcategory ? 'error-border' : ''
                   }`}
                   placeholder="Enter custom sub-category"
                   name="otherSubcategory"
                   onChange={handleChange}
                 />
                 {errors?.otherSubcategory && (
-                  <div className="error-message">{errors.otherSubcategory}</div>
+                  <div className="error">{errors.otherSubcategory}</div>
                 )}
               </>
             )}
@@ -532,15 +584,31 @@ export default function AddEditModal({
                   Generate With AI
                 </label>
               </div>
+              <div className="generate-data-blk" style={{ border: 'none' }}>
+                <div className="btn-blk">
+                  <button
+                    className="btn btn-secondary"
+                    onClick={handleGenerateDesc}
+                    disabled={isBusinessDescriptionLoading}
+                  >
+                    {isBusinessDescriptionLoading ? (
+                      <span
+                        className="spinner-border spinner-border-sm me-2"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                    ) : null}
+                    Generate
+                  </button>
+                </div>
+              </div>
             </div>
-            {errors?.descType && (
-              <div className="error-message">{errors.descType}</div>
-            )}
+            {errors?.descType && <div className="error">{errors.descType}</div>}
           </div>
         </div>
       </div>
 
-      <div className="row">
+      {/* <div className="row">
         <div className="col">
           <div className="generate-data-blk">
             <div className="content-area">{formDataValue.description}</div>
@@ -562,7 +630,7 @@ export default function AddEditModal({
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <div className="row">
         <div className="col">
@@ -572,17 +640,17 @@ export default function AddEditModal({
             </label>
             <textarea
               id="description"
-              name="manual_desc"
+              name="description"
               className={`form-control ${
-                errors?.manual_desc ? 'error-border' : ''
+                errors?.description ? 'error-border' : ''
               }`}
-              value={formDataValue?.manual_desc||""}
+              value={formDataValue?.description || ''}
               onChange={handleChange}
               rows="4"
-              disabled={formDataValue?.descType === 'auto'}
+              // disabled={formDataValue?.descType === 'auto'}
             />
-            {errors?.manual_desc && (
-              <div className="error-message">{errors.manual_desc}</div>
+            {errors?.description && (
+              <div className="error">{errors.description}</div>
             )}
           </div>
         </div>
@@ -599,9 +667,11 @@ export default function AddEditModal({
               )}
             </div>
             <div className="inner-blk">
-              <div className="logo-view">
-                <img src={fileData.uploadPreview} alt="Logo" />
-              </div>
+              {fileData.uploadPreview ? (
+                <div className="logo-view">
+                  <img src={fileData.uploadPreview} alt="Logo" />
+                </div>
+              ) : null}
               <div className="info-box">
                 <span className="file-name">{fileData.fileName}</span>
                 <span className="file-size">{fileData.fileSize}</span>
@@ -665,6 +735,13 @@ export default function AddEditModal({
         onClick={handleSubmit}
         disabled={isGetByIdLoading}
       >
+        {isBusinessLoading ? (
+          <span
+            className="spinner-border spinner-border-sm me-2"
+            role="status"
+            aria-hidden="true"
+          ></span>
+        ) : null}
         Submit
       </button>
     </>
