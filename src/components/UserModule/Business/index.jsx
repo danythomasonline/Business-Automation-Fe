@@ -20,6 +20,7 @@ export const Business = () => {
     getByIdBusiness,
     isBusinessLoading,
     exitModal,
+    deleteBusiness,
   } = businessStore();
 
   const [pagination, setPagination] = useState({
@@ -40,10 +41,13 @@ export const Business = () => {
     searchQuery,
   ]);
   useEffect(() => {
-    if (exitModal) showDeleteModal(false);
+    if (exitModal) {
+      setShowDeleteModal(false);
+      setActiveDropdown(false);
+    }
   }, [exitModal]);
   const handleDelete = () => {
-    // deleteUser({ id: showDeleteModal?.id, data: { status: '0' } });
+    deleteBusiness(showDeleteModal?.id);
   };
   return (
     <div className="inner-wrp">

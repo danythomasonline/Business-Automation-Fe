@@ -22,3 +22,6 @@ export const patchBusiness = (id, data) =>
 
 export const getByIdBusiness = (id) =>
   Gateway.get(`${serviceEndPoints.business}/${id}`);
+
+export const deleteBusiness = (id) =>
+  Gateway.delete(`${serviceEndPoints.business}/${id}`);
