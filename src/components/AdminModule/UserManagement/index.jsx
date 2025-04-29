@@ -156,6 +156,7 @@ export const UserIndex = () => {
 
     if (editingStatusUserId === row.id) {
       return (
+        <div className="status">
         <div className="loan-status-wrp" ref={selectRef}>
           <CustomSelect
             name="status"
@@ -180,11 +181,13 @@ export const UserIndex = () => {
             isDisabled={false}
           />
         </div>
+        </div>
       );
     }
 
     return (
       <>
+      <div className="status">
         <button
           className={`btn btn-status ${
             statusName ? statusName.toLowerCase() : ''
@@ -198,6 +201,7 @@ export const UserIndex = () => {
           src={editPenIcon}
           alt="edit"
         />
+      </div>
       </>
     );
   };
