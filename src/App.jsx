@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
 import toastStore from './store/toastReducer';
+import moment from 'moment';
+window.moment = moment; // Makes moment available globally
 
 function App() {
   const { success, error, resetToast } = toastStore();
