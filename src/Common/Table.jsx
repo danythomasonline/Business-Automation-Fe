@@ -17,6 +17,7 @@ const CommonTable = ({
   onSorting,
   setLimit,
   showEntriesTop,
+  onRowDoubleClick,
 }) => {
   const [tempCount, setTempCount] = useState(0);
   const [showInput, setShowInput] = useState(false);
@@ -308,7 +309,13 @@ const CommonTable = ({
             <tbody>
               {data?.length &&
                 data?.map((row, rowIndex) => (
-                  <tr key={rowIndex}>
+                  <tr
+                    style={onRowDoubleClick ? { cursor: 'pointer' } : {}}
+                    key={rowIndex}
+                    onDoubleClick={() =>
+                      onRowDoubleClick && onRowDoubleClick(row)
+                    }
+                  >
                     {columns?.map(
                       (
                         {
