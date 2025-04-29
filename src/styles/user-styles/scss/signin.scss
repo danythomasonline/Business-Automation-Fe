@@ -49,6 +49,7 @@
                 padding: 0;
                 height: auto;
                 padding-right: 10px;
+                padding-left: 10px;
             }
             .content-in-wrp{
                 max-width: 548px;
@@ -93,13 +94,9 @@
                         display: none;
                     }
                 }
-                @media ($sm-1679){
+                @media ($sm-1199){
                     font-size: 13px;
-                    line-height: 22px;
-                }
-                @media ($sm-579){
-                    font-size: 12px;
-                    line-height: 18px;
+                    line-height: 19px;
                 }
             }
             .form-wrp{
@@ -187,6 +184,7 @@
                                 flex-grow: 1;
                                 box-shadow: none;
                                 outline: none;
+                                border-radius: 6px;
                                 @media ($sm-1679){
                                     height: 50px;
                                     font-size: 15px;
@@ -243,6 +241,7 @@
                     .form-control{
                         font-size: 16px;
                         color: $contentColor;
+                        border-radius: 6px;
                     }
                 }
                 .btn-wrp{
@@ -267,6 +266,24 @@
                         }
                         @media ($sm-579){
                             height: 34px;
+                        }
+                    }
+                    &.forgot{
+                        gap: 12px;
+                        @media ($sm-479){
+                            flex-direction: column;
+                            gap: 0px;
+                        }
+                        .btn{
+                            @media ($sm-479){
+                            width: 100%;
+                            margin-top: 10px;
+                            }
+                            &:first-child{
+                                @media ($sm-479){
+                                margin-top: 0px;
+                                }
+                            }
                         }
                     }
 

@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import userStore from '../../../store/userReducer';
-import { useNavigate, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
 
 const resetPasswordSchema = yup.object().shape({
@@ -53,113 +53,115 @@ const ResetPassword = () => {
   };
 
   return (
-    <section className="login-wrp">
-      <div className="inner-blks bg-left">
-        <div className="inner-wrp">
-          <div className="desc-area">
-            <div className="title">
-              Lorem Ipsum
-              <br /> Simply Dummy Text
-            </div>
-            <div className="txt-blk">
-              Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
-              nonumy eirmod tempor invidunt.
-            </div>
+    <div className="outer-wrp">
+      <div className="island-wrp">
+        <div className="inner-container">
+          <div className="content-in-wrp">
+            <div className="title-sec">Reset Password</div>
+            <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+              <div className="desc-sec">Please enter your password</div>
+
+              <div className="form-area">
+                <div className="input-area">
+                  {/* Password */}
+                  <div className="inp-grp">
+                    <div className="icon-blk">
+                      <img src="/img/pswd-icon.svg" alt="" />
+                    </div>
+                    <input
+                      type={passwordVisible ? 'text' : 'password'}
+                      className={`form-contrl ${
+                        errors.password ? 'error-border' : ''
+                      }`}
+                      placeholder="Password"
+                      {...register('password')}
+                    />
+                    <button
+                      type="button"
+                      className="eye-icon show"
+                      onClick={togglePasswordVisibility}
+                    >
+                      <img
+                        src={
+                          passwordVisible
+                            ? '/img/eye-icon-cross.svg'
+                            : '/img/eye.svg'
+                        }
+                        alt=""
+                      />
+                    </button>
+                    {errors.password && (
+                      <span className="error">{errors.password.message}</span>
+                    )}
+                  </div>
+
+                  {/* Confirm Password */}
+                  <div className="inp-grp">
+                    <div className="icon-blk">
+                      <img src="/img/pswd-icon.svg" alt="" />
+                    </div>
+                    <input
+                      type={confirmPasswordVisible ? 'text' : 'password'}
+                      className={`form-contrl ${
+                        errors.confirmPassword ? 'error-border' : ''
+                      }`}
+                      placeholder="Confirm Password"
+                      {...register('confirmPassword')}
+                    />
+                    <button
+                      type="button"
+                      className="eye-icon show"
+                      onClick={toggleConfirmPasswordVisibility}
+                    >
+                      <img
+                        src={
+                          confirmPasswordVisible
+                            ? '/img/eye-icon-cross.svg'
+                            : '/img/eye.svg'
+                        }
+                        alt=""
+                      />
+                    </button>
+                    {errors.confirmPassword && (
+                      <span className="error">
+                        {errors.confirmPassword.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Buttons */}
+              <div className="btn-wrp forgot">
+                <button
+                  type="button"
+                  className="btn btn-outlined"
+                  onClick={() => reset()}
+                >
+                  Reset
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={resetLoading}
+                >
+                  {resetLoading ? <Loader /> : 'Submit'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </div>
-      <div className="inner-blks">
-        <div className="form-area login reset">
-          <div className="logo">
-            <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
-          </div>
-          <div className="form-title">Reset password?</div>
-          <div className="loginDesc">New Password</div>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            {/* Password Field */}
-            <div className="inp-wrp">
-              <span className="inp_ico">
-                <img src="/img/icon-lock.svg" alt="pw" />
-              </span>
-              <input
-                type={passwordVisible ? 'text' : 'password'}
-                className="form-control"
-                placeholder="New Password"
-                {...register('password')}
-              />
-              <button
-                type="button"
-                className="eye-icon show"
-                onClick={togglePasswordVisibility}
-              >
-                <img
-                  src={
-                    passwordVisible ? '/img/eye-icon-cross.svg' : '/img/eye.svg'
-                  }
-                  alt=""
-                />
-              </button>
-              {errors.password && (
-                <span className="error-txt form-error">
-                  {errors.password.message}
-                </span>
-              )}
-            </div>
 
-            {/* Confirm Password Field */}
-            <div className="loginDesc">Confirm Password</div>
-
-            <div className="inp-wrp">
-              <span className="inp_ico">
-                <img src="/img/icon-lock.svg" alt="pw" />
-              </span>
-              <input
-                type={confirmPasswordVisible ? 'text' : 'password'}
-                className="form-control"
-                placeholder="Confirm Password"
-                {...register('confirmPassword')}
-              />
-              <button
-                type="button"
-                className="eye-icon show"
-                onClick={toggleConfirmPasswordVisibility}
-              >
-                <img
-                  src={
-                    confirmPasswordVisible
-                      ? '/img/eye-icon-cross.svg'
-                      : '/img/eye.svg'
-                  }
-                  alt=""
-                />
-              </button>
-              {errors.confirmPassword && (
-                <span className="error-txt form-error">
-                  {errors.confirmPassword.message}
-                </span>
-              )}
-            </div>
-
-            <div className="inp-wrp reset-flx">
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => reset()}
-              >
-                RESET
-              </button>
-              <button
-                className="btn btn-primary btn-login"
-                type="submit"
-                disabled={resetLoading}
-              >
-                {resetLoading ? <Loader /> : 'SUBMIT'}
-              </button>
-            </div>
-          </form>
+        <div className="privacy-wrp">
+          <NavLink to="http://" className="link privacy">
+            Privacy Policy
+          </NavLink>
+          <NavLink to="https://spericorn.com/" className="link privacy">
+            Copyright@Spericorn2025
+          </NavLink>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
