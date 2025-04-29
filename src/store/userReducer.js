@@ -6,6 +6,7 @@ import {
   getUserList,
   patchUser,
   ResetPassword,
+  signUpUser,
 } from '../service/user.js';
 import toastStore from './toastReducer';
 
@@ -20,6 +21,21 @@ const userStore = create((set, get) => ({
   exitModal: false,
   patchUserLoading: false,
   resetLoading: false,
+  signUpLoading: false,
+
+  signUp: async (data, cb) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ signUpLoading: true });
+      const response = await signUpUser(data);
+      set({ signUpLoading: false });
+      setSuccess(response?.data?.message);
+      cb && cb();
+    } catch (error) {
+      set({ signUpLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
 
   getUser: async (params = {}) => {
     const { setError } = toastStore.getState();

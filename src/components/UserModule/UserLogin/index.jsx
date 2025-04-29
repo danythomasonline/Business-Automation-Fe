@@ -223,10 +223,10 @@ const UserLogin = () => {
               </div>
               <div className="acc-blk">
                 Don’t have an account?{' '}
-                <a className="link" href="#">
+                <NavLink className="link" to="/signup">
                   {' '}
                   Sign up
-                </a>
+                </NavLink>
               </div>
               <div className="or-blk">
                 <span className="txt">Or</span>

@@ -141,6 +141,11 @@ const SubCategory = () => {
             // onClearFilter={handleClearFilter}
             onAddClick={() => setShowModal({ type: 'ADD' })}
             addButtonLabel="Add Sub Category"
+            statusFilter={[
+              { value: '1', label: 'Approved' },
+              { value: '2', label: 'Pending' },
+              { value: '3', label: 'Blocked' },
+            ]}
           />
           <CommonTable
             columns={columns}

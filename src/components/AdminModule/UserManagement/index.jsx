@@ -15,11 +15,15 @@ export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
   const [blockUserModal, setBlockUserModal] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
   const [editingStatusUserId, setEditingStatusUserId] = useState(null);
   const [showViewModal, setShowViewModal] = useState(null);
+  const [filterData, setFilterData] = useState({
+    status: '',
+    fromDate: '',
+    toDate: '',
+  });
 
   const {
     isLoading,
@@ -44,14 +48,18 @@ export const UserIndex = () => {
   });
 
   useEffect(() => {
-    getUser({ ...pagination, search: searchQuery });
+    const cleanedFilter = Object.fromEntries(
+      Object.entries(filterData).filter(([_, value]) => value !== '')
+    );
+
+    getUser({ ...pagination, search: searchQuery, ...cleanedFilter });
   }, [
     pagination.limit,
     pagination.page,
     pagination?.sortBy,
     pagination?.sortOrder,
     searchQuery,
-    statusFilter,
+    filterData,
   ]);
 
   useEffect(() => {
@@ -99,12 +107,21 @@ export const UserIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
-  const handleApplyFilter = () => {
+  const handleApplyFilter = (filterValue) => {
     setPagination({ ...pagination, page: 1 });
+    setFilterData({
+      status: filterValue?.status,
+      fromDate: moment(filterValue?.fromDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.fromDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+      toDate: moment(filterValue?.toDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.toDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+    });
   };
 
   const handleClearFilter = () => {
-    setStatusFilter('');
+    setFilterData({ status: '', fromDate: '', toDate: '' })
     setPagination({ ...pagination, page: 1 });
   };
 
@@ -166,13 +183,21 @@ export const UserIndex = () => {
     }
 
     return (
-      <><button
-        className={`btn btn-status ${statusName ? statusName.toLowerCase() : ''}`}
-      >
-        {statusName || 'Unknown'}
-      </button>
-          <img className='edit-btn' onClick={() => setEditingStatusUserId(row.id)} src={editPenIcon} alt="edit" />
-        </>
+      <>
+        <button
+          className={`btn btn-status ${
+            statusName ? statusName.toLowerCase() : ''
+          }`}
+        >
+          {statusName || 'Unknown'}
+        </button>
+        <img
+          className="edit-btn"
+          onClick={() => setEditingStatusUserId(row.id)}
+          src={editPenIcon}
+          alt="edit"
+        />
+      </>
     );
   };
 
@@ -304,6 +329,12 @@ export const UserIndex = () => {
             onSearchChange={handleSearchChange}
             onApplyFilter={handleApplyFilter}
             onClearFilter={handleClearFilter}
+            statusFilter={[
+              { value: '1', label: 'Approved' },
+              { value: '2', label: 'Pending' },
+              { value: '3', label: 'Rejected' },
+            ]}
+            filterValue={filterData}
           />
 
           <CommonTable
