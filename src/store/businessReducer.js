@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
+  deleteBusiness,
   getBusinessDescription,
   getBusinessList,
   getByIdBusiness,
@@ -23,11 +24,11 @@ const businessStore = create((set, get) => ({
   businessList: [],
   isDeleteLoading: false,
 
-  getBusinessList: async () => {
+  getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
     try {
       set({ isLoading: true });
-      const response = await getBusinessList();
+      const response = await getBusinessList({ params });
       set({ businessList: response.data?.data, isLoading: false });
     } catch (error) {
       set({ isLoading: false });
@@ -125,11 +126,11 @@ const businessStore = create((set, get) => ({
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
-  deleteBusiness: async ({ id, data }) => {
+  deleteBusiness: async (id) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ isDeleteLoading: true });
-      await patchBusiness(id, data);
+      await deleteBusiness(id);
       set({ isDeleteLoading: false, exitModal: true });
       setSuccess('Business deleted successfully');
       get().getBusinessList({});

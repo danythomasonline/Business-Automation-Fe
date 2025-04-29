@@ -17,10 +17,10 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
 
   const renderBody = () => (
     <>
-      <div className="col-12 d-flex justify-content-center pb-5">
+      <div className="col-12 d-flex justify-content-center">
         <div className="round-img">
           <img
-            src={data?.profile_photo || 'img/user-pic.svg'}
+            src={data?.photo || 'img/user-pic.png'}
             alt="Profile"
             className="add-modal-img"
           />
@@ -41,7 +41,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-            <img src="img/usr-mngmnt.svg" alt="" />
+              <img src="img/usr-mngmnt.svg" alt="" />
             </span>
             <span className="title">Last Name</span>
           </div>
@@ -50,7 +50,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-              <img src="img/envelope-icon.svg" alt="" />
+              <img src="img/enevelope-icon.svg" alt="" />
             </span>
             <span className="title">Email</span>
           </div>
@@ -70,7 +70,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
         <div className="col-itemes">
           <div className="label-title">
             <span className="icon">
-            <img src="img/usr-mngmnt.svg" alt="" />
+              <img src="img/usr-mngmnt.svg" alt="" />
             </span>
             <span className="title">Created At</span>
           </div>

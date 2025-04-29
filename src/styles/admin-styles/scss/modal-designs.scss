@@ -354,6 +354,34 @@
                 padding-right: 0px;
             }
         }
+        .round-img{
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            margin-bottom: 50px;
+            @media ($sm-1679){
+                width: 104px;
+                height: 104px;
+                margin-bottom: 40px;
+            }
+            @media ($sm-1199){
+                width: 90px;
+                height: 90px;
+                margin-bottom: 30px;
+            }
+            @media ($sm-991){
+                width: 80px;
+                height: 80px;
+            }
+            @media ($sm-767){
+                margin-bottom: 20px;
+            }
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
         .two-btn{
             @media ($sm-767){
                 padding-left: 0px;

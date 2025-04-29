@@ -22,6 +22,7 @@ const userStore = create((set, get) => ({
   patchUserLoading: false,
   resetLoading: false,
   signUpLoading: false,
+  fgtLoading: false,
 
   signUp: async (data, cb) => {
     const { setSuccess, setError } = toastStore.getState();
@@ -115,13 +116,13 @@ const userStore = create((set, get) => ({
   forgotPassword: async (data) => {
     const { setError, setSuccess } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ fgtLoading: true });
 
       const response = await forgotPasswordService(data);
-      set({ isLoading: false });
+      set({ fgtLoading: false });
       setSuccess(response?.data?.message);
     } catch (err) {
-      set({ isLoading: false });
+      set({ fgtLoading: false });
       const errorMessage =
         err?.data?.message || err?.message || 'Something went wrong!';
       setError(errorMessage);
@@ -135,7 +136,6 @@ const userStore = create((set, get) => ({
       const response = await ResetPassword(token, password);
       set({ resetLoading: false, exitModal: true });
       setSuccess(response?.data?.message);
-      get().getUser({});
       cb && cb();
     } catch (error) {
       set({ resetLoading: false });

@@ -26,7 +26,7 @@ const View = () => {
         </div>
         <div className="create-web-wrp">
           <div className="brand-logo">
-            <img src="./img/chefset-new.png" alt="" />
+            <img src="/img/chefset-new.png" alt="" />
           </div>
           <div className="box-title">
             {businessDetail.name || 'Business Name'}
@@ -113,9 +113,9 @@ const View = () => {
           </div>
           <div className="navigate-blk">
             <button className="btn btn-primary generate">
-              Build with AI
+              View Startup Guide
               <span className="icon">
-                <img src="./img/build-ai-icon-small.svg" alt="" />
+                <img src="/img/build-ai-icon-small.svg" alt="" />
               </span>
             </button>
           </div>

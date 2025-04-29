@@ -9,6 +9,7 @@ const serviceEndPoints = {
   auth: '/auth',
   ml_business: '/buisness-profile/generate-content/',
   business: '/business-management',
+  reset: '/auth/verify-link',
 };
 
 export default serviceEndPoints;
