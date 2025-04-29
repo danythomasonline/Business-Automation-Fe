@@ -25,7 +25,7 @@ export default function AddEditModal({
     otherCategory: '',
   });
   const [fileData, setFileData] = useState({});
-  const authData = getItem('authData');
+  const authData = JSON.parse(getItem('authData'));
   const {
     postBusinessDescription,
     postResponseData,
@@ -103,8 +103,11 @@ export default function AddEditModal({
         description: postResponseData?.data?.Buisness_Content,
       });
     }
-    if (postResponseData?.data && !id)
-      postBusiness({ ai_uid: formDataValue?.ai_uid });
+    if (postResponseData?.data && !id) {
+      const formData = new FormData();
+      formData.append('ai_uid', formDataValue?.ai_uid);
+      postBusiness(formData);
+    }
   }, [postResponseData]);
 
   const handleChange = (e) => {
