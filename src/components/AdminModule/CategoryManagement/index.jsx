@@ -11,8 +11,12 @@ export const CategoryIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
   const [blockCategoryModal, setBlockCategoryModal] = useState(null);
+  const [filterData, setFilterData] = useState({
+    status: '',
+    fromDate: '',
+    toDate: '',
+  });
 
   const {
     postCategory,
@@ -35,14 +39,22 @@ export const CategoryIndex = () => {
   });
 
   useEffect(() => {
-    getCategory({ ...pagination, search: searchQuery });
+    const cleanedFilter = Object.fromEntries(
+      Object.entries(filterData).filter(([_, value]) => value !== '')
+    );
+
+    getCategory({
+      ...pagination,
+      search: searchQuery,
+      ...cleanedFilter,
+    });
   }, [
     pagination.limit,
     pagination.page,
-    pagination?.sortBy,
-    pagination?.sortOrder,
+    pagination.sortBy,
+    pagination.sortOrder,
     searchQuery,
-    statusFilter,
+    filterData,
   ]);
 
   useEffect(() => {
@@ -76,7 +88,6 @@ export const CategoryIndex = () => {
   const renderName = ({ name }) => `${name}`;
 
   const CATEGORY_STATUS = {
-    DELETED: '0',
     APPROVED: '1',
     PENDING: '2',
     BLOCKED: '3',
@@ -87,12 +98,20 @@ export const CategoryIndex = () => {
     setPagination({ ...pagination, page: 1 });
   };
 
-  const handleApplyFilter = () => {
+  const handleApplyFilter = (filterValue) => {
     setPagination({ ...pagination, page: 1 });
+    setFilterData({
+      status: filterValue?.status,
+      fromDate: moment(filterValue?.fromDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.fromDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+      toDate: moment(filterValue?.toDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.toDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+    });
   };
 
   const handleClearFilter = () => {
-    setStatusFilter('');
     setPagination({ ...pagination, page: 1 });
   };
 
@@ -210,6 +229,12 @@ export const CategoryIndex = () => {
             onClearFilter={handleClearFilter}
             onAddClick={() => setShowModal(true)}
             addButtonLabel="Add Category"
+            statusFilter={[
+              { value: '1', label: 'Approved' },
+              { value: '2', label: 'Pending' },
+              { value: '3', label: 'Blocked' },
+            ]}
+            filterValue={filterData}
           />
 
           <CommonTable
