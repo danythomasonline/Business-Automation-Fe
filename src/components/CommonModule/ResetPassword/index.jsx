@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import userStore from '../../../store/userReducer';
-import { useNavigate, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
 
 const resetPasswordSchema = yup.object().shape({
@@ -153,12 +153,12 @@ const ResetPassword = () => {
         </div>
 
         <div className="privacy-wrp">
-          <a href="http://" className="link privacy">
+          <NavLink to="http://" className="link privacy">
             Privacy Policy
-          </a>
-          <a href="http://" className="link privacy">
+          </NavLink>
+          <NavLink to="http://" className="link privacy">
             Copyright@Spericorn2025
-          </a>
+          </NavLink>
         </div>
       </div>
     </div>
