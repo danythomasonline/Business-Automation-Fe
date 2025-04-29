@@ -4,24 +4,29 @@ import CommonHeader from '../../../Common/CommonHeader';
 import CommonTable from '../../../Common/Table';
 import subCategoryStore from '../../../store/subCategoryReducer';
 import AddEditModal from './Modals/AddEditModal';
+import moment from 'moment';
 
 const SubCategory = () => {
   const [showModal, setShowModal] = useState({
     type: '',
     data: null,
   });
-  const [pagination, setPagination] = useState({
+  const [params, setParams] = useState({
     page: 1,
     limit: 10,
     totalCount: 0,
+    search: '',
+    status: '',
+    fromDate: null,
+    toDate: null,
   });
 
   const { getSubCategory, subCategoryGetData, isGetLoading, patchSubCategory } =
     subCategoryStore();
 
   useEffect(() => {
-    getSubCategory(pagination);
-  }, [pagination.limit, pagination.page]);
+    getSubCategory(params);
+  }, [params]);
 
   const CATEGORY_STATUS = {
     DELETED: '0',
@@ -123,12 +128,27 @@ const SubCategory = () => {
     },
   ];
 
+  const handleApplyFilter = (filterValue) => {
+    setParams((prev) => ({
+      ...prev,
+      page: 1,
+      status: filterValue?.status,
+      fromDate: moment(filterValue?.fromDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.fromDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+      toDate: moment(filterValue?.toDate, 'DD/MM/YYYY', true).isValid()
+        ? moment(filterValue?.toDate, 'DD/MM/YYYY').format('YYYY-MM-DD')
+        : '',
+    }));
+  };
+
   const closeModal = () => {
     setShowModal({
       type: '',
       data: null,
     });
   };
+
   return (
     <div className="page-body">
       <div className="prospect">
@@ -136,9 +156,15 @@ const SubCategory = () => {
           <CommonHeader
             title="Sub Category Management"
             searchPlaceholder="Search Categories..."
-            // onSearchChange={handleSearchChange}
-            // onApplyFilter={handleApplyFilter}
-            // onClearFilter={handleClearFilter}
+            onSearchChange={(e) => {
+              setParams((prev) => ({
+                ...prev,
+                page: 1,
+                search: e.target.value,
+              }));
+            }}
+            onApplyFilter={handleApplyFilter}
+            onClearFilter={() => setParams({ ...params, page: 1 })}
             onAddClick={() => setShowModal({ type: 'ADD' })}
             addButtonLabel="Add Sub Category"
             statusFilter={[
@@ -146,18 +172,23 @@ const SubCategory = () => {
               { value: '2', label: 'Pending' },
               { value: '3', label: 'Blocked' },
             ]}
+            filterValue={{
+              status: params.status,
+              fromDate: params.fromDate,
+              toDate: params.toDate,
+            }}
           />
           <CommonTable
             columns={columns}
             data={subCategoryGetData?.data}
             isLoading={isGetLoading}
-            currentPage={pagination?.page}
-            totalCount={pagination?.totalCount || 0}
+            currentPage={params?.page}
+            totalCount={params?.totalCount || 0}
             onSorting={(sortBy) => {
-              setPagination({
-                ...pagination,
+              setParams({
+                ...params,
                 sortBy,
-                sortOrder: pagination?.sortOrder === 'DESC' ? 'ASC' : 'DESC',
+                sortOrder: params?.sortOrder === 'DESC' ? 'ASC' : 'DESC',
                 page: 1,
               });
             }}

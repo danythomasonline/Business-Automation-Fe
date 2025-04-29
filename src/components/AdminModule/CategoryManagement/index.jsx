@@ -6,6 +6,7 @@ import CommonTable from '../../../Common/Table.jsx';
 import categoryStore from '../../../store/categoryReducer.js';
 import AddEditModal from './Models/AddEditModal.jsx';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
+import moment from 'moment';
 
 export const CategoryIndex = () => {
   const [showModal, setShowModal] = useState(false);
