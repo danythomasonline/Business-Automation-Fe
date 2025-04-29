@@ -69,7 +69,9 @@ const UserProfile = () => {
                   ) : (
                     <div className="profile-img">
                       <img
-                        src={authData?.image ? authData.image : 'img/user.png'}
+                        src={
+                          authData?.image ? authData.image : 'img/user-pic.png'
+                        }
                         alt="user"
                       />
                     </div>

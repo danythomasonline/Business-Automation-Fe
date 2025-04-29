@@ -20,7 +20,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
       <div className="col-12 d-flex justify-content-center pb-5">
         <div className="round-img">
           <img
-            src={data?.photo || 'img/user-pic.svg'}
+            src={data?.photo || 'img/user-pic.png'}
             alt="Profile"
             className="add-modal-img"
           />
