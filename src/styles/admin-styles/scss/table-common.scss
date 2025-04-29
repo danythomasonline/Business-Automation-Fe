@@ -656,6 +656,7 @@ line-height: 22px;
     }
     .status{
         display: flex;
+        max-width: 190px;
         .loan-status-wrp{
             width: 100%;
             .react-select__control{
