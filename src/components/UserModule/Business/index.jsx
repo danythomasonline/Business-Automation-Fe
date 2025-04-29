@@ -3,12 +3,17 @@ import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
+import ViewModal from './Modal/View.jsx';
+import { useNavigate } from 'react-router-dom';
 
 export const Business = () => {
+  const navigate = useNavigate();
+
   const [showModal, setShowModal] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [viewModal, setViewModal] = useState(false);
 
   const handleDropdownToggle = (idx) => {
     setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
@@ -85,6 +90,21 @@ export const Business = () => {
                         activeDropdown === idx ? 'show' : ''
                       }`}
                     >
+                      <li>
+                        <a
+                          className="dropdown-item"
+                          href="#"
+                          onClick={() => {
+                            navigate(`/business/${item.id}`);
+                            setViewModal(item);
+                          }}
+                        >
+                          <span className="icon">
+                            <img src="/img/edit-drp.svg" alt="" />
+                          </span>
+                          View
+                        </a>
+                      </li>
                       <li>
                         <a
                           className="dropdown-item"
@@ -188,6 +208,12 @@ export const Business = () => {
           title={`Are you sure you want to delete busniss ${showDeleteModal?.name}?`}
           isDelete
           handleAction={handleDelete}
+        />
+      )}
+      {viewModal && (
+        <ViewModal
+          showModal={viewModal}
+          closeModal={() => setViewModal(false)}
         />
       )}
     </div>

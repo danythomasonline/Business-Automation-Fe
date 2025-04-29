@@ -109,7 +109,7 @@ const businessStore = create((set, get) => ({
     }
   },
   getByIdBusiness: async (id) => {
-    const { setSuccess, setError } = toastStore.getState();
+    const { setError } = toastStore.getState();
     try {
       set({ isGetByIdLoading: true });
       const response = await getByIdBusiness(id);

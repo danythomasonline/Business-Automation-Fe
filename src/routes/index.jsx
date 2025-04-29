@@ -20,6 +20,7 @@ import PublicRoutes from './PublicRoutes';
 import RoleRoute from './RoleRoute';
 import ResetPassword from '../components/CommonModule/ResetPassword';
 import Page404 from '../Common/Page404';
+import View from '../components/UserModule/Business/Modal/View';
 
 export const router = createBrowserRouter([
   {
@@ -98,6 +99,7 @@ export const router = createBrowserRouter([
                     ),
                   },
                   { path: 'business', element: <Business /> },
+                  { path: 'business/:id', element: <View /> },
                 ],
               },
             ],

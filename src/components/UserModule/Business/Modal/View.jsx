@@ -1,0 +1,128 @@
+import { useEffect } from 'react';
+import businessStore from '../../../../store/businessReducer';
+import { useParams } from 'react-router-dom';
+
+const View = () => {
+  const { id } = useParams();
+  const { getByIdBusiness, businessDetail } = businessStore();
+
+  useEffect(() => {
+    if (id) {
+      getByIdBusiness(id);
+    }
+  }, [id, getByIdBusiness]);
+
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB'); // "DD/MM/YYYY"
+  };
+
+  return (
+    <div className="inner-wrp">
+      <div className="container custom-container">
+        <div className="top-info-wrp">
+          <div className="title-sec common-title">Business</div>
+        </div>
+        <div className="create-web-wrp">
+          <div className="brand-logo">
+            <img src="./img/chefset-new.png" alt="" />
+          </div>
+          <div className="box-title">
+            {businessDetail.name || 'Business Name'}
+          </div>
+          <div className="split-blk-wrp">
+            <div className="split-blks">
+              <div className="box-desc">
+                {businessDetail.description || 'No description provided.'}
+              </div>
+              <div className="box-url">
+                <a
+                  className="link"
+                  href="http://support.google.com/google-ads"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  "/google-ads" in "http://support.google.com/google-ads"
+                </a>
+              </div>
+            </div>
+            <div className="split-blks mid-blk">
+              <div className="category-list">
+                <span>Created Date :</span>
+                <span className="list-item">
+                  {formatDate(businessDetail.created_at)}
+                </span>
+              </div>
+              <div className="category-list">
+                <span>Subcategory :</span>
+                <span className="list-item">
+                  {businessDetail.sub_category_name || 'N/A'}
+                </span>
+              </div>
+            </div>
+            <div className="split-blks">
+              <div className="category-list">
+                <span>Category:</span>
+                <span className="list-item">
+                  {businessDetail.category_name || 'N/A'}
+                </span>
+              </div>
+              <div className="list-items">
+                <div className="item-title">Website Progress</div>
+                <div className="progress-wrp">
+                  <div
+                    className="progress"
+                    role="progressbar"
+                    aria-label="Example with label"
+                    aria-valuenow="10"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <div
+                      className="progress-bar"
+                      style={{ width: '10%' }}
+                    ></div>
+                  </div>
+                  <span className="progress-perc">10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="row status-blk">
+            <div className="col">
+              <div className="category-list">
+                <span>Status :</span>
+                <span
+                  className={`list-item ${
+                    businessDetail.status === '1' ? 'approved' : ''
+                  }`}
+                >
+                  {businessDetail.status === '1' ? 'Approved' : 'Pending'}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="row description-blk">
+            <div className="col">
+              <div className="desc-title">Description:</div>
+              <div className="note">
+                {businessDetail.description || 'No description provided.'}
+              </div>
+            </div>
+          </div>
+          <div className="navigate-blk">
+            <button className="btn btn-primary generate">
+              Build with AI
+              <span className="icon">
+                <img src="./img/build-ai-icon-small.svg" alt="" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default View;
