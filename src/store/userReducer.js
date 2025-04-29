@@ -136,7 +136,6 @@ const userStore = create((set, get) => ({
       const response = await ResetPassword(token, password);
       set({ resetLoading: false, exitModal: true });
       setSuccess(response?.data?.message);
-      get().getUser({});
       cb && cb();
     } catch (error) {
       set({ resetLoading: false });
