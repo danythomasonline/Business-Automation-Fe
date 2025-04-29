@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import userStore from '../../../store/userReducer';
 import '../../../styles/user-styles/scss/signin.scss';
 import Loader from '../../../Common/Loader';
+import { NavLink } from 'react-router-dom';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -82,7 +83,7 @@ const ForgotPassword = () => {
               </div>
 
               <div className="back-link-wrp">
-                <a href="#" className="link backtologin">
+                <NavLink to="/login" className="link backtologin">
                   <span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -99,19 +100,19 @@ const ForgotPassword = () => {
                     </svg>
                   </span>
                   Back to Login
-                </a>
+                </NavLink>
               </div>
             </form>
           </div>
         </div>
 
         <div className="privacy-wrp">
-          <a href="http://" className="link privacy">
+          <NavLink to="http://" className="link privacy">
             Privacy Policy
-          </a>
-          <a href="http://" className="link privacy">
+          </NavLink>
+          <NavLink to="http://" className="link privacy">
             Copyright@Spericorn2025
-          </a>
+          </NavLink>
         </div>
       </div>
     </div>
