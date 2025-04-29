@@ -110,7 +110,7 @@ const ForgotPassword = () => {
           <NavLink to="http://" className="link privacy">
             Privacy Policy
           </NavLink>
-          <NavLink to="http://" className="link privacy">
+          <NavLink to="https://spericorn.com/" className="link privacy">
             Copyright@Spericorn2025
           </NavLink>
         </div>
