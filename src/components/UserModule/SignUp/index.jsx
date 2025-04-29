@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import userStore from '../../../store/userReducer';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
 
 const schema = yup.object().shape({
@@ -249,10 +249,10 @@ const SignUp = () => {
               {/* Footer Links */}
               <div className="acc-blk">
                 Don’t have an account?{' '}
-                <a className="link" href="#">
+                <NavLink className="link" to="/login">
                   {' '}
                   Log in
-                </a>
+                </NavLink>
               </div>
 
               <div className="or-blk">
@@ -278,12 +278,12 @@ const SignUp = () => {
         </div>
 
         <div className="privacy-wrp">
-          <a href="http://" className="link privacy">
+          <NavLink to="http://" className="link privacy">
             Privacy Policy
-          </a>
-          <a href="http://" className="link privacy">
+          </NavLink>
+          <NavLink to="https://spericorn.com/" className="link privacy">
             Copyright@Spericorn2025
-          </a>
+          </NavLink>
         </div>
       </div>
     </div>
