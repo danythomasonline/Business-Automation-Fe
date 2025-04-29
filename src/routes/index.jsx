@@ -20,6 +20,7 @@ import PublicRoutes from './PublicRoutes';
 import RoleRoute from './RoleRoute';
 import ResetPassword from '../components/CommonModule/ResetPassword';
 import Page404 from '../Common/Page404';
+import SignUp from '../components/UserModule/SignUp';
 
 export const router = createBrowserRouter([
   {
@@ -41,6 +42,10 @@ export const router = createBrowserRouter([
           {
             path: '/login',
             element: <UserLogin />,
+          },
+          {
+            path: '/signup',
+            element: <SignUp />,
           },
           {
             path: '/forgot-password',

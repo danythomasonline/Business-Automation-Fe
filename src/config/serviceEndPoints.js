@@ -5,6 +5,7 @@ const serviceEndPoints = {
   common: '/common',
   adminDashboard: '/dashboard/admin',
   login: 'auth/login',
+  signup: 'auth/signup',
   auth: '/auth',
   ml_business: '/buisness-profile/generate-content/',
   business: '/business-management',

@@ -33,6 +33,7 @@ const loginStore = create((set) => ({
       set({ loginError: err?.data?.message, loginLoading: false });
     }
   },
+
   logOutAction: () => {
     localStorage?.removeItem('accessToken');
     localStorage?.removeItem('authData');
