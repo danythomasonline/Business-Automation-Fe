@@ -4,8 +4,8 @@ import serviceEndPoints from '../config/serviceEndPoints.js';
 export const getBusinessDescription = (id) =>
   PythonGateway.get(`${serviceEndPoints.ml_business}/${id}`);
 
-export const getBusinessList = () =>
-  Gateway.get(`${serviceEndPoints.business}`);
+export const getBusinessList = (params) =>
+  Gateway.get(`${serviceEndPoints.business}`, params);
 
 export const postBusinessDescription = (params) =>
   PythonGateway.post(serviceEndPoints.ml_business, params);

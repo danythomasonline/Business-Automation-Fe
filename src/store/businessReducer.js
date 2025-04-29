@@ -23,11 +23,11 @@ const businessStore = create((set, get) => ({
   businessList: [],
   isDeleteLoading: false,
 
-  getBusinessList: async () => {
+  getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
     try {
       set({ isLoading: true });
-      const response = await getBusinessList();
+      const response = await getBusinessList({ params });
       set({ businessList: response.data?.data, isLoading: false });
     } catch (error) {
       set({ isLoading: false });
