@@ -57,7 +57,7 @@ const ResetPassword = () => {
       <div className="island-wrp">
         <div className="inner-container">
           <div className="content-in-wrp">
-            <div className="title-sec">Forgot Password</div>
+            <div className="title-sec">Reset Password</div>
             <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
               <div className="desc-sec">Please enter your password</div>
 
