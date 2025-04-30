@@ -70,9 +70,7 @@ const ResetPassword = () => {
                     </div>
                     <input
                       type={passwordVisible ? 'text' : 'password'}
-                      className={`form-contrl ${
-                        errors.password ? 'error-border' : ''
-                      }`}
+                      className="form-contrl"
                       placeholder="Password"
                       {...register('password')}
                     />
@@ -102,9 +100,7 @@ const ResetPassword = () => {
                     </div>
                     <input
                       type={confirmPasswordVisible ? 'text' : 'password'}
-                      className={`form-contrl ${
-                        errors.confirmPassword ? 'error-border' : ''
-                      }`}
+                      className="form-contrl"
                       placeholder="Confirm Password"
                       {...register('confirmPassword')}
                     />
