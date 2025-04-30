@@ -118,9 +118,11 @@ const UserLogin = () => {
           </div>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+
           <div className="inner-container">
             <div className="content-in-wrp">
               <div className="form-area">
+
                 <div className="input-area">
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -199,6 +201,7 @@ const UserLogin = () => {
                     </Link>
                   </div>
                 </div>
+
               </div>
             </div>
           </div>
