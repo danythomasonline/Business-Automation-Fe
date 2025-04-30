@@ -285,7 +285,7 @@ export const CategoryIndex = () => {
 
           <Tooltip className="tooltip-action" id="block" />
 
-          <Tooltip className="tooltip-action" id="delete" isOpen />
+          <Tooltip className="tooltip-action" id="delete" />
           <button
             className="btn btn-action delete"
             type="button"
