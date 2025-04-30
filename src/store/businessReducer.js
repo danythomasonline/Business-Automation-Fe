@@ -9,6 +9,7 @@ import {
   patchBusiness,
   postBusiness,
   postBusinessDescription,
+  postPlanOfAction,
 } from '../service/business';
 
 const businessStore = create((set, get) => ({
@@ -22,8 +23,11 @@ const businessStore = create((set, get) => ({
   isGetByIdLoading: false,
   businessDetail: {},
   isLoading: false,
+  isLoadingPlanOfAction: false,
   businessList: [],
   isDeleteLoading: false,
+  getIsLogo: false,
+  logoResponse: {},
 
   getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
@@ -32,8 +36,6 @@ const businessStore = create((set, get) => ({
 
       // Fetch the business list data
       const response = await getBusinessList({ params });
-
-      console.log('API Response:', response?.data?.data?.total); // Log the API response
 
       set((state) => ({
         businessList: {
@@ -72,6 +74,24 @@ const businessStore = create((set, get) => ({
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
+  getLogo: async (payload) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ getIsLogo: true });
+      const response = await getLogo(payload);
+      set({
+        getIsLogo: false,
+        logoResponse: response?.data,
+      });
+      setSuccess(response?.data?.message || 'Success');
+    } catch (error) {
+      set({
+        getIsLogo: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
   getBusinessDescriptionGet: async (id) => {
     const { setError } = toastStore.getState();
     try {
@@ -96,7 +116,7 @@ const businessStore = create((set, get) => ({
         set({
           existModal: true,
         });
-        get().getBusinessList({});
+        get().getBusinessList({ page: 1, limit: 6 });
         setSuccess(message);
       }
     } catch (error) {
@@ -118,7 +138,7 @@ const businessStore = create((set, get) => ({
         existModal: true,
       });
       setSuccess(response?.data?.message || message);
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({
         isBusinessLoading: false,
@@ -151,9 +171,27 @@ const businessStore = create((set, get) => ({
       await deleteBusiness(id);
       set({ isDeleteLoading: false, exitModal: true });
       setSuccess('Business deleted successfully');
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({ isDeleteLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
+  postPlanOfAction: async (params) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoadingPlanOfAction: true });
+      const response = await postPlanOfAction(params);
+      set({
+        isLoadingPlanOfAction: false,
+        PlanOfActionData: response?.data?.points,
+      });
+      setSuccess('Business deleted successfully');
+    } catch (error) {
+      set({
+        isLoadingPlanOfAction: false,
+        errorMessage: error?.data?.message || error.message,
+      });
       setError(error?.data?.message || 'Something went wrong!');
     }
   },

@@ -7,6 +7,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
 import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
+import toastStore from '../../../store/toastReducer';
 
 const schema = yup.object().shape({
   firstName: yup.string().trim().required('First Name is required'),
@@ -61,6 +62,7 @@ const SignUp = () => {
   } = useForm({
     resolver: yupResolver(schema),
   });
+  const { setError } = toastStore();
 
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
@@ -77,7 +79,7 @@ const SignUp = () => {
     delete apiData.confirmPassword;
     delete apiData.terms;
 
-    signUp(apiData, () => navigate('/login'));
+    signUp(apiData);
   };
   const loginWithGoogle = useGoogleLogin({
     onSuccess: async (response) => {
@@ -103,6 +105,43 @@ const SignUp = () => {
       }
     },
   });
+
+  const loginWithLinkedIn = () => {
+    const clientId = import.meta.env.VITE_APP_CLIENT_ID;
+    const redirectUri = 'http://localhost:5173/linkedin-popup?sign_up=true'; // this needs to exist
+    const scope = encodeURIComponent('openid profile email');
+
+    const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=${scope}&state=123456&redirect_uri=${encodeURIComponent(
+      redirectUri
+    )}`;
+
+    const width = 600,
+      height = 600;
+    const left = window.innerWidth / 2 - width / 2;
+    const top = window.innerHeight / 2 - height / 2;
+
+    const popup = window.open(
+      authUrl,
+      'Linkedin',
+      `menubar=no,location=no,resizable=no,scrollbars=no,status=no,width=${width},height=${height},top=${top},left=${left}`
+    );
+
+    const handleMessage = (event) => {
+      if (event.origin !== window.location.origin) return;
+      const { code } = event.data;
+
+      if (code) {
+        signUp({ token: code, sso_type: 'linkedIn' }, () => navigate('/login'));
+      } else {
+        setError('Something went wrong. Please contact support.');
+      }
+
+      window.removeEventListener('message', handleMessage);
+      popup?.close();
+    };
+
+    window.addEventListener('message', handleMessage);
+  };
 
   return (
     <div className="outer-wrp">
@@ -292,9 +331,9 @@ const SignUp = () => {
               <a href="#" className="soc-link">
                 <img src="./img/soc-3.svg" alt="" />
               </a>
-              <a href="#" className="soc-link">
+              <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
                 <img src="./img/soc-4.svg" alt="" />
-              </a>
+              </NavLink>
             </div>
           </div>
         </form>

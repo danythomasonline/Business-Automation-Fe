@@ -11,6 +11,7 @@ const serviceEndPoints = {
   business: '/business-management',
   reset: '/auth/verify-link',
   contact: '/contact',
+  planOfAction: '/plan-of-action',
 };
 
 export default serviceEndPoints;
