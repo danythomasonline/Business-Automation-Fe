@@ -18,6 +18,7 @@ export const Contactus = () => {
   };
   const { postContactUs, isLoading } = ContactReducer();
   const handleSubmit = async (e) => {
+    console.log('e', e, formData);
     e.preventDefault();
 
     const newErrors = {};
@@ -120,7 +121,7 @@ export const Contactus = () => {
             </div>
 
             <div className="row">
-              <div className="col-md-12">
+              <div >
                 <div className="input-wrap">
                   <textarea
                     name="description"
