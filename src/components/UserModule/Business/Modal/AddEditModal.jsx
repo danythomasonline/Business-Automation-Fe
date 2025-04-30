@@ -96,12 +96,18 @@ export default function AddEditModal({
       category: businessDetail?.category_id,
       subCategory: businessDetail?.sub_category_id,
       description: businessDetail?.description,
-      logo: '',
+      logo: businessDetail?.logo,
       descType: '',
       // manual_desc: '',
       ai_uid: businessDetail?.ai_uid,
       otherSubcategory: '',
       otherCategory: '',
+    });
+    setFileData({
+      fileName: businessDetail?.fileName,
+      fileSize: formatBytes(businessDetail?.fileSize),
+      uploadProgress: 100,
+      uploadPreview: businessDetail?.logo,
     });
     setId(businessDetail?.id);
     if (businessDetail?.category_id)
@@ -292,6 +298,11 @@ export default function AddEditModal({
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
     const successMessage = 'Business Added Successfully';
+    if (isEditing) {
+      patchBusiness(id, formData, successMessage);
+    } else {
+      postBusiness(formData, successMessage);
+    }
     if (formDataValue?.descType === 'auto') {
       const commonData = {
         project_name: formDataValue.projectName,
@@ -303,17 +314,10 @@ export default function AddEditModal({
       };
       postBusinessDescription(commonData);
     }
-    if (isEditing) {
-      patchBusiness(id, formData, successMessage);
-    } else {
-      postBusiness(formData, successMessage);
-    }
   };
 
   const renderHeader = () => (
-    <h1 className="modal-title">
-      {isEdit ? 'Edit Business' : 'Add Business'}
-    </h1>
+    <h1 className="modal-title">{isEdit ? 'Edit Business' : 'Add Business'}</h1>
   );
   const handleGenerateDesc = () => {
     if (validate('ai')) {
@@ -330,8 +334,6 @@ export default function AddEditModal({
         descType: 'ai',
         ai_uid: formDataValue?.ai_uid || uniqueId,
       };
-      console.log('updatedFormData', updatedFormData);
-
       setFormDataValue(updatedFormData);
 
       const postData =
@@ -366,6 +368,17 @@ export default function AddEditModal({
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      const maxSizeMB = 5;
+      const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+      if (file.size > maxSizeBytes) {
+        setErrors({
+          ...errors,
+          photo: `File size should not exceed ${maxSizeMB} MB`,
+        });
+        return;
+      }
+
       const reader = new FileReader();
 
       reader.onloadstart = () => {
@@ -389,13 +402,14 @@ export default function AddEditModal({
         setFileData((prev) => ({
           ...prev,
           logo: file,
-          fileName: file.name,
-          fileSize: formatBytes(file.size),
+          fileName: file?.name,
+          fileSize: formatBytes(file?.size),
           uploadProgress: 100,
           uploadPreview: reader.result,
         }));
         setFormDataValue({ ...formDataValue, logo: file });
       };
+
       e.target.value = '';
       reader.readAsDataURL(file);
     }
@@ -668,9 +682,8 @@ export default function AddEditModal({
             style={{ display: 'none' }}
             onChange={handleFileChange}
           />
-
           <div
-            className="uploader"
+            className={`uploader ${errors?.photo ? 'error-border' : ''}`}
             onClick={(e) => {
               e.preventDefault();
               document.getElementById('logoUpload').click();
@@ -688,6 +701,7 @@ export default function AddEditModal({
           </div>
         </div>
       </div>
+      {errors.photo && <div className="error">{errors.photo}</div>}
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
@@ -706,7 +720,7 @@ export default function AddEditModal({
             ) : null}
             <div className="info-box">
               <span className="file-name">{fileData.fileName}</span>
-              <span className="file-size">{fileData.fileSize}</span>
+              {/* <span className="file-size">{fileData.fileSize}</span> */}
             </div>
             <div className="progress-box">
               <div
