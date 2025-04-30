@@ -15,10 +15,14 @@
         }
     }
     .page-cont-wrp{
-        max-width: calc(100% - 300px);
+        max-width: calc(100% - 340px);
         display: flex;
         flex-direction: column;
-        margin-left: 300px;
+        margin-left: 340px;
+        @media($sm-1679){
+            max-width: calc(100% - 300px);  
+            margin-left: 300px; 
+        }
         @media($sm-1441){
             max-width: calc(100% - 280px);  
             margin-left: 280px; 

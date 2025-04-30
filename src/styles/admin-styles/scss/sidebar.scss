@@ -2,12 +2,15 @@
 
 .sidebar{
     background-color: $sidenavBg;
-    max-width: 300px;
+    max-width: 340px;
     width: 100%;
     transition: all ease-in-out 0.1s;
     position: fixed;
     box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
     z-index: 99;
+    @media($sm-1679){
+        max-width: 300px;
+    } 
     @media($sm-1481){
         max-width: 280px;
     } 
