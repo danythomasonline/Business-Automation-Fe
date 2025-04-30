@@ -575,7 +575,12 @@ const LandingPage = () => {
                         <a href="">Terms & Conditions </a>
                       </li>
                       <li>
-                        <a href="">Privacy</a>
+                        <a
+                          href="https://spericorn.com/privacy-policy.html"
+                          target="_blank"
+                        >
+                          Privacy
+                        </a>
                       </li>
                     </ul>
                   </div>
@@ -583,17 +588,26 @@ const LandingPage = () => {
                 <div className="col-lg-2 col-md-4">
                   <ul className="social-list">
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.facebook.com/spericorntechnology/"
+                        target="_blank"
+                      >
                         <img src="img/fb.svg" alt="" />
                       </a>
                     </li>
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.instagram.com/spericorntechnology/"
+                        target="_blank"
+                      >
                         <img src="img/insta.svg" alt="" />
                       </a>
                     </li>
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.twitter.com/spericorn/"
+                        target="_blank"
+                      >
                         <img src="img/tw.svg" alt="" />
                       </a>
                     </li>
