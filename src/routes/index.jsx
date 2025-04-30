@@ -20,7 +20,7 @@ import PublicRoutes from './PublicRoutes';
 import RoleRoute from './RoleRoute';
 import ResetPassword from '../components/CommonModule/ResetPassword';
 import Page404 from '../Common/Page404';
-import View from '../components/UserModule/Business/Modal/View';
+import View from '../components/UserModule/Business/View';
 import SignUp from '../components/UserModule/SignUp';
 
 export const router = createBrowserRouter([
