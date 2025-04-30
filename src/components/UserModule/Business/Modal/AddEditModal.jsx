@@ -741,13 +741,14 @@ export default function AddEditModal({
         </div>
       </div>
       <div className="row">
-        <div className="col">
+        <div className="col generate-ai-wrp">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary generate"
             onClick={() => setShowAiModal(true)}
           >
             Generate with AI
+            <span class="icon"><img alt="" src="/img/build-ai-icon-small.svg" /></span>
           </button>
         </div>
       </div>
