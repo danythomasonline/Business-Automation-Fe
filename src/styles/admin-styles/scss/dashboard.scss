@@ -76,7 +76,16 @@
                 font-size: 16px;
                 padding: 0 10px;
             }
+            @media ($sm-767){
+                font-size: 15px;
+                padding: 0 10px;
+            }
+            @media ($sm-579){
+                font-size: 14px;
+                padding: 0;
+            }
         }
+
     }
     .count-section{
         display: flex;
