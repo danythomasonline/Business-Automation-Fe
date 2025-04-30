@@ -10,6 +10,7 @@ import EditModal from './Modal/EditModal.jsx';
 import CustomSelect from '../../../Common/CustomSelect.jsx';
 import ViewModal from './Modal/viewModal.jsx';
 import editPenIcon from '../../../../public/img/pen-edit.svg';
+import moment from 'moment';
 
 export const UserIndex = () => {
   const [showModal, setShowModal] = useState(false);
@@ -121,7 +122,7 @@ export const UserIndex = () => {
   };
 
   const handleClearFilter = () => {
-    setFilterData({ status: '', fromDate: '', toDate: '' })
+    setFilterData({ status: '', fromDate: '', toDate: '' });
     setPagination({ ...pagination, page: 1 });
   };
 
@@ -155,6 +156,7 @@ export const UserIndex = () => {
 
     if (editingStatusUserId === row.id) {
       return (
+        <div className="status">
         <div className="loan-status-wrp" ref={selectRef}>
           <CustomSelect
             name="status"
@@ -179,11 +181,13 @@ export const UserIndex = () => {
             isDisabled={false}
           />
         </div>
+        </div>
       );
     }
 
     return (
       <>
+      <div className="status">
         <button
           className={`btn btn-status ${
             statusName ? statusName.toLowerCase() : ''
@@ -197,6 +201,7 @@ export const UserIndex = () => {
           src={editPenIcon}
           alt="edit"
         />
+      </div>
       </>
     );
   };
@@ -364,6 +369,12 @@ export const UserIndex = () => {
               }))
             }
             limit={pagination?.limit}
+            onRowDoubleClick={(row) => {
+              getUserById(row?.id);
+              setShowViewModal(true);
+              // Call whatever function you want on double click
+              // Example: open edit modal, navigate to detail page, etc.
+            }}
           />
 
           {showModal && (

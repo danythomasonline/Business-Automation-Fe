@@ -42,17 +42,19 @@ const UserProfile = () => {
   };
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setFormData((prevData) => ({ ...prevData, image: reader.result }));
-      };
-      reader.readAsDataURL(file);
-    }
+    if (file) setFormData({ photo: file });
   };
 
   const handleSave = (e) => {
     e.preventDefault();
+    e.preventDefault();
+    const updatedData = new FormData();
+    updatedData.append('name', formData.name);
+    updatedData.append('email', formData.email);
+    // Append other fields from formData if needed
+    if (formData.photo) {
+      updatedData.append('photo', formData.photo);
+    }
     patchUser(authData?.id, formData);
   };
   return (
@@ -69,7 +71,9 @@ const UserProfile = () => {
                   ) : (
                     <div className="profile-img">
                       <img
-                        src={authData?.image ? authData.image : 'img/user.png'}
+                        src={
+                          authData?.image ? authData.image : 'img/user-pic.png'
+                        }
                         alt="user"
                       />
                     </div>
@@ -271,7 +275,9 @@ const UserProfile = () => {
                       <div className="profile-img edit">
                         <img
                           src={
-                            formData?.image ? formData.image : 'img/user.png'
+                            formData?.photo
+                              ? URL.createObjectURL(formData.photo)
+                              : 'img/user.png'
                           }
                           alt="profile-pic"
                         />

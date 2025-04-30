@@ -86,7 +86,9 @@ const Header = () => {
                   <Dropdown as="li" className="nav-item user-drop-dwn">
                     <div className="usr-img">
                       <img
-                        src={authData?.image ? authData.image : 'img/user.png'}
+                        src={
+                          authData?.image ? authData.image : 'img/user-pic.png'
+                        }
                         alt="user"
                       />
                     </div>

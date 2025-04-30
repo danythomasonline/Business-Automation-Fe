@@ -8,7 +8,9 @@ export const getUserById = (id) =>
   Gateway.get(`${serviceEndPoints.user}/${id}`);
 
 export const patchUser = (id, params) =>
-  Gateway.patch(`${serviceEndPoints.user}/${id}`, params);
+  Gateway.patch(`${serviceEndPoints.user}/${id}`, params, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
 
 export const ResetPassword = (token, password) =>
   Gateway.post(`${serviceEndPoints.reset}/${token}`, { password });
