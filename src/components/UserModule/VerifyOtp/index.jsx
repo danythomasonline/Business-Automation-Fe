@@ -3,6 +3,7 @@ import OtpInput from 'react-otp-input';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
+import { NavLink } from 'react-router-dom';
 
 // Validation schema
 const schema = yup.object().shape({
@@ -56,14 +57,39 @@ const VerifyOtpPage = ({ isLoading = false }) => {
                       numInputs={6}
                       isInputNum
                       shouldAutoFocus
+                      //   inputClassName="otp-form"
+                      containerStyle={false}
+                      skipDefaultStyles={false}
                       renderInput={(props) => (
                         <input
                           {...props}
                           className={`otp-inp form-contrl ${
                             errors?.otp ? 'error' : ''
                           }`}
+                          onKeyDown={(e) => {
+                            const allowedKeys = [
+                              'Backspace',
+                              'Tab',
+                              'ArrowLeft',
+                              'ArrowRight',
+                            ];
+                            if (
+                              !/[0-9]/.test(e.key) &&
+                              !allowedKeys.includes(e.key)
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       )}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        const pasted = e.clipboardData.getData('Text');
+                        if (/^\d+$/.test(pasted)) {
+                          const trimmed = pasted.slice(0, 6);
+                          field.onChange(trimmed);
+                        }
+                      }}
                     />
                   )}
                 />
@@ -86,9 +112,9 @@ const VerifyOtpPage = ({ isLoading = false }) => {
 
               <div className="acc-blk">
                 Didn’t receive code?{' '}
-                <a className="link" href="#">
+                <NavLink className="link" type="button">
                   Request again
-                </a>
+                </NavLink>
               </div>
               </div>
             </form>
