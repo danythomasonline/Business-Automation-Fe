@@ -628,10 +628,7 @@
         &.forget-pwd{
             .back-link-wrp{
                 display: flex;
-                justify-content: flex-start;
-                @media ($sm-579){
-                    justify-content: center;
-                }
+                justify-content: center;
                 .backtologin{
                     font-size: 16px;
                     letter-spacing: 0px;
