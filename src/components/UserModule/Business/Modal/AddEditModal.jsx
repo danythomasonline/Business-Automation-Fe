@@ -19,7 +19,7 @@ export default function AddEditModal({
     subCategory: '',
     description: '',
     logo: '',
-    descType: 'ai',
+    descType: '',
     // manual_desc: '',
     ai_uid: '',
     otherSubcategory: '',
@@ -28,7 +28,6 @@ export default function AddEditModal({
   const [fileData, setFileData] = useState({});
   const authData = JSON.parse(getItem('authData'));
   const [isDescriptionEditable, setIsDescriptionEditable] = useState(false);
-
   const {
     postBusinessDescription,
     postResponseData,
@@ -49,11 +48,9 @@ export default function AddEditModal({
     getSubCategoryByCategory,
     isLoading,
   } = CommonStore();
-
   const [errors, setErrors] = useState({});
   const [id, setId] = useState('');
   const [showAiModal, setShowAiModal] = useState(false);
-
   const categoryOptions = (
     categoryData?.data?.map((c) => ({
       value: c.id,
@@ -67,6 +64,19 @@ export default function AddEditModal({
       label: sc.name,
     })) || []
   ).concat({ value: 'other', label: 'Other' });
+  const categoryName =
+    formDataValue?.category === 'other'
+      ? formDataValue?.otherCategory || ''
+      : categoryData?.data?.find(
+          (category) => category.id === formDataValue.category
+        )?.name || '';
+
+  const subCategoryName =
+    formDataValue?.subCategory === 'other'
+      ? formDataValue?.otherSubcategory || ''
+      : subCategorySelectOptions?.find(
+          (subCategory) => subCategory.value === formDataValue.subCategory
+        )?.label || '';
 
   useEffect(() => {
     getAllCategory();
@@ -107,7 +117,7 @@ export default function AddEditModal({
         description: postResponseData?.data?.Buisness_Content,
       });
     }
-    if (postResponseData?.data && !id) {
+    if (postResponseData?.data && formDataValue?.descType === 'ai' && !id) {
       const formData = new FormData();
       formData.append('ai_uid', formDataValue?.ai_uid);
       postBusiness(formData);
@@ -124,10 +134,9 @@ export default function AddEditModal({
       });
     }
 
-    if (name === 'descType') {
+    if (name === 'descType' && value === 'auto' && validate('auto')) {
       setFormDataValue((prev) => ({
         ...prev,
-        description: '',
         description: value === 'auto' ? '' : prev.description,
         [name]: value,
       }));
@@ -272,9 +281,18 @@ export default function AddEditModal({
     }
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
-
     const successMessage = 'Business Added Successfully';
-
+    if (formDataValue?.descType === 'auto') {
+      const commonData = {
+        project_name: formDataValue.projectName,
+        ai_uid: formDataValue?.ai_uid || uuidv4(),
+        user_id: authData?.id,
+        url: formDataValue.url,
+        category: categoryName,
+        subcategory: subCategoryName,
+      };
+      postBusinessDescription(commonData);
+    }
     if (isEditing) {
       patchBusiness(id, formData, successMessage);
     } else {
@@ -288,44 +306,29 @@ export default function AddEditModal({
     </h1>
   );
   const handleGenerateDesc = () => {
-    if (!formDataValue?.descType) {
-      setErrors({ ...errors, descType: 'Required Field' });
-    } else {
-      if (validate(formDataValue?.descType)) {
-        const categoryName =
-          formDataValue?.category === 'other'
-            ? formDataValue?.otherCategory || ''
-            : categoryData?.data.find(
-                (category) => category.id === formDataValue.category
-              )?.name || '';
+    if (validate('ai')) {
+      setFormDataValue({ ...formDataValue, descType: 'ai' });
 
-        const subCategoryName =
-          formDataValue?.subCategory === 'other'
-            ? formDataValue?.otherSubcategory || ''
-            : subCategorySelectOptions.find(
-                (subCategory) => subCategory.value === formDataValue.subCategory
-              )?.label || '';
-        const uniqueId = uuidv4();
-        const commonData = {
-          project_name: formDataValue.projectName,
-          ai_uid: formDataValue?.ai_uid || uniqueId,
-          user_id: authData?.id,
-        };
-        if (!formDataValue?.ai_uid)
-          setFormDataValue({ ...formDataValue, ai_uid: uniqueId });
+      const uniqueId = uuidv4();
+      const commonData = {
+        project_name: formDataValue.projectName,
+        ai_uid: formDataValue?.ai_uid || uniqueId,
+        user_id: authData?.id,
+      };
+      if (!formDataValue?.ai_uid)
+        setFormDataValue({ ...formDataValue, ai_uid: uniqueId });
 
-        const postData =
-          formDataValue?.descType === 'auto'
-            ? { ...commonData, url: formDataValue.url }
-            : {
-                ...commonData,
-                category: categoryName,
-                subcategory: subCategoryName,
-                description: formDataValue.description,
-              };
+      const postData =
+        formDataValue?.descType === 'auto'
+          ? { ...commonData, url: formDataValue.url }
+          : {
+              ...commonData,
+              category: categoryName,
+              subcategory: subCategoryName,
+              description: formDataValue.description,
+            };
 
-        postBusinessDescription(postData);
-      }
+      postBusinessDescription(postData);
     }
   };
 
@@ -632,13 +635,13 @@ export default function AddEditModal({
                   id="descAI"
                   value="ai"
                   checked={formDataValue.descType === 'ai'}
-                  onChange={handleChange}
+                  onChange={handleGenerateDesc}
                 />
                 <label className="form-check-label" htmlFor="descAI">
                   Generate With AI
                 </label>
               </div>
-              <div className="generate-data-blk" style={{ border: 'none' }}>
+              {/* <div className="generate-data-blk" style={{ border: 'none' }}>
                 <div className="btn-blk">
                   <button
                     className="btn btn-secondary"
@@ -655,7 +658,7 @@ export default function AddEditModal({
                     Generate
                   </button>
                 </div>
-              </div>
+              </div> */}
             </div>
             {errors?.descType && <div className="error">{errors.descType}</div>}
           </div>
