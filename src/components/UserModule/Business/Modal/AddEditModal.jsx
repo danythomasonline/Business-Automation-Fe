@@ -668,16 +668,23 @@ export default function AddEditModal({
 
       <div className="row">
         <div className="col">
-        <div className="uploader">
-            <input className='fileinp' type="file" id="fileElem" multiple="" accept=".svg,.jpg,.jpeg,.png" hidden="" />
+          <div className="uploader">
+            <input
+              className="fileinp"
+              type="file"
+              id="fileElem"
+              multiple=""
+              accept=".svg,.jpg,.jpeg,.png"
+              hidden=""
+            />
             <label for="fileElem" class="uploader-content">
-                                        <div class="upload-icon">
-                                            <img src={uploadIcon} alt="upload icon" />
-                                        </div>
-                                      <p class="title-txt">Click here to upload your logo or drag</p>
-                                      <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
-                                    </label>
-            </div>
+              <div class="upload-icon">
+                <img src={uploadIcon} alt="upload icon" />
+              </div>
+              <p class="title-txt">Click here to upload your logo or drag</p>
+              <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
+            </label>
+          </div>
           {/* <div className="upload-wrp">
             <div className="delete-blk">
               {fileData.uploadPreview && (
