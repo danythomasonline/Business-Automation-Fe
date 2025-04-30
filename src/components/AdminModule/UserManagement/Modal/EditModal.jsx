@@ -11,7 +11,6 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 
-// ✅ Validation schema with country-aware phone number validation
 const schema = yup.object().shape({
   first_name: yup.string().required('First name is required'),
   last_name: yup.string().required('Last name is required'),
@@ -72,6 +71,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
       isLoading={userByIdLoading}
       show={showModal}
       closeModal={closeModal}
+      className="common-admin-modal"
       dialgName="modal-medium"
       header={<h5 className="modal-title">Edit User</h5>}
       body={

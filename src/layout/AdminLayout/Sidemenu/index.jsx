@@ -4,7 +4,7 @@ import loginStore from '../../../store/loginReducer';
 import CommonActionModal from '../../../Common/CommonActionModal';
 import { Tooltip } from 'react-tooltip';
 
-const Sidemenu = () => {
+const Sidemenu = ({ isExpanded, setIsExpanded }) => {
   const { logOutAction } = loginStore();
   const location = useLocation();
 
@@ -46,40 +46,36 @@ const Sidemenu = () => {
     },
   ];
 
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
 
-  const handleHamperClick = () => {
-    if (window.innerWidth <= 992) {
-      setIsExpanded((prev) => !prev);
-    }
-  };
-
-  const handleOptionClick = () => {
-    if (window.innerWidth <= 992) {
-      setIsExpanded(false);
-    }
-  };
-
+  // ✅ Set correct initial sidebar state on mount and on resize
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 992);
-      if (window.innerWidth >= 992) {
-        setIsExpanded(false);
-      }
+      const isNowMobile = window.innerWidth <= 992;
+      setIsMobile(isNowMobile);
+      setIsExpanded(!isNowMobile); // expanded on desktop, collapsed on mobile
     };
 
+    handleResize(); // set once on mount
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // ✅ Toggle sidebar
+  const handleHamperClick = () => {
+    setIsExpanded((prev) => !prev);
+  };
+
+  // ✅ Collapse on mobile after clicking menu
+  const handleOptionClick = () => {
+    if (isMobile) {
+      setIsExpanded(false);
+    }
+  };
+
   return (
     <>
-      <div
-        className={`sidebar ${
-          (isMobile && isExpanded) || !isMobile ? 'show' : ''
-        }`}
-      >
+      <div className={`sidebar ${isExpanded ? 'show' : ''}`}>
         <div className="st-wrp">
           <button className="sidebar-toggle" onClick={handleHamperClick}>
             <span></span>
@@ -105,7 +101,7 @@ const Sidemenu = () => {
                   to={e?.to ? e?.to : ''}
                   onClick={(event) => {
                     e?.do?.(event);
-                    handleOptionClick();
+                    handleOptionClick(e?.to);
                   }}
                   className={`link ${
                     location?.pathname?.includes(e?.to) ? 'active' : ''
@@ -115,7 +111,7 @@ const Sidemenu = () => {
                     <img src={e?.icon} alt="" />
                   </span>
                   <span className="txt">{e?.label}</span>
-                  {isMobile && !isExpanded && (
+                  {!isExpanded && (
                     <Tooltip className="tooltip-action" id="view" />
                   )}
                 </NavLink>

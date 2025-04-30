@@ -54,7 +54,8 @@ const ForgotPassword = () => {
                     </div>
                     <input
                       type="text"
-                      className={`form-contrl ${error ? 'error-border' : ''}`}
+                      className="form-contrl"
+                      // className={`form-contrl ${error ? 'error-border' : ''}`}
                       placeholder="Email"
                       value={email}
                       onChange={handleEmailChange}
@@ -63,52 +64,51 @@ const ForgotPassword = () => {
                   </div>
                 </div>
               </div>
-              </div>
             </div>
-            <div className="content-in-wrp">
-              <div className="btn-wrp forgot">
-                <button
-                  type="button"
-                  className="btn btn-outlined"
-                  onClick={() => {
-                    setEmail('');
-                    setError('');
-                  }}
-                >
-                  Reset
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={fgtLoading}
-                >
-                  {fgtLoading ? <Loader /> : 'Submit'}
-                </button>
-              </div>
+          </div>
+          <div className="content-in-wrp">
+            <div className="btn-wrp forgot">
+              <button
+                type="button"
+                className="btn btn-outlined"
+                onClick={() => {
+                  setEmail('');
+                  setError('');
+                }}
+              >
+                Reset
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={fgtLoading}
+              >
+                {fgtLoading ? <Loader /> : 'Submit'}
+              </button>
+            </div>
 
-              <div className="back-link-wrp">
-                <NavLink to="/login" className="link backtologin">
-                  <span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      fill="currentColor"
-                      className="bi bi-chevron-left"
-                      viewBox="0 0 16 16"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
-                      />
-                    </svg>
-                  </span>
-                  Back to Login
-                </NavLink>
-              </div>
-              </div>
-            </form>
-
+            <div className="back-link-wrp">
+              <NavLink to="/login" className="link backtologin">
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    className="bi bi-chevron-left"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"
+                    />
+                  </svg>
+                </span>
+                Back to Login
+              </NavLink>
+            </div>
+          </div>
+        </form>
 
         <div className="privacy-wrp">
           <NavLink to="http://" className="link privacy">

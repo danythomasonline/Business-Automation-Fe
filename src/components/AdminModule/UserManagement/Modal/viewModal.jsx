@@ -106,7 +106,7 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
 
   return (
     <CustomModal
-      className="modal fade"
+      className="modal fade common-admin-modal"
       dialgName="modal-dialog-scrollable modal-medium"
       contentClassName="modal-content"
       show={showModal}
