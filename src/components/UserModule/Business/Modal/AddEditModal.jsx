@@ -678,7 +678,7 @@ export default function AddEditModal({
                                       <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
                                     </label>
             </div>
-          {/* <div className="upload-wrp">
+          <div className="upload-wrp">
             <div className="delete-blk">
               {fileData.uploadPreview && (
                 <button className="btn btn-delete" onClick={handleDeleteFile}>
@@ -715,7 +715,7 @@ export default function AddEditModal({
                 </span>
               </div>
             </div>
-          </div> */}
+          </div>
         </div>
       </div>
 
