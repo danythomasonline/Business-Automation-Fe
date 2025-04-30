@@ -60,7 +60,11 @@
             @media ($sm-1441) {
                 font-size: 14px;
             }
-
+            .spinner-border {
+                width: 14px;
+                height: 14px;
+                border-width: 2px;
+            }
             &.btn-secondary {
                 background:
                     linear-gradient(white, white) padding-box,

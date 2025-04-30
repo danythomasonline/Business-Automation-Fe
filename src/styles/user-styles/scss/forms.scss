@@ -79,3 +79,15 @@
         }
     }
 }
+.react-select__value-container{
+    font-size: 14px;
+    @media ($sm-991){
+        font-size: 13px !important;
+    }
+  }
+  .react-select__option{
+    font-size: 14px !important;
+    @media ($sm-991){
+        font-size: 13px !important;
+    }
+  }
