@@ -160,6 +160,7 @@ $primary-font:"Poppins", sans-serif;
       padding-top: 20px;
     }
     &.logout-btn{
+      justify-content: center;
       @media($sm-991){
         padding-top: 20px;
       }
