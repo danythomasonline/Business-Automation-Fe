@@ -33,9 +33,8 @@ const schema = yup.object().shape({
 
   confirmPassword: yup
     .string()
-    .trim()
-    .oneOf([yup.ref('password'), null], 'Passwords must match')
-    .required('Confirm Password is required'),
+    .required('Confirm Password is required')
+    .oneOf([yup.ref('password'), null], 'Passwords must match'),
 
   terms: yup.boolean().oneOf([true], 'You must accept Terms & Privacy Policy'),
 });

@@ -55,13 +55,13 @@ const ResetPassword = () => {
   return (
     <div className="outer-wrp">
       <div className="island-wrp reset-pwd">
-          <div className="content-in-wrp">
-            <div className="title-sec">Reset Password</div>
-            </div>
-            <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
-              {/* <div className="desc-sec">Please enter your password</div> */}
-              <div className="inner-container">
-                <div className="content-in-wrp">
+        <div className="content-in-wrp">
+          <div className="title-sec">Reset Password</div>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+          {/* <div className="desc-sec">Please enter your password</div> */}
+          <div className="inner-container">
+            <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
                   {/* Password */}
@@ -71,9 +71,7 @@ const ResetPassword = () => {
                     </div>
                     <input
                       type={passwordVisible ? 'text' : 'password'}
-                      className={`form-contrl ${
-                        errors.password ? 'error-border' : ''
-                      }`}
+                      className="form-contrl"
                       placeholder="Password"
                       {...register('password')}
                     />
@@ -103,9 +101,7 @@ const ResetPassword = () => {
                     </div>
                     <input
                       type={confirmPasswordVisible ? 'text' : 'password'}
-                      className={`form-contrl ${
-                        errors.confirmPassword ? 'error-border' : ''
-                      }`}
+                      className="form-contrl"
                       placeholder="Confirm Password"
                       {...register('confirmPassword')}
                     />
@@ -131,29 +127,28 @@ const ResetPassword = () => {
                   </div>
                 </div>
               </div>
-              </div>
-</div>
-              {/* Buttons */}
-              <div className="content-in-wrp">
-              <div className="btn-wrp forgot">
-                <button
-                  type="button"
-                  className="btn btn-outlined"
-                  onClick={() => reset()}
-                >
-                  Reset
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={resetLoading}
-                >
-                  {resetLoading ? <Loader /> : 'Submit'}
-                </button>
-              </div>
-              </div>
-            </form>
- 
+            </div>
+          </div>
+          {/* Buttons */}
+          <div className="content-in-wrp">
+            <div className="btn-wrp forgot">
+              <button
+                type="button"
+                className="btn btn-outlined"
+                onClick={() => reset()}
+              >
+                Reset
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={resetLoading}
+              >
+                {resetLoading ? <Loader /> : 'Submit'}
+              </button>
+            </div>
+          </div>
+        </form>
 
         <div className="privacy-wrp">
           <NavLink to="http://" className="link privacy">
