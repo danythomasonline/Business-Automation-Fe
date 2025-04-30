@@ -54,13 +54,14 @@ const ResetPassword = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
-        <div className="inner-container">
+      <div className="island-wrp reset-pwd">
           <div className="content-in-wrp">
             <div className="title-sec">Reset Password</div>
+            </div>
             <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
               {/* <div className="desc-sec">Please enter your password</div> */}
-
+              <div className="inner-container">
+                <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
                   {/* Password */}
@@ -126,8 +127,10 @@ const ResetPassword = () => {
                   </div>
                 </div>
               </div>
-
+              </div>
+</div>
               {/* Buttons */}
+              <div className="content-in-wrp">
               <div className="btn-wrp forgot">
                 <button
                   type="button"
@@ -144,9 +147,9 @@ const ResetPassword = () => {
                   {resetLoading ? <Loader /> : 'Submit'}
                 </button>
               </div>
+              </div>
             </form>
-          </div>
-        </div>
+ 
 
         <div className="privacy-wrp">
           <NavLink to="http://" className="link privacy">
