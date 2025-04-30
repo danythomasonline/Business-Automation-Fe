@@ -310,6 +310,24 @@
             display: none;
         }
     }
+    &:not(.show){
+        max-width: 72px;
+        .logoWrp{
+            padding: 29px 15px 35px;
+            @media ($sm-1679){
+                padding: 25px 15px 30px;
+            }
+        }
+        .menuWrp {
+            .menu {
+                .link {
+                    .txt{
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
 }
 
 .st-wrp{
@@ -326,7 +344,10 @@
         height: 25px;
         background: transparent;
         border: none !important;
-        padding-top: 0px;
+        padding-top: 10px;
+        @media ($sm-767){
+            padding-top: 0;
+        }
         span{
             width: 100%;
             border-bottom: 2px solid $colorPrimary;

@@ -997,10 +997,10 @@ line-height: 22px;
        
         th{
             text-align:left;
-            padding: 20px 40px;  
+            padding: 20px;  
             font-weight: 400;
             @media($sm-1679){
-                padding: 10px 25px;   
+                padding: 10px 20px;   
             }
             @media($sm-1199){
                 padding: 10px 15px;  
