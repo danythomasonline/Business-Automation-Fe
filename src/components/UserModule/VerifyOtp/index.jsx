@@ -61,6 +61,17 @@ const VerifyOtpPage = ({ isLoading = false }) => {
                           }`}
                         />
                       )}
+                      inputClassName="otp-form"
+                      containerStyle={false}
+                      skipDefaultStyles={false}
+                      // inputStyle={{
+                      //   width: '40px',
+                      //   height: '40px',
+                      //   marginRight: '8px',
+                      //   fontSize: '16px',
+                      //   borderRadius: '4px',
+                      //   border: '1px solid #ccc',
+                      // }}
                     />
                   )}
                 />
