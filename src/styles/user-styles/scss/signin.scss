@@ -15,15 +15,15 @@
         flex-direction: column;
         background-color: $white;
         border-radius: 26px;
-        padding: 66px 34px 33px;
+        padding: 50px 0 33px;
         @media ($sm-1679){
-            padding: 50px 30px 30px;
+            padding: 40px 0 30px;
         }
         @media ($sm-1441){
-            padding: 40px 30px 25px;
+            padding: 35px 0 25px;
         }
         @media ($sm-1199){
-            padding: 30px;
+            padding: 30px 0;
         }
         @media ($sm-991){
             max-width: 700px;
@@ -33,24 +33,57 @@
         }
         @media ($sm-579){
             max-width: 90%;
-            padding: 20px;
         }
-        .inner-container{
-            padding: 0 20px;
-            overflow-y: auto;
-                max-height: calc(100vh - 250px);
-            @media ($sm-1679){
-                max-height: calc(100vh - 180px);
-            }
-            @media ($sm-1441){
-                max-height: calc(100vh - 180px);
-            }
-            @media ($sm-767){
-                padding: 0;
-                height: auto;
-                padding-right: 10px;
-                padding-left: 10px;
-            }
+        &.signup{
+                .content-in-wrp{
+                    max-width: 800px;
+                    margin: 0 auto;
+                    width: 100%;
+                    @media ($sm-991){
+                        padding: 0 20px;
+                    }
+                }
+                    .desc-sec{
+                        max-width: 500px;
+                        margin: 0 auto 20px;
+                    }
+                    .form-wrp{
+                    .inner-container{
+                        max-height: calc(100vh - 550px);
+                        @media ($sm-1679){
+                            max-height: calc(100vh - 450px);
+                        }
+                        @media ($sm-1441){
+                            max-height: calc(100vh - 450px);
+                        }
+                        @media ($sm-991){
+                            max-height: calc(100vh - 460px);
+                        }
+                        @media ($sm-579){
+                            max-height: calc(100vh - 450px);
+                        }
+                        .form-area{
+                            .input-area{
+                                flex-direction: row;
+                                flex-wrap: wrap;
+                                justify-content: space-between;
+                                @media ($sm-579){
+                                    justify-content: center;
+                                }
+                                .inp-grp{
+                                    width: calc((100% / 2) - 10px);
+                                    @media ($sm-579){
+                                        width: 100%;
+                                    }
+                                }
+                                .accept-row{
+                                    width: 100%;
+                                }
+                            }
+                        }
+                    }
+                    }
+        }
             .content-in-wrp{
                 max-width: 548px;
                 margin: 0 auto;
@@ -89,6 +122,7 @@
                 font-size: 14px;
                 line-height: 23px;
                 text-align: center;
+                margin-bottom: 20px;
                 br{
                     @media ($sm-767){
                         display: none;
@@ -102,24 +136,49 @@
             .form-wrp{
                 display: flex;
                 flex-direction: column;
+                .inner-container{
+                    padding: 0 34px;
+                    overflow-y: auto;
+                        max-height: calc(100vh - 250px);
+                    @media ($sm-1679){
+                        max-height: calc(100vh - 180px);
+                        padding: 0 30px;
+                    }
+                    @media ($sm-1441){
+                        max-height: calc(100vh - 180px);
+                    }
+                    @media ($sm-1199){
+                        padding: 0 25px;
+                    }
+                    @media ($sm-991){
+                        padding: 0 ;
+                    }
+                    @media (max-width:850px){
+                        padding: 0px;
+                    }
+                    @media ($sm-767){
+                        padding: 0;
+                        padding-right: 10px;
+                        padding-left: 10px;
+                    }
                 .form-area{
                     display: flex;
                     flex-direction: column;
-                    margin: 72px 0 43px;
+                    margin:30px 0 43px;
                     @media ($sm-1679){
-                        margin: 40px 0 35px;
+                        margin: 10px 0 35px;
                     }
                     @media ($sm-1441){
-                        margin: 35px 0 30px;
+                        margin: 5px 0 30px;
                     }
                     @media ($sm-1199){
-                        margin: 30px 0 25px;
+                        margin: 10px 0 25px;
                     }
                     @media ($sm-991){
-                        margin: 25px 0 20px;
+                        margin: 5px 0 20px;
                     }
                     @media ($sm-579){
-                        margin: 15px 0;
+                        margin: 5px 0;
                     }
                     .input-area{
                         display: flex;
@@ -134,6 +193,11 @@
                             position: relative;
                             @media ($sm-1679){
                                 margin-bottom: 20px;
+                            }
+                            &.pwd{
+                                .form-contrl{
+                                    padding-right: 10px;
+                                }
                             }
                             .icon-blk{
                                 padding: 22px 26px;
@@ -244,10 +308,20 @@
                         border-radius: 6px;
                     }
                 }
+            }
                 .btn-wrp{
                     display: flex;
                     align-items: center;
                     justify-content: center;
+                    // @media ($sm-1679){
+                    //     padding: 0 30px;
+                    // }
+                    // @media ($sm-1199){
+                    //     padding: 0 25px;
+                    // }
+                    // @media ($sm-991){
+                    //     padding: 0 20px;
+                    // }
                     .btn{
                         border-radius: 26px;
                         height: 53px;
@@ -389,20 +463,22 @@
                     }
                 }
             }
-        }
         .privacy-wrp{
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
             margin-top: 57px;
+            padding: 0 34px;
             @media ($sm-1679){
                 margin-top: 30px;
+                padding: 0 30px;
             }
             @media ($sm-1199){
                 margin-top: 25px;
+                padding: 0 25px;
             }
             @media ($sm-991){
-                margin-top: 20px;
+                margin-top:20px;
             }
             @media ($sm-479){
                 margin-top: 20px;
@@ -437,11 +513,12 @@
             }
             .inner-container{
                 height: auto;
-                @media ($sm-579){
-                    padding: 0px 20px;
+                @media ($sm-991){
+                    padding: 0;
                 }
                 .content-in-wrp{
                     max-width: 508px;
+                    width: 100%;
                     margin: 0 auto;
                 }
                 .otp-wrp{
