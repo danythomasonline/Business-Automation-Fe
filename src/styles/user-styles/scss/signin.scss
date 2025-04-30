@@ -507,6 +507,9 @@
                 color: $contentColor;
                 font-size: 13px;
                 font-weight: 300;
+                @media ($sm-579){
+                    margin-bottom: 5px;
+                }
             }
         }
         &.otp{
