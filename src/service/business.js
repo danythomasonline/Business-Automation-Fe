@@ -25,3 +25,6 @@ export const getByIdBusiness = (id) =>
 
 export const deleteBusiness = (id) =>
   Gateway.delete(`${serviceEndPoints.business}/${id}`);
+
+export const postPlanOfAction = (params) =>
+  Gateway.post(serviceEndPoints.planOfAction, params);

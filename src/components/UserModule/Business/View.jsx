@@ -9,7 +9,15 @@ const View = () => {
 
   const [isOPenModal, setIsOpenModal] = useState(false);
 
-  const { getByIdBusiness, businessDetail } = businessStore();
+  console.log('isOPenModal', isOPenModal);
+
+  const {
+    getByIdBusiness,
+    businessDetail,
+    postPlanOfAction,
+    PlanOfActionData,
+    isLoadingPlanOfAction,
+  } = businessStore();
 
   console.log('businessDetail', businessDetail);
 
@@ -133,9 +141,18 @@ const View = () => {
           <div className="navigate-blk">
             <button
               className="btn btn-primary generate"
-              onClick={() => setIsOpenModal(true)}
+              onClick={() => {
+                if (businessDetail?.id) {
+                  postPlanOfAction({
+                    id: businessDetail?.id,
+                    url: businessDetail?.domain,
+                    description: businessDetail.description,
+                  });
+                  setIsOpenModal(true);
+                }
+              }}
             >
-              View Startup Guide
+              {isLoadingPlanOfAction ? 'Loading' : 'View Startup Guide'}
               <span className="icon">
                 <img src="/img/build-ai-icon-small.svg" alt="" />
               </span>
@@ -143,9 +160,10 @@ const View = () => {
           </div>
         </div>
       </div>
-      {isOPenModal && (
+      {isOPenModal && PlanOfActionData?.length && (
         <StartUpGuideModal
-          showModal={isOPenModal}
+          PlanOfActionData={PlanOfActionData}
+          showModal={isOPenModal && PlanOfActionData?.length}
           closeModal={() => setIsOpenModal(false)}
         />
       )}
