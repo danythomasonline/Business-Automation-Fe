@@ -54,7 +54,7 @@ const ResetPassword = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
+      <div className="island-wrp reset-pwd">
           <div className="content-in-wrp">
             <div className="title-sec">Reset Password</div>
             </div>

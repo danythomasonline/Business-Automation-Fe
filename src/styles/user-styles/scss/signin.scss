@@ -663,5 +663,17 @@
             }
 
         }
+        &.reset-pwd{
+            .form-wrp {
+                .inner-container {
+                    .form-area{
+                        margin: 40px 0;
+                    }
+                }
+            }
+            .privacy-wrp{
+                margin-top: 20px;
+            }
+        }
     }
 }
