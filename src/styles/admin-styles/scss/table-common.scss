@@ -662,7 +662,7 @@ line-height: 22px;
     }
     .status{
         display: flex;
-        max-width: 190px;
+        min-width: 190px;
         .loan-status-wrp{
             // width: 160px;
             height: 38px;

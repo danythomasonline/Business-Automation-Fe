@@ -233,8 +233,10 @@ body {
     }
 }
 
-.react-tooltip{
-    background-color: #1A8FFF;
+.tooltip-action{
+    &.styles-module_dark__xNqje{
+    background: #1A8FFF;
+    }
 }
 .table-wrapper{
     background-color: #fff;
