@@ -27,7 +27,7 @@ export const Business = () => {
 
   const [pagination, setPagination] = useState({
     page: 1,
-    limit: 100,
+    limit: 6,
     totalCount: 0,
     sortBy: 'created_at',
     sortOrder: 'DESC',
@@ -62,14 +62,6 @@ export const Business = () => {
     setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
   };
 
-  const loadMoreItems = () => {
-    debugger;
-    setPagination((prev) => ({
-      ...prev,
-      page: prev.page + 1,
-    }));
-  };
-
   return (
     <div className="inner-wrp">
       <div className="container custom-container">
@@ -87,137 +79,161 @@ export const Business = () => {
             </button>
           </div>
         </div>
-        <InfiniteScroll
-          dataLength={businessList?.count || 0}
-          next={loadMoreItems}
-          hasMore={businessList?.count > businessList?.rows?.length}
-          loader={<div className="loader">Loading more...</div>}
-          endMessage={
-            businessList?.rows?.length ? (
-              <p style={{ textAlign: 'center' }}>
-                <b>No more businesses to load.</b>
-              </p>
-            ) : null
-          }
-          className="bussiness-blks-wrp"
+        <div
+          className="custom-scroll"
+          id="scrollableDiv"
+          style={{
+            overflowY: 'auto',
+            height: '90vh',
+            maxHeight: '90vh',
+          }}
         >
-          {businessList?.rows?.length > 0 ? (
-            businessList.rows.map((item, idx) => (
-              <div className="blks" key={item.id}>
-                <div className="blk-top">
-                  <img src={item.logo || '/img/no-image-category.png'} alt="" />
-                  <div className="dropdown option-draw">
-                    <button
-                      className="btn btn-transparent"
-                      type="button"
-                      onClick={() => handleDropdownToggle(idx)}
-                    >
-                      <img src="/img/gray-circle-dot.svg" alt="" />
-                    </button>
-                    <ul
-                      className={`dropdown-menu ${
-                        activeDropdown === idx ? 'show' : ''
-                      }`}
-                    >
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => {
-                            navigate(`/business/${item.id}`);
-                            setViewModal(item);
-                          }}
-                        >
-                          <span className="icon">
-                            <img src="/img/eye-circle.svg" alt="" />
-                          </span>
-                          View
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => {
-                            setShowModal(item);
-                            getByIdBusiness(item?.id);
-                          }}
-                        >
-                          <span className="icon">
-                            <img src="/img/edit-drp.svg" alt="" />
-                          </span>
-                          Edit
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => setShowDeleteModal(item)}
-                        >
-                          <span className="icon">
-                            <img src="/img/delete-drp.svg" alt="" />
-                          </span>
-                          Delete
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="blk-cont">
-                  <div className="box-title">{item?.name}</div>
-                  <div className="box-desc">
-                    {item?.description?.length > 100
-                      ? item?.description?.slice(0, 100) + '...'
-                      : item?.description}
-                  </div>
-
-                  <div className="category-list">
-                    <span>Category:</span>
-                    <span className="list-item">{item?.category_name}</span>
-                  </div>
-                  <div className="list-items">
-                    <div className="item-title">Website Progress</div>
-                    <div className="progress-wrp">
-                      <div
-                        className="progress"
-                        role="progressbar"
-                        aria-label="Example with label"
-                        aria-valuenow={item?.progress || 0}
-                        aria-valuemin="0"
-                        aria-valuemax="100"
+          <InfiniteScroll
+            dataLength={businessList?.rows?.length || 0}
+            next={() => {
+              getBusinessList({
+                limit: 6,
+                ...pagination,
+                page:
+                  Math.ceil(
+                    (businessList?.data?.updatedData?.length || 1) / 6
+                  ) + 1,
+              });
+            }}
+            hasMore={businessList?.count > businessList?.rows?.length}
+            loader={<div className="loader">Loading more...</div>}
+            endMessage={
+              businessList?.rows?.length ? (
+                <p style={{ textAlign: 'center' }}>
+                  <b>No more businesses to load.</b>
+                </p>
+              ) : null
+            }
+            className="bussiness-blks-wrp"
+            scrollableTarget="scrollableDiv"
+            // scrollThreshold={0.9}
+          >
+            {businessList?.rows?.length > 0 ? (
+              businessList.rows.map((item, idx) => (
+                <div className="blks" key={item.id}>
+                  <div className="blk-top">
+                    <img
+                      src={item.logo || '/img/no-image-category.png'}
+                      alt=""
+                    />
+                    <div className="dropdown option-draw">
+                      <button
+                        className="btn btn-transparent"
+                        type="button"
+                        onClick={() => handleDropdownToggle(idx)}
                       >
+                        <img src="/img/gray-circle-dot.svg" alt="" />
+                      </button>
+                      <ul
+                        className={`dropdown-menu ${
+                          activeDropdown === idx ? 'show' : ''
+                        }`}
+                      >
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => {
+                              navigate(`/business/${item.id}`);
+                              setViewModal(item);
+                            }}
+                          >
+                            <span className="icon">
+                              <img src="/img/eye-circle.svg" alt="" />
+                            </span>
+                            View
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => {
+                              setShowModal(item);
+                              getByIdBusiness(item?.id);
+                            }}
+                          >
+                            <span className="icon">
+                              <img src="/img/edit-drp.svg" alt="" />
+                            </span>
+                            Edit
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => setShowDeleteModal(item)}
+                          >
+                            <span className="icon">
+                              <img src="/img/delete-drp.svg" alt="" />
+                            </span>
+                            Delete
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="blk-cont">
+                    <div className="box-title">{item?.name}</div>
+                    <div className="box-desc">
+                      {item?.description?.length > 100
+                        ? item?.description?.slice(0, 100) + '...'
+                        : item?.description}
+                    </div>
+
+                    <div className="category-list">
+                      <span>Category:</span>
+                      <span className="list-item">{item?.category_name}</span>
+                    </div>
+                    <div className="list-items">
+                      <div className="item-title">Website Progress</div>
+                      <div className="progress-wrp">
                         <div
-                          className="progress-bar"
-                          style={{ width: `${item?.progress || 0}%` }}
-                        ></div>
+                          className="progress"
+                          role="progressbar"
+                          aria-label="Example with label"
+                          aria-valuenow={item?.progress || 0}
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        >
+                          <div
+                            className="progress-bar"
+                            style={{ width: `${item?.progress || 0}%` }}
+                          ></div>
+                        </div>
+                        <span className="progress-perc">
+                          {item?.progress || 0}%
+                        </span>
                       </div>
-                      <span className="progress-perc">
-                        {item?.progress || 0}%
-                      </span>
                     </div>
-                  </div>
 
-                  {item?.domain && item?.domain !== 'undefined' && (
-                    <div className="box-url">
-                      <a
-                        className="link"
-                        href={item?.domain}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {item?.domain}
-                      </a>
-                    </div>
-                  )}
+                    {item?.domain && item?.domain !== 'undefined' && (
+                      <div className="box-url">
+                        <a
+                          className="link"
+                          href={item?.domain}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item?.domain}
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))
-          ) : (
-            <p>No businesses found.</p>
-          )}
-        </InfiniteScroll>
+              ))
+            ) : (
+              <p>No businesses found.</p>
+            )}
+          </InfiniteScroll>
+        </div>
       </div>
 
       {/* Add/Edit Modal */}
