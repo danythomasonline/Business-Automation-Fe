@@ -32,7 +32,7 @@ const VerifyOtpPage = ({ isLoading = false }) => {
   return (
     <div className="outer-wrp">
       <div className="island-wrp otp">
-        <div className="inner-container">
+        
           <div className="content-in-wrp">
             <div className="title-sec">Verify OTP</div>
             <div className="desc-sec">
@@ -40,8 +40,11 @@ const VerifyOtpPage = ({ isLoading = false }) => {
               <br />
               need help with.
             </div>
-
+            </div>
+            <>
             <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+            <div className="inner-container">
+            <div className="content-in-wrp">
               <div className="otp-wrp">
                 <Controller
                   name="otp"
@@ -68,7 +71,9 @@ const VerifyOtpPage = ({ isLoading = false }) => {
                   <span className="error">{errors.otp.message}</span>
                 )}
               </div>
-
+              </div>
+              </div>
+              <div className="content-in-wrp">
               <div className="btn-wrp">
                 <button
                   type="submit"
@@ -85,9 +90,11 @@ const VerifyOtpPage = ({ isLoading = false }) => {
                   Request again
                 </a>
               </div>
+              </div>
             </form>
-          </div>
-        </div>
+            </>
+
+
       </div>
     </div>
   );
