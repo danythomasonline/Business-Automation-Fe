@@ -166,7 +166,7 @@ const AddEditModal = ({ showModal, closeModal }) => {
   return (
     <CustomModal
       // isLoading={isLoading}
-      className="modal fade add-asset-modal"
+      className="modal fade add-asset-modal common-admin-modal"
       dialgName="modal-dialog modal-dialog-centered create-modal"
       contentClassName="modal-content"
       show={showModal}
