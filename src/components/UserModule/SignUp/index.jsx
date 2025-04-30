@@ -106,8 +106,7 @@ const SignUp = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
-        <div className="inner-container">
+      <div className="island-wrp signup">
           <div className="content-in-wrp">
             <div className="title-sec">Sign up Your Account</div>
             <div className="desc-sec">
@@ -115,8 +114,10 @@ const SignUp = () => {
               molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
               elit sed
             </div>
-
+          </div>  
             <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+            <div className="inner-container">
+             <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
                   {/* First Name */}
@@ -260,8 +261,10 @@ const SignUp = () => {
                   </div>
                 </div>
               </div>
-
+              </div>
+            </div>
               {/* Submit Button */}
+              <div className="content-in-wrp">
               <div className="btn-wrp">
                 <button
                   type="submit"
@@ -271,6 +274,7 @@ const SignUp = () => {
                   {signUpLoading ? <Loader /> : '   Sign up'}
                 </button>
               </div>
+
 
               {/* Footer Links */}
               <div className="acc-blk">
@@ -299,10 +303,8 @@ const SignUp = () => {
                   <img src="./img/soc-4.svg" alt="" />
                 </a>
               </div>
+              </div>
             </form>
-          </div>
-        </div>
-
         <div className="privacy-wrp">
           <NavLink to="http://" className="link privacy">
             Privacy Policy
@@ -311,8 +313,8 @@ const SignUp = () => {
             Copyright@Spericorn2025
           </NavLink>
         </div>
+        </div>
       </div>
-    </div>
   );
 };
 
