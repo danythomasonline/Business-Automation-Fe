@@ -525,6 +525,7 @@
             .inner-container{
                 height: auto;
                 overflow: visible;
+                padding: 0;
                 @media ($sm-991){
                     padding: 0;
                 }
