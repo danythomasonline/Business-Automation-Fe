@@ -451,6 +451,14 @@
       max-width: 629px;
       width: 100%;
       margin: auto; 
+      @media ($sm-767){
+        max-width: 90%;
+      }
+      @media ($sm-579){
+        max-width: unset;
+        width: auto;
+        margin: auto 20px;
+      }
     }
     .profile-img{
       width: 120px;
@@ -458,10 +466,38 @@
       border-radius: 100px;
       margin: 0 auto;
       margin-bottom: 20px;
+      @media ($sm-1679){
+        width: 100px;
+        height: 100px;
+      }
+      @media ($sm-1199){
+        width: 90px;
+        height: 90px;
+      }
+      @media ($sm-767){
+        width: 80px;
+        height: 80px;
+      }
   }
   .popup-title{
     font: normal normal 600 20px/30px Poppins;
     color: $dark;
+    @media ($sm-1679){
+        font-size: 18px;
+        line-height: 26px;
+    }
+    @media ($sm-1441){
+        font-size: 17px;
+        line-height: 25px;
+    }
+    @media ($sm-1199){
+        font-size: 16px;
+        line-height: 24px;
+    }
+    @media ($sm-767){
+        font-size: 14px;
+        line-height: 20px;
+    }
   }
   .popup-sub-title{
   font: normal normal normal 14px/21px Poppins;

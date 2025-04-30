@@ -2,6 +2,9 @@
 
 .profile-sec{
     padding: 0 12px;
+    @media ($sm-991){
+        padding: 0;
+    }
     .profile-details{
         padding-left: 60px;
         width: calc(100% - 60px);
@@ -51,6 +54,7 @@
         letter-spacing: 0.1px;
         padding-top: 26px;
         padding-bottom: 41px;
+        color: #171717;
         @media($sm-1679){
             font-size: 18px;
             line-height: 1.5;
