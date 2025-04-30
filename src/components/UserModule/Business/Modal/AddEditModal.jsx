@@ -139,8 +139,7 @@ export default function AddEditModal({
     if (name === 'descType' && value === 'auto') {
       if (validate('auto')) {
         setSuccess(
-          `Auto-fetching description will be staring once the from get submitted. You will be notified via email once it’s completed.
-`
+          `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
         );
         setFormDataValue((prev) => ({
           ...prev,
