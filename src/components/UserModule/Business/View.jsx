@@ -11,6 +11,8 @@ const View = () => {
 
   const { getByIdBusiness, businessDetail } = businessStore();
 
+  console.log('businessDetail', businessDetail);
+
   useEffect(() => {
     if (id) {
       getByIdBusiness(id);
@@ -49,16 +51,18 @@ const View = () => {
           <div className="split-blk-wrp">
             <div className="split-blks">
               <div className="box-desc">
-                {businessDetail.description || 'No description provided.'}
+                {businessDetail.description.length > 100
+                  ? businessDetail.description.slice(0, 100) + '...'
+                  : businessDetail.description}
               </div>
               <div className="box-url">
                 <a
                   className="link"
-                  href="http://support.google.com/google-ads"
+                  href={businessDetail?.domain}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  "/google-ads" in "http://support.google.com/google-ads"
+                  {businessDetail?.domain}
                 </a>
               </div>
             </div>
