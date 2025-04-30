@@ -38,12 +38,14 @@ const ForgotPassword = () => {
   return (
     <div className="outer-wrp">
       <div className="island-wrp">
-        <div className="inner-container">
+        
           <div className="content-in-wrp">
             <div className="title-sec">Forgot Password</div>
+            <div className="desc-sec">Enter your email address</div>
+            </div>
             <form onSubmit={handleSubmit} className="form-wrp">
-              <div className="desc-sec">Enter your email address</div>
-
+            <div className="inner-container">
+            <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
                   <div className="inp-grp">
@@ -61,7 +63,9 @@ const ForgotPassword = () => {
                   </div>
                 </div>
               </div>
-
+              </div>
+            </div>
+            <div className="content-in-wrp">
               <div className="btn-wrp forgot">
                 <button
                   type="button"
@@ -102,9 +106,9 @@ const ForgotPassword = () => {
                   Back to Login
                 </NavLink>
               </div>
+              </div>
             </form>
-          </div>
-        </div>
+
 
         <div className="privacy-wrp">
           <NavLink to="http://" className="link privacy">
