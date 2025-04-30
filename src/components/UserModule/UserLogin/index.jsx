@@ -52,6 +52,7 @@ const UserLogin = () => {
       const { code } = event.data;
 
       if (code) {
+        console.log(code);
         loginAction({
           token: code,
           sso_type: 'linkedIn',
