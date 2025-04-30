@@ -160,10 +160,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                     {/* Phone Number */}
                     <div className="col-md-6">
                       {renderSkeletonOr(
-                        <div>
-                          <label className="mb-1">
-                            Phone Number <span className="star">*</span>
-                          </label>
+                         <div className="form-floating">
                           <Controller
                             name="phone_number"
                             control={control}
@@ -180,6 +177,9 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                               />
                             )}
                           />
+                                                    <label className="mb-1">
+                            Phone Number <span className="star">*</span>
+                          </label>
                           {errors.phone_number && (
                             <small className="error">
                               {errors.phone_number.message}
