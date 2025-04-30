@@ -25,3 +25,5 @@ export const getByIdBusiness = (id) =>
 
 export const deleteBusiness = (id) =>
   Gateway.delete(`${serviceEndPoints.business}/${id}`);
+export const getLogo = (payload) =>
+  PythonGateway.get(`${serviceEndPoints.ml_business}`, payload);

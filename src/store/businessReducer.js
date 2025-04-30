@@ -24,6 +24,8 @@ const businessStore = create((set, get) => ({
   isLoading: false,
   businessList: [],
   isDeleteLoading: false,
+  getIsLogo: false,
+  logoResponse: {},
 
   getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
@@ -67,6 +69,24 @@ const businessStore = create((set, get) => ({
     } catch (error) {
       set({
         isBusinessDescriptionLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+  getLogo: async (payload) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ getIsLogo: true });
+      const response = await getLogo(payload);
+      set({
+        getIsLogo: false,
+        logoResponse: response?.data,
+      });
+      setSuccess(response?.data?.message || 'Success');
+    } catch (error) {
+      set({
+        getIsLogo: false,
         errorMessage: error?.data?.message || error.message,
       });
       setError(error?.response?.data?.message || 'Something went wrong!');

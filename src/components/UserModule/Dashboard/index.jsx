@@ -18,7 +18,7 @@ const Dashboard = () => {
             </div>
           </div>
           <div className="dash-listing-wrp">
-            <div className="board-title">Crate Website</div>
+            <div className="board-title">Create Website</div>
             <div className="dash-listings">
               <div className="list-items">
                 <div className="item-title">Abstract – Fast food chain</div>
