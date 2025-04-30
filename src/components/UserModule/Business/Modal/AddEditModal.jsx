@@ -302,7 +302,7 @@ export default function AddEditModal({
   };
 
   const renderHeader = () => (
-    <h1 className="modal-title fs-5">
+    <h1 className="modal-title">
       {isEdit ? 'Edit Business' : 'Add Business'}
     </h1>
   );
