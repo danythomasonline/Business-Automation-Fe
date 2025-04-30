@@ -23,6 +23,7 @@ import Page404 from '../Common/Page404';
 import View from '../components/UserModule/Business/View';
 import SignUp from '../components/UserModule/SignUp';
 import VerifyOtp from '../components/UserModule/VerifyOtp';
+import LinkedInPopup from '../components/UserModule/UserLogin/LinkedInPopup';
 
 export const router = createBrowserRouter([
   {
@@ -44,6 +45,10 @@ export const router = createBrowserRouter([
           {
             path: '/login',
             element: <UserLogin />,
+          },
+          {
+            path: '/linkedin-popup',
+            element: <LinkedInPopup />,
           },
           {
             path: '/signup',
