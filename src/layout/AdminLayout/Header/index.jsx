@@ -4,11 +4,13 @@ import loginStore from '../../../store/loginReducer';
 import { Link, useNavigate } from 'react-router-dom';
 import { getItem } from '../../../helpers/localStorage';
 import CommonActionModal from '../../../Common/CommonActionModal';
+import userStore from '../../../store/userReducer';
 
 const Header = () => {
   const Navigate = useNavigate();
   const { logOutAction } = loginStore();
   const authData = JSON.parse(getItem('authData'));
+  const { userDetail } = userStore();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const handleLogout = () => {
@@ -87,7 +89,7 @@ const Header = () => {
                     <div className="usr-img">
                       <img
                         src={
-                          authData?.image ? authData.image : 'img/user-pic.png'
+                          userDetail?.photo ? userDetail.photo : 'img/user-pic.png'
                         }
                         alt="user"
                       />
