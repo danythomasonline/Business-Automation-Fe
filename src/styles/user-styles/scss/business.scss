@@ -230,7 +230,11 @@
             color: $secondaryColor;
             font-size: 13px;
             line-height: 20px;
-            max-width: 630px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+            text-align: justify;
+            // max-width: 630px;
         }
     }
     .navigate-blk{
@@ -289,7 +293,8 @@
                 flex-grow: 1;
             }
             &.generate{
-                width: 199px;
+                // width: 199px;
+                width: auto;
                 justify-content: center;
                 padding: 10px 20px;
                 .icon{
@@ -474,6 +479,9 @@
             }
             .box-title{
                 margin-bottom: 8px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
                 @media ($sm-579){
                     margin-bottom: 5px;
                 }
@@ -481,6 +489,12 @@
             .box-desc{
                 font-size: 13px;
                 font-weight: 300;
+                word-wrap: break-word;
+                word-break: break-word;
+                overflow-y: auto;
+                text-overflow: ellipsis;
+                height: 60px;
+                padding-right: 10px;
                 @media ($sm-579){
                     font-size: 12px;
                 }
