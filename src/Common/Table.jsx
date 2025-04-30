@@ -27,7 +27,6 @@ const CommonTable = ({
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
 
-  console.log('isSortingOrPaginating', isSortingOrPaginating);
 
   useEffect(() => {
     if (!isLoading) {
