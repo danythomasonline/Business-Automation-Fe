@@ -304,7 +304,8 @@ const UserProfile = () => {
                     <form onSubmit={(e) => e.preventDefault()}>
                       <div className="permInputs row">
                         <div className="col-md-12 col-lg-4">
-                          <div className="form-floating desig-inp">
+                          <div className="desig-inp form-group">
+                          <label htmlFor="first_name" className='form-label'>First name</label>
                             {isLoading ? (
                               <Skeleton width="100%" height={50} />
                             ) : (
@@ -317,11 +318,11 @@ const UserProfile = () => {
                                 onChange={handleInputChange}
                               />
                             )}
-                            <label htmlFor="first_name">First name</label>
                           </div>
                         </div>
                         <div className="col-md-12 col-lg-4">
-                          <div className="form-floating desig-inp">
+                          <div className="desig-inp form-group">
+                          <label htmlFor="last_name" className='form-label'>Last name</label>
                             {isLoading ? (
                               <Skeleton width="100%" height={50} />
                             ) : (
@@ -334,11 +335,11 @@ const UserProfile = () => {
                                 onChange={handleInputChange}
                               />
                             )}
-                            <label htmlFor="last_name">Last name</label>
                           </div>
                         </div>
                         <div className="col-md-12 col-lg-4">
-                          <div className="form-floating desig-inp">
+                          <div className="desig-inp form-group">
+                          <label htmlFor="email" className='form-label'>Email ID</label>
                             {isLoading ? (
                               <Skeleton width="100%" height={50} />
                             ) : (
@@ -351,13 +352,13 @@ const UserProfile = () => {
                                 readOnly
                               />
                             )}
-                            <label htmlFor="email">Email ID</label>
                           </div>
                         </div>
                       </div>
                       <div className="permInputs row">
                         <div className="col-md-12 col-lg-4">
-                          <div className="form-floating desig-inp">
+                          <div className="desig-inp form-group">
+                          <label htmlFor="phone_number" className='form-label'>Phone number</label>
                             {isLoading ? (
                               <Skeleton width="100%" height={50} />
                             ) : (
@@ -370,14 +371,13 @@ const UserProfile = () => {
                                 onChange={handleInputChange}
                               />
                             )}
-                            <label htmlFor="phone_number">Phone number</label>
                           </div>
                         </div>
                       </div>
                       <div className="two-btn edit-pro">
                         <button
                           type="button"
-                          className="btn-common close"
+                          className="btn btn-outline"
                           onClick={() => setIsEdit(false)}
                         >
                           Cancel
