@@ -166,16 +166,16 @@ export const Business = () => {
                 </div>
 
                 <div className="blk-cont">
-                  <div className="box-title">{item.name}</div>
+                  <div className="box-title">{item?.name}</div>
                   <div className="box-desc">
-                    {item.description.length > 100
-                      ? item.description.slice(0, 100) + '...'
-                      : item.description}
+                    {item?.description?.length > 100
+                      ? item?.description?.slice(0, 100) + '...'
+                      : item?.description}
                   </div>
 
                   <div className="category-list">
                     <span>Category:</span>
-                    <span className="list-item">{item.category_name}</span>
+                    <span className="list-item">{item?.category_name}</span>
                   </div>
                   <div className="list-items">
                     <div className="item-title">Website Progress</div>
@@ -184,30 +184,30 @@ export const Business = () => {
                         className="progress"
                         role="progressbar"
                         aria-label="Example with label"
-                        aria-valuenow={item.progress || 0}
+                        aria-valuenow={item?.progress || 0}
                         aria-valuemin="0"
                         aria-valuemax="100"
                       >
                         <div
                           className="progress-bar"
-                          style={{ width: `${item.progress || 0}%` }}
+                          style={{ width: `${item?.progress || 0}%` }}
                         ></div>
                       </div>
                       <span className="progress-perc">
-                        {item.progress || 0}%
+                        {item?.progress || 0}%
                       </span>
                     </div>
                   </div>
 
-                  {item.domain && item.domain !== 'undefined' && (
+                  {item?.domain && item?.domain !== 'undefined' && (
                     <div className="box-url">
                       <a
                         className="link"
-                        href={item.domain}
+                        href={item?.domain}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {item.domain}
+                        {item?.domain}
                       </a>
                     </div>
                   )}
