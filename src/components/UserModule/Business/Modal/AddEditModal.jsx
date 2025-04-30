@@ -752,7 +752,7 @@ export default function AddEditModal({
 
   return (
     <CustomModal
-      className="modal fade add-asset-modal bussiness-modal"
+      className="modal fade bussiness-modal"
       dialgName="modal-dialog-scrollable"
       contentClassName="modal-content"
       show={showModal}
