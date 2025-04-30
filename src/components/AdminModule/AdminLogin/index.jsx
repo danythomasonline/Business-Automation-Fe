@@ -59,10 +59,10 @@ const AdminLogin = () => {
               Lorem Ipsum
               <br /> Simply Dummy Text
             </div>
-            <div className="txt-blk">
+            {/* <div className="txt-blk">
               Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
               nonumy eirmod tempor invidunt.
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
