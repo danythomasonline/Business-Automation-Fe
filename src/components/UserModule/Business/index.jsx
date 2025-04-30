@@ -104,9 +104,9 @@ export const Business = () => {
             loader={<div className="loader">Loading more...</div>}
             endMessage={
               businessList?.rows?.length ? (
-                <p style={{ textAlign: 'center' }}>
-                  <b>No more businesses to load.</b>
-                </p>
+                <div className='loadmore'>
+                  <b>No more businesses to load...</b>
+                </div>
               ) : null
             }
             className="bussiness-blks-wrp"

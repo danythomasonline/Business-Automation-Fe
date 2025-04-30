@@ -338,8 +338,15 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    margin-left: -6.5px;
-    margin-right: -6.5px;
+    // margin-left: -6.5px;
+    // margin-right: -6.5px;
+    .loadmore{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        width: 100%;
+    }
     .blks{
         border: 0.81px solid #EDEDED;
         background-color: $white;
