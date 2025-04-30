@@ -49,19 +49,19 @@
                     }
                     .form-wrp{
                     .inner-container{
-                        max-height: calc(100vh - 550px);
-                        @media ($sm-1679){
-                            max-height: calc(100vh - 450px);
-                        }
-                        @media ($sm-1441){
-                            max-height: calc(100vh - 450px);
-                        }
-                        @media ($sm-991){
-                            max-height: calc(100vh - 460px);
-                        }
-                        @media ($sm-579){
-                            max-height: calc(100vh - 450px);
-                        }
+                        // max-height: calc(100vh - 550px);
+                        // @media ($sm-1679){
+                        //     max-height: calc(100vh - 450px);
+                        // }
+                        // @media ($sm-1441){
+                        //     max-height: calc(100vh - 450px);
+                        // }
+                        // @media ($sm-991){
+                        //     max-height: calc(100vh - 460px);
+                        // }
+                        // @media ($sm-579){
+                        //     max-height: calc(100vh - 450px);
+                        // }
                         .form-area{
                             .input-area{
                                 flex-direction: row;
@@ -73,6 +73,9 @@
                                 .inp-grp{
                                     width: calc((100% / 2) - 10px);
                                     @media ($sm-579){
+                                        width: 100%;
+                                    }
+                                    &.full{
                                         width: 100%;
                                     }
                                 }
@@ -147,27 +150,27 @@
                 .inner-container{
                     padding: 0 34px;
                     overflow-y: auto;
-                    max-height: calc(100vh - 250px);
-                    max-height: calc(100vh - 550px);
+                    // max-height: calc(100vh - 250px);
+                    // max-height: calc(100vh - 550px);
                         @media ($sm-1679){
-                            max-height: calc(100vh - 450px);
+                            // max-height: calc(100vh - 450px);
                             padding: 0 30px;
                         }
                         @media ($sm-1441){
-                            max-height: calc(100vh - 450px);
+                            // max-height: calc(100vh - 450px);
                         }
                         @media ($sm-1199){
                             padding: 0 25px;
                         }
                         @media ($sm-991){
-                            max-height: calc(100vh - 460px);
+                            // max-height: calc(100vh - 460px);
                             padding: 0 ;
                         }
                         @media (max-width:850px){
                             padding: 0px;
                         }
                         @media ($sm-579){
-                            max-height: calc(100vh - 450px);
+                            max-height: calc(100vh - 350px);
                         }
                     @media ($sm-767){
                         padding: 0;
@@ -211,12 +214,12 @@
                                 }
                             }
                             .icon-blk{
-                                padding: 22px 26px;
+                                padding: 20px 25px;
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
                                 @media ($sm-1679){
-                                    padding: 15px 20px;
+                                    padding: 10px 15px;
                                 }
                                 @media ($sm-1199){
                                     padding: 15px;
@@ -260,15 +263,16 @@
                                 box-shadow: none;
                                 outline: none;
                                 border-radius: 6px;
+                                font-size: 16px;
                                 @media ($sm-1679){
                                     height: 50px;
                                     font-size: 15px;
                                 }
                                 @media ($sm-1441){
-                                    height: 45px;
+                                    height: 40px;
                                 }
                                 @media ($sm-1199){
-                                    height: 40px;
+                                    height: 38px;
                                     font-size: 14px;
                                 }
                                 @media ($sm-991){
@@ -478,21 +482,21 @@
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            margin-top: 57px;
+            margin-top: 0px;
             padding: 0 34px;
             @media ($sm-1679){
-                margin-top: 30px;
+                // margin-top: 30px;
                 padding: 0 30px;
             }
             @media ($sm-1199){
-                margin-top: 25px;
+                // margin-top: 25px;
                 padding: 0 25px;
             }
             @media ($sm-991){
-                margin-top:20px;
+                // margin-top:20px;
             }
             @media ($sm-479){
-                margin-top: 20px;
+                // margin-top: 20px;
             }
             @media (max-width:360px){
                 flex-direction: column;

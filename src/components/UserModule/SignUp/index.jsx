@@ -192,7 +192,7 @@ const SignUp = () => {
                     )}
                   </div>
                   {/* Email */}
-                  <div className="inp-grp">
+                  <div className="inp-grp full">
                     <div className="icon-blk">
                       <img src="./img/mail-icon.svg" alt="" />
                     </div>
@@ -317,11 +317,11 @@ const SignUp = () => {
               </NavLink>
             </div>
 
-            <div className="or-blk">
+            {/* <div className="or-blk">
               <span className="txt">Or</span>
-            </div>
+            </div> */}
 
-            <div className="sco-wrp">
+            {/* <div className="sco-wrp">
               <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
                 <img src="/img/soc-1.svg" alt="" />
               </NavLink>
@@ -334,7 +334,7 @@ const SignUp = () => {
               <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
                 <img src="./img/soc-4.svg" alt="" />
               </NavLink>
-            </div>
+            </div> */}
           </div>
         </form>
         <div className="privacy-wrp">
