@@ -79,7 +79,7 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
           <div className="modal-body">
             <div className="lead-form">
               <div className="scroll-modal-wrp">
-                <div className="container-fluid">
+  
                   <div className="row">
                     {/* First Name */}
                     <div className="col-md-6">
@@ -189,7 +189,6 @@ const EditModal = ({ closeModal, showModal = false, user = null }) => {
                       )}
                     </div>
                   </div>
-                </div>
               </div>
             </div>
           </div>
