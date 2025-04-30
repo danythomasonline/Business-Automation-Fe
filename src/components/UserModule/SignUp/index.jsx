@@ -169,7 +169,7 @@ const SignUp = () => {
                     )}
                   </div>
                   {/* Password */}
-                  <div className="inp-grp">
+                  <div className="inp-grp pwd">
                     <div className="icon-blk">
                       <img src="./img/pswd-icon.svg" alt="" />
                     </div>
@@ -199,7 +199,7 @@ const SignUp = () => {
                     )}
                   </div>
                   {/* Confirm Password */}
-                  <div className="inp-grp">
+                  <div className="inp-grp pwd">
                     <div className="icon-blk">
                       <img src="./img/pswd-icon.svg" alt="" />
                     </div>
