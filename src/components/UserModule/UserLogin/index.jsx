@@ -109,15 +109,19 @@ const UserLogin = () => {
   return (
     <div className="outer-wrp">
       <div className="island-wrp">
-        <div className="inner-container">
-          <div class="content-in-wrp">
+        
+
+      <div class="content-in-wrp">
             <div className="title-sec">Login to Your Account</div>
             <div className="desc-sec">
               Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
               molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
               elit sed
             </div>
+            </div>
             <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+            <div className="inner-container">
+            <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
                   <div className="inp-grp">
@@ -140,7 +144,7 @@ const UserLogin = () => {
                       <span className="error">{errors?.email?.message}</span>
                     )}
                   </div>
-                  <div className="inp-grp">
+                  <div className="inp-grp pwd">
                     <div className="icon-blk">
                       <img src="/img/mail-icon.svg" alt="" />
                     </div>
@@ -198,6 +202,9 @@ const UserLogin = () => {
                   </div>
                 </div>
               </div>
+              </div>
+              </div>
+              <div className="content-in-wrp">
               <div className="btn-wrp">
                 <button type="submit" className="btn btn-primary">
                   {loginLoading ? (
@@ -261,9 +268,8 @@ const UserLogin = () => {
                   <img src="/img/soc-4.svg" alt="" />
                 </NavLink>
               </div>
+              </div>
             </form>
-          </div>
-        </div>
         <div className="privacy-wrp">
           <a href="http://" className="link privacy">
             Privacy Policy

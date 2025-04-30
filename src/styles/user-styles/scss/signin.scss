@@ -83,6 +83,10 @@
                         }
                     }
                     }
+                    .btn-wrp{
+                        max-width: 508px;
+                        margin: 0 auto;
+                    }
         }
             .content-in-wrp{
                 max-width: 548px;
@@ -139,27 +143,30 @@
                 .inner-container{
                     padding: 0 34px;
                     overflow-y: auto;
-                        max-height: calc(100vh - 250px);
-                    @media ($sm-1679){
-                        max-height: calc(100vh - 180px);
-                        padding: 0 30px;
-                    }
-                    @media ($sm-1441){
-                        max-height: calc(100vh - 180px);
-                    }
-                    @media ($sm-1199){
-                        padding: 0 25px;
-                    }
-                    @media ($sm-991){
-                        padding: 0 ;
-                    }
-                    @media (max-width:850px){
-                        padding: 0px;
-                    }
+                    max-height: calc(100vh - 250px);
+                    max-height: calc(100vh - 550px);
+                        @media ($sm-1679){
+                            max-height: calc(100vh - 450px);
+                            padding: 0 30px;
+                        }
+                        @media ($sm-1441){
+                            max-height: calc(100vh - 450px);
+                        }
+                        @media ($sm-1199){
+                            padding: 0 25px;
+                        }
+                        @media ($sm-991){
+                            max-height: calc(100vh - 460px);
+                            padding: 0 ;
+                        }
+                        @media (max-width:850px){
+                            padding: 0px;
+                        }
+                        @media ($sm-579){
+                            max-height: calc(100vh - 450px);
+                        }
                     @media ($sm-767){
                         padding: 0;
-                        padding-right: 10px;
-                        padding-left: 10px;
                     }
                 .form-area{
                     display: flex;
