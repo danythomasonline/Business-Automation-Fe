@@ -7,12 +7,12 @@ const Dashboard = () => {
   const { userDetail } = userStore();
 
   const dashboardConfig = {
-    users_count: { label: 'No. Of Users', icon: 'img/user-dash.svg' },
-    website_count: { label: 'No. of Websites', icon: 'img/web-dash.svg' },
-    category_count: { label: 'No. Of Category', icon: 'img/category-dash.svg' },
+    users_count: { label: 'No. Of Users', icon: 'img/clients.svg' },
+    website_count: { label: 'No. of Websites', icon: 'img/websites.svg' },
+    category_count: { label: 'No. Of Category', icon: 'img/category.svg' },
     subCategory_count: {
       label: 'No. Of Sub Category',
-      icon: 'img/sub-category-dash.svg',
+      icon: 'img/sub_category.svg',
     },
   };
 

@@ -19,7 +19,7 @@ const UserLogin = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const isFacebookSdkLoaded = useFacebookSDK('2417231271989235');
+  const isFacebookSdkLoaded = useFacebookSDK('2747498202099063');
   const facebookLogin = useFacebookLogin();
   const [passwordVisible, setPasswordVisible] = useState(false);
 
@@ -95,7 +95,7 @@ const UserLogin = () => {
   });
 
   const loginWithInstagram = () => {
-    const authUrl = `https://api.instagram.com/oauth/authorize?client_id=2417231271989235&redirect_uri=http://localhost:5000&scope=user_profile,user_media&response_type=code`;
+    const authUrl = `https://api.instagram.com/oauth/authorize?client_id=2747498202099063&redirect_uri=http://localhost:5000&scope=user_profile,user_media&response_type=code`;
 
     const width = 600,
       height = 700;

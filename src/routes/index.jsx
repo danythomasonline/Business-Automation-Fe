@@ -63,7 +63,7 @@ export const router = createBrowserRouter([
             element: <ResetPassword />,
           },
           {
-            path: '/verify-otp',
+            path: '/otp-verification/:id',
             element: <VerifyOtp />,
           },
         ],

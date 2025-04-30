@@ -7,6 +7,7 @@ import {
   patchUser,
   ResetPassword,
   signUpUser,
+  VerifyOtp,
 } from '../service/user.js';
 import toastStore from './toastReducer';
 
@@ -23,6 +24,7 @@ const userStore = create((set, get) => ({
   resetLoading: false,
   signUpLoading: false,
   fgtLoading: false,
+  verifyLoading: false,
 
   signUp: async (data, cb) => {
     const { setSuccess, setError } = toastStore.getState();
@@ -157,6 +159,20 @@ const userStore = create((set, get) => ({
       cb && cb();
     } catch (error) {
       set({ resetLoading: false });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+
+  VerifyOtp: async ({ token, otp }, cb) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ verifyLoading: true });
+      const response = await VerifyOtp(token, otp);
+      set({ verifyLoading: false, exitModal: true });
+      setSuccess(response?.data?.message);
+      cb && cb();
+    } catch (error) {
+      set({ verifyLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
     }
   },
