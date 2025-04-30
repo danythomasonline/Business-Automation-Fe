@@ -10,6 +10,7 @@ const serviceEndPoints = {
   ml_business: '/buisness-profile/generate-content/',
   business: '/business-management',
   reset: '/auth/verify-link',
+  contact: '/contact',
   planOfAction: '/plan-of-action',
 };
 
