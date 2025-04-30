@@ -15,12 +15,12 @@
         flex-direction: column;
         background-color: $white;
         border-radius: 26px;
-        padding: 66px 0 33px;
+        padding: 50px 0 33px;
         @media ($sm-1679){
-            padding: 50px 0 30px;
+            padding: 40px 0 30px;
         }
         @media ($sm-1441){
-            padding: 40px 0 25px;
+            padding: 35px 0 25px;
         }
         @media ($sm-1199){
             padding: 30px 0;
@@ -33,13 +33,15 @@
         }
         @media ($sm-579){
             max-width: 90%;
-            padding: 20px;
         }
         &.signup{
                 .content-in-wrp{
                     max-width: 800px;
                     margin: 0 auto;
                     width: 100%;
+                    @media ($sm-991){
+                        padding: 0 20px;
+                    }
                 }
                     .desc-sec{
                         max-width: 500px;
@@ -48,6 +50,15 @@
                     .form-wrp{
                     .inner-container{
                         max-height: calc(100vh - 550px);
+                        @media ($sm-1679){
+                            max-height: calc(100vh - 450px);
+                        }
+                        @media ($sm-1441){
+                            max-height: calc(100vh - 450px);
+                        }
+                        @media ($sm-991){
+                            max-height: calc(100vh - 460px);
+                        }
                         @media ($sm-579){
                             max-height: calc(100vh - 450px);
                         }
@@ -140,7 +151,10 @@
                         padding: 0 25px;
                     }
                     @media ($sm-991){
-                        padding: 0 20px;
+                        padding: 0 ;
+                    }
+                    @media (max-width:850px){
+                        padding: 0px;
                     }
                     @media ($sm-767){
                         padding: 0;
@@ -150,7 +164,7 @@
                 .form-area{
                     display: flex;
                     flex-direction: column;
-                    margin:50px 0 43px;
+                    margin:30px 0 43px;
                     @media ($sm-1679){
                         margin: 10px 0 35px;
                     }
@@ -179,6 +193,11 @@
                             position: relative;
                             @media ($sm-1679){
                                 margin-bottom: 20px;
+                            }
+                            &.pwd{
+                                .form-contrl{
+                                    padding-right: 10px;
+                                }
                             }
                             .icon-blk{
                                 padding: 22px 26px;
@@ -294,15 +313,15 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    @media ($sm-1679){
-                        padding: 0 30px;
-                    }
-                    @media ($sm-1199){
-                        padding: 0 25px;
-                    }
-                    @media ($sm-991){
-                        padding: 0 20px;
-                    }
+                    // @media ($sm-1679){
+                    //     padding: 0 30px;
+                    // }
+                    // @media ($sm-1199){
+                    //     padding: 0 25px;
+                    // }
+                    // @media ($sm-991){
+                    //     padding: 0 20px;
+                    // }
                     .btn{
                         border-radius: 26px;
                         height: 53px;
@@ -494,8 +513,8 @@
             }
             .inner-container{
                 height: auto;
-                @media ($sm-579){
-                    padding: 0px 20px;
+                @media ($sm-991){
+                    padding: 0;
                 }
                 .content-in-wrp{
                     max-width: 508px;
