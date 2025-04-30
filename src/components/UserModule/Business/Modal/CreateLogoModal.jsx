@@ -6,12 +6,10 @@ const CreateLogoModal = ({ showModal, close, data }) => {
   const [promptText, setPromptText] = useState('');
   const { getLogo, logoResponse, getIsLogo } = businessStore();
   const renderHeader = () => (
-    <div class="modal-header">
       <h1 class="modal-title">Generate Logo</h1>
-    </div>
   );
   const renderFooter = () => (
-    <div class="modal-footer">
+    <>
       <button
         class="btn btn-primary generate"
         onClick={() => getLogo({ promptText, ...data })}
@@ -34,7 +32,7 @@ const CreateLogoModal = ({ showModal, close, data }) => {
           <img src="./img/build-ai-icon-small.svg" alt="" />
         </span>
       </button>
-    </div>
+      </>
   );
   const renderBody = () => (
     <div>
