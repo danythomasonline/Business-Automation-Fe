@@ -18,6 +18,7 @@ import {
   AccordionItem,
 } from 'react-bootstrap';
 import { NavLink } from 'react-router-dom';
+import { Contactus } from './contactUs';
 
 const LandingPage = () => {
   const containerRef = useRef(null);
@@ -452,7 +453,7 @@ const LandingPage = () => {
           </div>
         </section>
 
-        <section className="contact-wrap">
+        {/* <section className="contact-wrap">
           <div className="contact-position-wrap">
             <div className="container custom-container">
               <div className="row">
@@ -531,7 +532,8 @@ const LandingPage = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
+        <Contactus />
 
         <section className="footer-wrap">
           <div className="contact-position-wrap">
@@ -573,7 +575,12 @@ const LandingPage = () => {
                         <a href="">Terms & Conditions </a>
                       </li>
                       <li>
-                        <a href="">Privacy</a>
+                        <a
+                          href="https://spericorn.com/privacy-policy.html"
+                          target="_blank"
+                        >
+                          Privacy
+                        </a>
                       </li>
                     </ul>
                   </div>
@@ -581,17 +588,26 @@ const LandingPage = () => {
                 <div className="col-lg-2 col-md-4">
                   <ul className="social-list">
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.facebook.com/spericorntechnology/"
+                        target="_blank"
+                      >
                         <img src="img/fb.svg" alt="" />
                       </a>
                     </li>
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.instagram.com/spericorntechnology/"
+                        target="_blank"
+                      >
                         <img src="img/insta.svg" alt="" />
                       </a>
                     </li>
                     <li>
-                      <a href="">
+                      <a
+                        href="https://www.twitter.com/spericorn/"
+                        target="_blank"
+                      >
                         <img src="img/tw.svg" alt="" />
                       </a>
                     </li>
