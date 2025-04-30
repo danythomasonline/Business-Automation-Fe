@@ -52,7 +52,7 @@ const Header = () => {
           </NavLink>
 
           <button
-            className="navbar-toggler collapsed"
+            className={`navbar-toggler ${!isExpanded ? 'collapsed' : ''} `}
             type="button"
             onClick={handleHamperClick}
             aria-label="Toggle navigation"
