@@ -5,6 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import userStore from '../../../store/userReducer';
+import Loader from '../../../Common/Loader';
 
 // Validation schema
 const schema = yup.object().shape({
@@ -31,7 +32,6 @@ const VerifyOtpPage = () => {
   const navigate = useNavigate();
   const onSubmit = (data) => {
     VerifyOtp({ token: params?.id, otp: data?.otp }, () => navigate('/login'));
-    // Your OTP verification logic here
   };
 
   return (
@@ -122,7 +122,7 @@ const VerifyOtpPage = () => {
                   className="btn btn-primary"
                   disabled={verifyLoading}
                 >
-                  {verifyLoading ? 'Verifying...' : 'Verify'}
+                  {verifyLoading ? <Loader /> : 'Verify'}
                 </button>
               </div>
 
