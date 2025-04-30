@@ -148,11 +148,11 @@ const SignUp = () => {
       <div className="island-wrp signup">
         <div className="content-in-wrp">
           <div className="title-sec">Sign up Your Account</div>
-          <div className="desc-sec">
+          {/* <div className="desc-sec">
             Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
             molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
             elit sed
-          </div>
+          </div> */}
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
           <div className="inner-container">
