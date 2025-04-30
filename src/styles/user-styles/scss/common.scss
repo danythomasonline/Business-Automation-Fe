@@ -19,6 +19,43 @@ body{
     font-size: 13px;
     font-weight: 300;
 }
+
+.back-btn {
+    border-radius: 20px;
+    height: 40px;
+    width: 140px;
+    flex-grow: 0;
+    margin-bottom: 20px;
+    margin-left: auto;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+    border: 1px solid transparent; // transparent border needed for the gradient
+    border-radius: 20px;
+    padding: 0.5rem 1rem; // adjust as needed
+    color: $titleColor; // optional text color
+    text-decoration: none;
+    &:hover{
+        background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+        color: $white;
+    }
+    @media ($sm-1679) {
+        height: 38px;
+        font-size: 15px;
+    }
+    @media ($sm-1441) {
+        font-size: 14px;
+        height: 36px;
+    }
+    @media ($sm-479){
+        width: 100%;
+    }
+}
+
 .btn-primary{
     background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
     color: $white;

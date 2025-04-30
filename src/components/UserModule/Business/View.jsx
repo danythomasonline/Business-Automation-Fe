@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import businessStore from '../../../../store/businessReducer';
-import { useParams } from 'react-router-dom';
+import businessStore from '../../../store/businessReducer';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const View = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+
   const { getByIdBusiness, businessDetail } = businessStore();
 
   useEffect(() => {
@@ -25,6 +27,13 @@ const View = () => {
           <div className="title-sec common-title">Business</div>
         </div>
         <div className="create-web-wrp">
+          <button
+            type="button"
+            className="back-btn"
+            onClick={() => navigate('/business')}
+          >
+            Back
+          </button>
           <div className="brand-logo">
             <img src="/img/chefset-new.png" alt="" />
           </div>

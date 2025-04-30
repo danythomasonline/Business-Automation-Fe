@@ -3,7 +3,7 @@ import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
-import ViewModal from './Modal/View.jsx';
+import View from '../Business/View.jsx';
 import { useNavigate } from 'react-router-dom';
 
 export const Business = () => {
@@ -45,6 +45,7 @@ export const Business = () => {
     pagination?.sortOrder,
     searchQuery,
   ]);
+
   useEffect(() => {
     if (exitModal) {
       setShowDeleteModal(false);
@@ -54,6 +55,7 @@ export const Business = () => {
   const handleDelete = () => {
     deleteBusiness(showDeleteModal?.id);
   };
+
   return (
     <div className="inner-wrp">
       <div className="container custom-container">
@@ -104,7 +106,7 @@ export const Business = () => {
                           }}
                         >
                           <span className="icon">
-                            <img src="/img/edit-drp.svg" alt="" />
+                            <img src="/img/eye-circle.svg" alt="" />
                           </span>
                           View
                         </a>
@@ -215,10 +217,7 @@ export const Business = () => {
         />
       )}
       {viewModal && (
-        <ViewModal
-          showModal={viewModal}
-          closeModal={() => setViewModal(false)}
-        />
+        <View showModal={viewModal} closeModal={() => setViewModal(false)} />
       )}
     </div>
   );

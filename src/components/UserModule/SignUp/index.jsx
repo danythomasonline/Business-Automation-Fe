@@ -5,6 +5,8 @@ import * as yup from 'yup';
 import userStore from '../../../store/userReducer';
 import { NavLink, useNavigate } from 'react-router-dom';
 import Loader from '../../../Common/Loader';
+import { useGoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
 
 const schema = yup.object().shape({
   firstName: yup.string().trim().required('First Name is required'),
@@ -77,6 +79,30 @@ const SignUp = () => {
 
     signUp(apiData, () => navigate('/login'));
   };
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: async (response) => {
+      try {
+        const { access_token } = response;
+        const data = await axios.get(
+          'https://www.googleapis.com/oauth2/v3/userinfo',
+          {
+            headers: {
+              Authorization: `Bearer ${access_token}`,
+            },
+          }
+        );
+
+        if (data) {
+          signUp({ token: access_token, sso_type: 'google' }, () =>
+            navigate('/login')
+          );
+        }
+      } catch (error) {
+        console.log(error);
+        setError('Something went wrong. Please contact support.');
+      }
+    },
+  });
 
   return (
     <div className="outer-wrp">
@@ -260,9 +286,9 @@ const SignUp = () => {
               </div>
 
               <div className="sco-wrp">
-                <a href="#" className="soc-link">
-                  <img src="./img/soc-1.svg" alt="" />
-                </a>
+                <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
+                  <img src="/img/soc-1.svg" alt="" />
+                </NavLink>
                 <a href="#" className="soc-link">
                   <img src="./img/soc-2.svg" alt="" />
                 </a>
