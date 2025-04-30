@@ -37,7 +37,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
+      <div className="island-wrp forget-pwd">
         
           <div className="content-in-wrp">
             <div className="title-sec">Forgot Password</div>

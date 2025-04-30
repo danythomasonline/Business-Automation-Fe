@@ -623,29 +623,45 @@
             }
         }
         &.forget-pwd{
-            .backtologin{
-                font: normal normal normal 16px/25px Poppins;
-                letter-spacing: 0px;
-                color: $primaryColor;
-                text-decoration:underline;
-                text-transform: capitalize;
-                display: block;
-                text-align: center;
-                margin-top: 50px;
-                @media ($sm-1679){
-                    margin-top: 40px;
+            .back-link-wrp{
+                display: flex;
+                justify-content: flex-start;
+                @media ($sm-579){
+                    justify-content: center;
                 }
-                @media ($sm-1481){
-                    margin-top: 35px;
-                }
-                @media ($sm-1441){
-                    margin-top: 30px;
-                }
-                span{
-                    margin-right: 17px;
-                    display: inline-block;
+                .backtologin{
+                    font-size: 16px;
+                    letter-spacing: 0px;
+                    color: $primaryColor;
+                    text-decoration:underline;
+                    text-transform: capitalize;
+                    display: block;
+                    text-align: center;
+                    margin: 30px 0;
+                    text-decoration: none;
+                    @media ($sm-1679){
+                        margin: 25px 0;
+                        font-size: 15px;
+                    }
+                    @media ($sm-1441){
+                        margin: 20px 0;
+                        font-size: 14px;
+                    }
+                    @media ($sm-1199){
+                        margin: 15px 0;
+                    }
+                    span{
+                        margin-right: 10px;
+                        display: inline-block;
+                        svg{
+                            @media ($sm-579){
+                                width: 12px;
+                            }
+                        }
+                    }
                 }
             }
+
         }
     }
 }
