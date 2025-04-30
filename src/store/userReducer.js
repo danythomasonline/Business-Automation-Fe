@@ -34,7 +34,7 @@ const userStore = create((set, get) => ({
       cb && cb();
     } catch (error) {
       set({ signUpLoading: false });
-      setError(error?.response?.data?.message || 'Something went wrong!');
+      setError(error?.response?.data?.message ||error?.data?.message|| 'Something went wrong!');
     }
   },
 

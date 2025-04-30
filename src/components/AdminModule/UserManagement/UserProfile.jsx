@@ -15,7 +15,6 @@ const UserProfile = () => {
     phone_number: '',
     photo: null,
   });
-  console.log('exitModal', exitModal);
   useEffect(() => {
     if (exitModal) setIsEdit(false);
   }, [exitModal]);
