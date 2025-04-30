@@ -72,10 +72,10 @@ const AdminLogin = () => {
             <img className="form-logo" src="/img/logo-dark.svg" alt="logo" />
           </div>
           <div className="form-title">Login</div>
-          <div className="loginDesc">
+          {/* <div className="loginDesc">
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
             nonumy eirmod tempor invidunt.
-          </div>
+          </div> */}
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="inp-wrp">
               <span className="inp_ico">
