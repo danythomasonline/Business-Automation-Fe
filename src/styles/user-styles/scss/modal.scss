@@ -135,7 +135,11 @@
                             @media ($sm-1199){
                                 height: 40px;
                             }
+                            &.txt-desc{
+                                height: 100px;
+                            }
                         }
+
                         .fetch-data-wrp{
                             .inner-radio-wrp{
                                 display: flex;
@@ -278,6 +282,62 @@
                             @media ($lg-992){
                             padding-left: 6.5px;
                             padding-right: 6.5px;
+                            }
+                        }
+                        .uploader {
+                            border: 2px dashed #00aaff;
+                            width: 100%;
+                            border-radius: 8px;
+                            padding: 35px 20px;
+                            text-align: center;
+                            cursor: pointer;
+                            margin: auto;
+                            transition: background-color 0.2s ease;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            .fileinp{
+                                display: none;
+                            }
+                            .upload-icon {
+                              margin-bottom: 23px;
+                              @media ($sm-1679) {
+                                margin-bottom: 20px;
+                              }
+                              @media ($sm-1199) {
+                                margin-bottom: 15px;
+                              }
+                              @media ($sm-579) {
+                                margin-bottom: 10px;
+                              }
+                              img {
+                                max-width: 40px;
+                              }
+                            }
+                            .title-txt {
+                              color: #000000;
+                              font-weight: 500;
+                              font-size: 16px;
+                              margin: 0 0 6px;
+                              @media ($sm-1679) {
+                                font-size: 15px;
+                              }
+                              @media ($sm-1199) {
+                                font-size: 14px;
+                              }
+                              @media ($sm-579) {
+                                font-size: 13px;
+                              }
+                            }
+                            .subtext {
+                              font-size: 13px;
+                              color: $contentColor;
+                              font-weight: 300;
+                              margin-bottom: 0px;
+                              @media ($sm-579) {
+                                font-size: 12px;
+                              }
                             }
                         }
                         .upload-wrp {
