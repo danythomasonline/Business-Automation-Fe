@@ -58,7 +58,7 @@ const UserProfile = () => {
   };
   return (
     <div class="page-body">
-      <div class="container-fluid">
+      <div class="container custom-container">
         <div class="row ">
           <div className="profile-sec">
             <div className="top-head">My Profile</div>

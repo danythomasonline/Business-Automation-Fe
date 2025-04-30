@@ -109,20 +109,20 @@ const UserLogin = () => {
   return (
     <div className="outer-wrp">
       <div className="island-wrp">
-        
+        <div class="content-in-wrp">
+          <div className="title-sec">Login to Your Account</div>
+          <div className="desc-sec">
+            Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
+            molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
+            elit sed
+          </div>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
 
-      <div class="content-in-wrp">
-            <div className="title-sec">Login to Your Account</div>
-            <div className="desc-sec">
-              Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
-              molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
-              elit sed
-            </div>
-            </div>
-            <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
-            <div className="inner-container">
+          <div className="inner-container">
             <div className="content-in-wrp">
               <div className="form-area">
+
                 <div className="input-area">
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -201,75 +201,76 @@ const UserLogin = () => {
                     </Link>
                   </div>
                 </div>
-              </div>
-              </div>
-              </div>
-              <div className="content-in-wrp">
-              <div className="btn-wrp">
-                <button type="submit" className="btn btn-primary">
-                  {loginLoading ? (
-                    <>
-                      <style>
-                        {`@keyframes spin { to { transform: rotate(360deg); } }`}
-                      </style>
-                      <div
-                        style={{
-                          width: '20px',
-                          height: '20px',
-                          border: '2px solid #ccc',
-                          borderTop: '2px solid #333',
-                          borderRadius: '50%',
-                          animation: 'spin 1s linear infinite',
-                        }}
-                      />
-                    </>
-                  ) : (
-                    'Login'
-                  )}
-                </button>
-              </div>
-              <div className="acc-blk">
-                Don’t have an account?{' '}
-                <NavLink className="link" to="/signup">
-                  {' '}
-                  Sign up
-                </NavLink>
-              </div>
-              <div className="or-blk">
-                <span className="txt">Or</span>
-              </div>
-              <div className="sco-wrp">
-                <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
-                  <img src="/img/soc-1.svg" alt="" />
-                </NavLink>
-                <NavLink
-                  to=""
-                  className="soc-link"
-                  onClick={() => {
-                    if (isFacebookSdkLoaded) facebookLogin();
-                  }}
-                  disabled={!isFacebookSdkLoaded}
-                >
-                  <img src="/img/soc-2.svg" alt="" />
-                </NavLink>
 
-                <NavLink
-                  to=""
-                  className="soc-link"
-                  onClick={() => {
-                    if (isFacebookSdkLoaded) loginWithInstagram();
-                  }}
-                  disabled={!isFacebookSdkLoaded}
-                >
-                  <img src="/img/soc-3.svg" alt="" />
-                </NavLink>
+              </div>
+            </div>
+          </div>
+          <div className="content-in-wrp">
+            <div className="btn-wrp">
+              <button type="submit" className="btn btn-primary">
+                {loginLoading ? (
+                  <>
+                    <style>
+                      {`@keyframes spin { to { transform: rotate(360deg); } }`}
+                    </style>
+                    <div
+                      style={{
+                        width: '20px',
+                        height: '20px',
+                        border: '2px solid #ccc',
+                        borderTop: '2px solid #333',
+                        borderRadius: '50%',
+                        animation: 'spin 1s linear infinite',
+                      }}
+                    />
+                  </>
+                ) : (
+                  'Login'
+                )}
+              </button>
+            </div>
+            <div className="acc-blk">
+              Don’t have an account?{' '}
+              <NavLink className="link" to="/signup">
+                {' '}
+                Sign up
+              </NavLink>
+            </div>
+            <div className="or-blk">
+              <span className="txt">Or</span>
+            </div>
+            <div className="sco-wrp">
+              <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
+                <img src="/img/soc-1.svg" alt="" />
+              </NavLink>
+              <NavLink
+                to=""
+                className="soc-link"
+                onClick={() => {
+                  if (isFacebookSdkLoaded) facebookLogin();
+                }}
+                disabled={!isFacebookSdkLoaded}
+              >
+                <img src="/img/soc-2.svg" alt="" />
+              </NavLink>
 
-                <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
-                  <img src="/img/soc-4.svg" alt="" />
-                </NavLink>
-              </div>
-              </div>
-            </form>
+              <NavLink
+                to=""
+                className="soc-link"
+                onClick={() => {
+                  if (isFacebookSdkLoaded) loginWithInstagram();
+                }}
+                disabled={!isFacebookSdkLoaded}
+              >
+                <img src="/img/soc-3.svg" alt="" />
+              </NavLink>
+
+              <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
+                <img src="/img/soc-4.svg" alt="" />
+              </NavLink>
+            </div>
+          </div>
+        </form>
         <div className="privacy-wrp">
           <a href="http://" className="link privacy">
             Privacy Policy
