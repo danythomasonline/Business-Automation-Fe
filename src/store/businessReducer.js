@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
@@ -28,8 +29,25 @@ const businessStore = create((set, get) => ({
     const { setError } = toastStore.getState();
     try {
       set({ isLoading: true });
+
+      // Fetch the business list data
       const response = await getBusinessList({ params });
-      set({ businessList: response.data?.data, isLoading: false });
+
+      console.log('API Response:', response?.data?.data?.total); // Log the API response
+
+      set((state) => ({
+        businessList: {
+          count: response?.data?.data?.total,
+          rows:
+            params.page === 1
+              ? response?.data?.data?.rows // Replace on first page
+              : [
+                  ...(state.businessList?.rows || []),
+                  ...response?.data?.data?.rows,
+                ], // Append on subsequent pages
+        },
+        isLoading: false,
+      }));
     } catch (error) {
       set({ isLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');

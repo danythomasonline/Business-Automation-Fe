@@ -8,6 +8,8 @@ function CustomSelect({
   value,
   onChange,
   disabled,
+  position = 'auto',
+
   ...rest
 }) {
   const { isMulti } = { ...rest };
@@ -22,6 +24,8 @@ function CustomSelect({
       value={value}
       isDisabled={disabled}
       onChange={onChange}
+      menuPlacement={position}
+      menuPortalTarget={document.body}
       classNamePrefix="react-select"
       className={classNames.join(' ')}
       options={options}

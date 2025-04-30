@@ -9,6 +9,8 @@ const AddEditModal = ({ showModal, closeModal }) => {
     categoryId: '',
   });
 
+  const [errors, setErrors] = useState({});
+
   const { getAllCategory, isLoading, categoryData } = CommonStore();
   const { patchSubCategory, postSubCategory } = subCategoryStore();
 
@@ -25,13 +27,46 @@ const AddEditModal = ({ showModal, closeModal }) => {
     }
   }, [showModal]);
 
+  const validateForm = (fieldValues = formData) => {
+    const errors = {};
+    const nameRegex = /^[a-zA-Z0-9\s]+$/;
+
+    if (!fieldValues.name?.trim()) {
+      errors.name = 'Name is required.';
+    } else if (!nameRegex.test(fieldValues.name)) {
+      errors.name = 'Name must not contain special characters.';
+    }
+
+    if (!fieldValues.categoryId) {
+      errors.categoryId = 'Category is required.';
+    }
+
+    return errors;
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const updatedFormData = { ...formData, [name]: value };
+
+    setFormData(updatedFormData);
+
+    // Clear error for the field being updated
+    const fieldErrors = validateForm(updatedFormData);
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [name]: fieldErrors[name] || '',
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const newErrors = validateForm();
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
 
     try {
       if (showModal?.type === 'EDIT') {
@@ -69,13 +104,15 @@ const AddEditModal = ({ showModal, closeModal }) => {
               <div className="form-floating desig-inp">
                 <input
                   type="text"
-                  className="form-control"
+                  className={`form-control ${
+                    errors.name ? 'error-border' : ''
+                  }`}
                   id="floatingName"
                   name="name"
                   placeholder="Name"
                   value={formData.name}
                   onChange={handleChange}
-                  required
+                  // required
                 />
                 <label for="floatingInput">
                   Name <span className="star">*</span>
@@ -83,11 +120,13 @@ const AddEditModal = ({ showModal, closeModal }) => {
               </div>
               <div className="form-floating desig-inp">
                 <select
-                  className="form-select form-control"
+                  className={`form-select form-control  ${
+                    errors.categoryId ? 'error-border' : ''
+                  }`}
                   name="categoryId"
                   value={formData.categoryId}
                   onChange={handleChange}
-                  required
+                  // required
                 >
                   <option value="" disabled>
                     Select Category
@@ -98,7 +137,7 @@ const AddEditModal = ({ showModal, closeModal }) => {
                     </option>
                   ))}
                 </select>
-                <label for="floatingInput">Category status </label>
+                <label for="floatingInput">Category </label>
               </div>
             </div>
           </div>
