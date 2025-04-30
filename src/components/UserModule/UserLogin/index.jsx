@@ -111,11 +111,11 @@ const UserLogin = () => {
       <div className="island-wrp">
         <div class="content-in-wrp">
           <div className="title-sec">Login to Your Account</div>
-          <div className="desc-sec">
+          {/* <div className="desc-sec">
             Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
             molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
             elit sed
-          </div>
+          </div> */}
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
 
@@ -272,10 +272,10 @@ const UserLogin = () => {
           </div>
         </form>
         <div className="privacy-wrp">
-          <a href="http://" className="link privacy">
+          <a href="https://www.spericorn.com/privacy-policy.html" className="link privacy" target='_blank'>
             Privacy Policy
           </a>
-          <a href="http://" className="link privacy">
+          <a href="https://spericorn.com/" className="link privacy" target='_blank'>
             Copyright@Spericorn2025
           </a>
         </div>
