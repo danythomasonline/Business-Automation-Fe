@@ -19,7 +19,7 @@ const UserLogin = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const isFacebookSdkLoaded = useFacebookSDK('1018566980376461');
+  const isFacebookSdkLoaded = useFacebookSDK('2417231271989235');
   const facebookLogin = useFacebookLogin();
   const [passwordVisible, setPasswordVisible] = useState(false);
 
@@ -29,9 +29,12 @@ const UserLogin = () => {
 
   const loginWithLinkedIn = () => {
     const clientId = import.meta.env.VITE_APP_CLIENT_ID;
-    const redirectUri = 'https://www.google.com'; // this needs to exist
+    const redirectUri = 'http://localhost:5173/linkedin-popup'; // this needs to exist
+    const scope = encodeURIComponent('openid profile email');
 
-    const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=r_liteprofile&state=123456&redirect_uri=${redirectUri}`;
+    const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=${scope}&state=123456&redirect_uri=${encodeURIComponent(
+      redirectUri
+    )}`;
 
     const width = 600,
       height = 600;
@@ -46,12 +49,15 @@ const UserLogin = () => {
 
     const handleMessage = (event) => {
       if (event.origin !== window.location.origin) return;
-      const { code, error } = event.data;
+      const { code } = event.data;
 
       if (code) {
-        console.log(code);
+        loginAction({
+          token: code,
+          sso_type: 'linkedIn',
+        });
       } else {
-        console.log(error);
+        setError('Something went wrong. Please contact support');
       }
 
       window.removeEventListener('message', handleMessage);
@@ -89,7 +95,7 @@ const UserLogin = () => {
   });
 
   const loginWithInstagram = () => {
-    const authUrl = `https://api.instagram.com/oauth/authorize?client_id=1018566980376461&redirect_uri=http://localhost:5000&scope=user_profile,user_media&response_type=code`;
+    const authUrl = `https://api.instagram.com/oauth/authorize?client_id=2417231271989235&redirect_uri=http://localhost:5000&scope=user_profile,user_media&response_type=code`;
 
     const width = 600,
       height = 700;
@@ -118,11 +124,9 @@ const UserLogin = () => {
           </div>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
-
           <div className="inner-container">
             <div className="content-in-wrp">
               <div className="form-area">
-
                 <div className="input-area">
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -201,7 +205,6 @@ const UserLogin = () => {
                     </Link>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>

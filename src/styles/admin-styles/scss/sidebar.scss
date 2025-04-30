@@ -6,6 +6,7 @@
     width: 100%;
     transition: all ease-in-out 0.1s;
     position: fixed;
+    z-index: 99;
     @media($sm-1481){
         max-width: 280px;
     } 

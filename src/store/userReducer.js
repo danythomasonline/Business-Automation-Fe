@@ -29,12 +29,30 @@ const userStore = create((set, get) => ({
     try {
       set({ signUpLoading: true });
       const response = await signUpUser(data);
-      set({ signUpLoading: false });
-      setSuccess(response?.data?.message);
-      cb && cb();
+      if (response?.status === 200) {
+        set({ signUpLoading: false });
+        setSuccess(response?.data?.message);
+        cb && cb();
+      } else {
+        set({
+          signUpLoading: false,
+          errorMessage: response?.message || 'Something went wrong!',
+        });
+        setError(response?.message || 'Something went wrong!');
+      }
     } catch (error) {
-      set({ signUpLoading: false });
-      setError(error?.response?.data?.message ||error?.data?.message|| 'Something went wrong!');
+      set({
+        signUpLoading: false,
+        errorMessage:
+          error?.response?.data?.message ||
+          error?.data?.message ||
+          'Something went wrong!',
+      });
+      setError(
+        error?.response?.data?.message ||
+          error?.data?.message ||
+          'Something went wrong!'
+      );
     }
   },
 
@@ -85,7 +103,7 @@ const userStore = create((set, get) => ({
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ isLoading: true });
-      const response = await patchUser(id, data);
+      await patchUser(id, data);
       set({ isLoading: false, exitModal: true });
       setSuccess('Category deleted successfully');
       get().getUser({});
