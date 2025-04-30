@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Tooltip } from 'react-tooltip';
 import CommonHeader from '../../../Common/CommonHeader.jsx';
 import CustomDeleteModal from '../../../Common/CommonActionModal.jsx';
@@ -7,12 +7,15 @@ import categoryStore from '../../../store/categoryReducer.js';
 import AddEditModal from './Models/AddEditModal.jsx';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import moment from 'moment';
+import editPenIcon from '../../../../public/img/pen-edit.svg';
+import CustomSelect from '../../../Common/CustomSelect.jsx';
 
 export const CategoryIndex = () => {
   const [showModal, setShowModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [blockCategoryModal, setBlockCategoryModal] = useState(null);
+  const [editingStatusUserId, setEditingStatusUserId] = useState(null);
   const [filterData, setFilterData] = useState({
     status: '',
     fromDate: '',
@@ -30,6 +33,8 @@ export const CategoryIndex = () => {
     deleteCategory,
     patchCategory,
   } = categoryStore();
+  const selectRef = useRef(null);
+
 
   const [pagination, setPagination] = useState({
     page: 1,
@@ -62,11 +67,25 @@ export const CategoryIndex = () => {
     if (exitModal) {
       setShowDeleteModal(null);
       setShowModal(false);
+      setEditingStatusUserId(null)
       categoryStore.setState({
         exitModal: false,
       });
     }
   }, [exitModal]);
+  useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (selectRef.current && !selectRef.current.contains(event.target)) {
+          setEditingStatusUserId(null); // Close dropdown on outside click
+        }
+      };
+  
+      document.addEventListener('mousedown', handleClickOutside);
+  
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }, []);
 
   useEffect(() => {
     const newTotal = categoryGetData?.total_count || 0;
@@ -115,6 +134,66 @@ export const CategoryIndex = () => {
   const handleClearFilter = () => {
     setPagination({ ...pagination, page: 1 });
   };
+  const statusOptions = [
+    // { label: 'DELETED', value: '0' },
+    { value: '1', label: 'Approved' },
+    { value: '2', label: 'Pending' },
+    { value: '3', label: 'Blocked' },
+  ];
+  const renderStatus = (row) => {
+    const statusName = Object.keys(CATEGORY_STATUS)?.find(
+      (key) => CATEGORY_STATUS[key] === row.status.toString()
+    );
+
+    if (editingStatusUserId === row.id) {
+      return (
+        <div className="status">
+          <div className="loan-status-wrp" ref={selectRef}>
+            <CustomSelect
+              name="status"
+              options={statusOptions}
+              value={statusOptions.find((opt) => opt.value === row.status)}
+              isLoading={isLoading === row?.id}
+              onChange={(selected) => {
+                const selectedValue = selected.value;
+                if (selectedValue !== row.status) {
+                  patchCategory(row?.id, { status: selectedValue });
+                } else {
+                  setEditingStatusUserId(null);
+                }
+              }}
+              disabled={isLoading}
+              classNamePrefix="react-select"
+              isSearchable={false}
+              isClearable={false}
+              showIndicator
+              isDisabled={false}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <div className="status">
+          <button
+            className={`btn btn-status ${
+              statusName ? statusName.toLowerCase() : ''
+            }`}
+          >
+            {statusName || 'Unknown'}
+          </button>
+          <img
+            className="edit-btn"
+            onClick={() => setEditingStatusUserId(row.id)}
+            src={editPenIcon}
+            alt="edit"
+          />
+        </div>
+      </>
+    );
+  };
 
   const columns = [
     {
@@ -126,6 +205,31 @@ export const CategoryIndex = () => {
       capitalizedText: true,
     },
     {
+      name: 'Status',
+      selector: 'status',
+      thclass: 'status-th',
+      contentClass: 'status',
+      cell: ({ row }) => renderStatus(row),
+      // cell: ({ row }) => {
+      //   const statusName = Object.keys(CATEGORY_STATUS).find(
+      //     (key) => CATEGORY_STATUS[key] === row.status.toString()
+      //   );
+      //   return (
+      //     <button
+      //       className={`btn btn-status ${
+      //         statusName ? statusName.toLowerCase() : ''
+      //       }`}
+      //       data-tip={
+      //         statusName === 'BLOCKED' ? 'This category is blocked' : ''
+      //       }
+      //     >
+      //       {statusName || 'Unknown'}
+      //       <Tooltip />
+      //     </button>
+      //   );
+      // },
+    },
+    {
       name: 'Created date',
       selector: 'created_at',
       thclass: 'jd',
@@ -133,28 +237,11 @@ export const CategoryIndex = () => {
       isDate: true,
     },
     {
-      name: 'Status',
-      selector: 'status',
-      thclass: 'status-th',
-      contentClass: 'status',
-      cell: ({ row }) => {
-        const statusName = Object.keys(CATEGORY_STATUS).find(
-          (key) => CATEGORY_STATUS[key] === row.status.toString()
-        );
-        return (
-          <button
-            className={`btn btn-status ${
-              statusName ? statusName.toLowerCase() : ''
-            }`}
-            data-tip={
-              statusName === 'BLOCKED' ? 'This category is blocked' : ''
-            }
-          >
-            {statusName || 'Unknown'}
-            <Tooltip />
-          </button>
-        );
-      },
+      name: 'Updated date',
+      selector: 'updated_at',
+      thclass: 'jd',
+      sort: true,
+      isDate: true,
     },
     {
       name: 'Actions',
@@ -175,7 +262,7 @@ export const CategoryIndex = () => {
           >
             <img src="img/edit.svg" alt="edit" />
           </button>
-          <div
+          {/* <div
             data-tooltip-id="block"
             data-tooltip-content={
               row?.status === '3'
@@ -195,7 +282,7 @@ export const CategoryIndex = () => {
             >
               <img src="img/usr-block.svg" alt="block" />
             </button>
-          </div>
+          </div> */}
 
           <Tooltip className="tooltip-action" id="block" />
 
@@ -230,11 +317,7 @@ export const CategoryIndex = () => {
             onClearFilter={handleClearFilter}
             onAddClick={() => setShowModal(true)}
             addButtonLabel="Add Category"
-            statusFilter={[
-              { value: '1', label: 'Approved' },
-              { value: '2', label: 'Pending' },
-              { value: '3', label: 'Blocked' },
-            ]}
+            statusFilter={statusOptions}
             filterValue={filterData}
           />
 
