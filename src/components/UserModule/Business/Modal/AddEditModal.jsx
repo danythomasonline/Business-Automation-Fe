@@ -6,6 +6,7 @@ import Select from 'react-select';
 import { v4 as uuidv4 } from 'uuid';
 import { getItem } from '../../../../helpers/localStorage';
 import CreateLogoModal from './CreateLogoModal';
+import uploadIcon from '../../../../../public/img/upload-icon.svg';
 
 export default function AddEditModal({
   closeModal,
@@ -569,7 +570,7 @@ export default function AddEditModal({
             <textarea
               id="description"
               name="description"
-              className={`form-control ${
+              className={`form-control txt-desc ${
                 errors?.description ? 'error-border' : ''
               }`}
               value={formDataValue?.description || ''}
@@ -667,7 +668,17 @@ export default function AddEditModal({
 
       <div className="row">
         <div className="col">
-          <div className="upload-wrp">
+        <div className="uploader">
+            <input className='fileinp' type="file" id="fileElem" multiple="" accept=".svg,.jpg,.jpeg,.png" hidden="" />
+            <label for="fileElem" class="uploader-content">
+                                        <div class="upload-icon">
+                                            <img src={uploadIcon} alt="upload icon" />
+                                        </div>
+                                      <p class="title-txt">Click here to upload your logo or drag</p>
+                                      <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
+                                    </label>
+            </div>
+          {/* <div className="upload-wrp">
             <div className="delete-blk">
               {fileData.uploadPreview && (
                 <button className="btn btn-delete" onClick={handleDeleteFile}>
@@ -704,7 +715,7 @@ export default function AddEditModal({
                 </span>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 
