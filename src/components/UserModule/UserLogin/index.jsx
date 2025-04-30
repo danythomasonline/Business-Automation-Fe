@@ -29,7 +29,7 @@ const UserLogin = () => {
 
   const loginWithLinkedIn = () => {
     const clientId = import.meta.env.VITE_APP_CLIENT_ID;
-    const redirectUri = 'https://ba-dev.spericorn/linkedin-popup'; // this needs to exist
+    const redirectUri = 'https://ba-dev.spericorn.com/linkedin-popup'; // this needs to exist
     const scope = encodeURIComponent('openid profile email');
 
     const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=${scope}&state=123456&redirect_uri=${encodeURIComponent(
