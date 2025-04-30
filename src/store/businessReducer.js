@@ -9,6 +9,7 @@ import {
   patchBusiness,
   postBusiness,
   postBusinessDescription,
+  postPlanOfAction,
 } from '../service/business';
 
 const businessStore = create((set, get) => ({
@@ -22,6 +23,7 @@ const businessStore = create((set, get) => ({
   isGetByIdLoading: false,
   businessDetail: {},
   isLoading: false,
+  isLoadingPlanOfAction: false,
   businessList: [],
   isDeleteLoading: false,
   getIsLogo: false,
@@ -172,6 +174,24 @@ const businessStore = create((set, get) => ({
       get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({ isDeleteLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
+  postPlanOfAction: async (params) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoadingPlanOfAction: true });
+      const response = await postPlanOfAction(params);
+      set({
+        isLoadingPlanOfAction: false,
+        PlanOfActionData: response?.data?.points,
+      });
+      setSuccess('Business deleted successfully');
+    } catch (error) {
+      set({
+        isLoadingPlanOfAction: false,
+        errorMessage: error?.data?.message || error.message,
+      });
       setError(error?.data?.message || 'Something went wrong!');
     }
   },

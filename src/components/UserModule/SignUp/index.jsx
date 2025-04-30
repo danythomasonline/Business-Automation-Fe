@@ -77,7 +77,7 @@ const SignUp = () => {
     delete apiData.confirmPassword;
     delete apiData.terms;
 
-    signUp(apiData, () => navigate('/login'));
+    signUp(apiData);
   };
   const loginWithGoogle = useGoogleLogin({
     onSuccess: async (response) => {

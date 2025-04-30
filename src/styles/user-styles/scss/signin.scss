@@ -525,11 +525,12 @@
             .inner-container{
                 height: auto;
                 overflow: visible;
+                padding: 0;
                 @media ($sm-991){
                     padding: 0;
                 }
                 .content-in-wrp{
-                    max-width: 508px;
+                    max-width: 548px;
                     width: 100%;
                     margin: 0 auto;
                 }
@@ -552,8 +553,8 @@
                     }
                     
                     .otp-inp{
-                        width: 77px !important;
-                        height: 73px !important;
+                        width: 77px;
+                        height: 73px ;
                         color: #000;
                         font-size: 26px;
                         display: flex;
@@ -566,29 +567,30 @@
                         margin: 0 4px;
                         box-shadow: none;
                         outline: none;
+                        flex-grow: 1;
                         @media ($sm-1679){
-                            width: 72px !important;
-                            height: 70px !important;
+                            width: 72px ;
+                            height: 70px ;
                             font-size: 24px;
                         }
                         @media ($sm-1441){
-                            width:60px !important;
-                            height: 60px !important;
+                            width:60px ;
+                            height: 80px ;
                             font-size: 22px;
                         }
                         @media ($sm-1199){
-                            width:50px !important;
-                            height: 50px !important;
+                            width:50px ;
+                            height: 70px ;
                             font-size: 20px;
                         }
                         @media ($sm-991){
-                            width:40px !important;
-                            height: 40px !important;
+                            width:40px ;
+                            height: 60px ;
                             font-size: 18px;
                         }
                         @media ($sm-579){
-                            width:30px !important;
-                            height: 30px !important;
+                            width:30px ;
+                            height: 50px ;
                             font-size: 16px;
                         }
                         &.error{

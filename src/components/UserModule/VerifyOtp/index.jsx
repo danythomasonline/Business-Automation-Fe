@@ -57,9 +57,22 @@ const VerifyOtpPage = ({ isLoading = false }) => {
                       numInputs={6}
                       isInputNum
                       shouldAutoFocus
-                      //   inputClassName="otp-form"
-                      containerStyle={false}
-                      skipDefaultStyles={false}
+                      inputClassName="otp-form"
+                      //   inputStyle={{
+                      //     width: '100%',
+                      //     // height: '100%',
+                      //     // marginRight: '8px',
+                      //     // fontSize: '16px',
+                      //     // borderRadius: '4px',
+                      //     // border: '1px solid #ccc',
+                      //   }}
+                      containerStyle={{
+                        width: '100%',
+                        flex: '1 1 auto',
+                        justifyContent: 'center',
+                      }}
+                      containerClassName="container-otp"
+                      skipDefaultStyles={true}
                       renderInput={(props) => (
                         <input
                           {...props}
