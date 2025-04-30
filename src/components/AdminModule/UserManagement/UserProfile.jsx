@@ -28,6 +28,7 @@ const UserProfile = () => {
         last_name: userDetail?.last_name,
         phone_number: userDetail?.phone_number,
         photo: userDetail?.photo,
+        preview: userDetail?.photo,
       });
     }
   }, [userDetail, isEdit]);
@@ -41,7 +42,10 @@ const UserProfile = () => {
   };
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    if (file) setFormData({ photo: file });
+    if (file) {
+      const previewUrl = URL.createObjectURL(file);
+      setFormData({ photo: file, preview: previewUrl });
+    }
   };
 
   const handleSave = (e) => {
@@ -50,7 +54,6 @@ const UserProfile = () => {
     const updatedData = new FormData();
     updatedData.append('name', formData.name);
     updatedData.append('email', formData.email);
-    // Append other fields from formData if needed
     if (formData.photo) {
       updatedData.append('photo', formData.photo);
     }
@@ -71,7 +74,9 @@ const UserProfile = () => {
                     <div className="profile-img">
                       <img
                         src={
-                          authData?.image ? authData.image : 'img/user-pic.png'
+                          userDetail?.photo
+                            ? userDetail?.photo
+                            : 'img/user-pic.png'
                         }
                         alt="user"
                       />
@@ -274,9 +279,9 @@ const UserProfile = () => {
                       <div className="profile-img edit">
                         <img
                           src={
-                            formData?.photo
-                              ? URL.createObjectURL(formData.photo)
-                              : 'img/user.png'
+                            formData?.preview
+                              ? formData.preview
+                              : 'img/user-pic.png'
                           }
                           alt="profile-pic"
                         />
