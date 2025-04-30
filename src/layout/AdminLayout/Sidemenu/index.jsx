@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import loginStore from '../../../store/loginReducer';
 import CommonActionModal from '../../../Common/CommonActionModal';
+import { Tooltip } from 'react-tooltip';
 
 const Sidemenu = () => {
   const { logOutAction } = loginStore();
@@ -15,7 +16,11 @@ const Sidemenu = () => {
   };
 
   const menus = [
-    { label: 'Dashboard', to: '/admin-dashboard', icon: 'img/category-icon.svg' },
+    {
+      label: 'Dashboard',
+      to: '/admin-dashboard',
+      icon: 'img/category-icon.svg',
+    },
     {
       label: 'User/Client Management',
       to: '/user-management',
@@ -40,16 +45,48 @@ const Sidemenu = () => {
       },
     },
   ];
+
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
+
+  const handleHamperClick = () => {
+    if (window.innerWidth <= 992) {
+      setIsExpanded((prev) => !prev);
+    }
+  };
+
+  const handleOptionClick = () => {
+    if (window.innerWidth <= 992) {
+      setIsExpanded(false);
+    }
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 992);
+      if (window.innerWidth >= 992) {
+        setIsExpanded(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <>
-      <div className="sidebar">
-      <div class="st-wrp">
-        <button class="sidebar-toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <div
+        className={`sidebar ${
+          (isMobile && isExpanded) || !isMobile ? 'show' : ''
+        }`}
+      >
+        <div className="st-wrp">
+          <button className="sidebar-toggle" onClick={handleHamperClick}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
         <div className="logoWrp">
           <a href="#" className="logo">
             <img src="img/logo-dark.svg" alt="dashboard" />
@@ -59,10 +96,17 @@ const Sidemenu = () => {
         <div className="menuWrp">
           <ul className="menu">
             {menus?.map((e) => (
-              <li className="menu-link">
+              <li
+                className="menu-link"
+                data-tooltip-id="view"
+                data-tooltip-content={e?.label}
+              >
                 <NavLink
                   to={e?.to ? e?.to : ''}
-                  onClick={e?.do}
+                  onClick={(event) => {
+                    e?.do?.(event);
+                    handleOptionClick();
+                  }}
                   className={`link ${
                     location?.pathname?.includes(e?.to) ? 'active' : ''
                   }`}
@@ -71,6 +115,9 @@ const Sidemenu = () => {
                     <img src={e?.icon} alt="" />
                   </span>
                   <span className="txt">{e?.label}</span>
+                  {isMobile && !isExpanded && (
+                    <Tooltip className="tooltip-action" id="view" />
+                  )}
                 </NavLink>
               </li>
             ))}
