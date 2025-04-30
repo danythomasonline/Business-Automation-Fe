@@ -29,7 +29,7 @@ const UserLogin = () => {
 
   const loginWithLinkedIn = () => {
     const clientId = import.meta.env.VITE_APP_CLIENT_ID;
-    const redirectUri = 'http://localhost:5173/linkedin-popup'; // this needs to exist
+    const redirectUri = 'https://ba-dev.spericorn/linkedin-popup'; // this needs to exist
     const scope = encodeURIComponent('openid profile email');
 
     const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&scope=${scope}&state=123456&redirect_uri=${encodeURIComponent(
@@ -276,10 +276,18 @@ const UserLogin = () => {
           </div>
         </form>
         <div className="privacy-wrp">
-          <a href="https://www.spericorn.com/privacy-policy.html" className="link privacy" target='_blank'>
+          <a
+            href="https://www.spericorn.com/privacy-policy.html"
+            className="link privacy"
+            target="_blank"
+          >
             Privacy Policy
           </a>
-          <a href="https://spericorn.com/" className="link privacy" target='_blank'>
+          <a
+            href="https://spericorn.com/"
+            className="link privacy"
+            target="_blank"
+          >
             Copyright@Spericorn2025
           </a>
         </div>
