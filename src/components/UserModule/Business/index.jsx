@@ -79,10 +79,7 @@ export const Business = () => {
             businessList.rows.map((item, idx) => (
               <div className="blks" key={item.id}>
                 <div className="blk-top">
-                  <img
-                    src={item.image || '/img/no-image-category.png'}
-                    alt=""
-                  />
+                  <img src={item.logo || '/img/no-image-category.png'} alt="" />
                   <div className="dropdown option-draw">
                     <button
                       className="btn btn-transparent"
