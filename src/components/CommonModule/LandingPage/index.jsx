@@ -18,6 +18,7 @@ import {
   AccordionItem,
 } from 'react-bootstrap';
 import { NavLink } from 'react-router-dom';
+import { Contactus } from './contactUs';
 
 const LandingPage = () => {
   const containerRef = useRef(null);
@@ -452,7 +453,7 @@ const LandingPage = () => {
           </div>
         </section>
 
-        <section className="contact-wrap">
+        {/* <section className="contact-wrap">
           <div className="contact-position-wrap">
             <div className="container custom-container">
               <div className="row">
@@ -531,7 +532,8 @@ const LandingPage = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
+        <Contactus />
 
         <section className="footer-wrap">
           <div className="contact-position-wrap">
