@@ -135,12 +135,14 @@ export default function AddEditModal({
       });
     }
 
-    if (name === 'descType' && value === 'auto' && validate('auto')) {
-      setFormDataValue((prev) => ({
-        ...prev,
-        description: value === 'auto' ? '' : prev.description,
-        [name]: value,
-      }));
+    if (name === 'descType' && value === 'auto') {
+      if (validate('auto')) {
+        setFormDataValue((prev) => ({
+          ...prev,
+          description: value === 'auto' ? '' : prev.description,
+          [name]: value,
+        }));
+      }
     } else {
       setFormDataValue((prev) => ({
         ...prev,
@@ -581,11 +583,6 @@ export default function AddEditModal({
                 formDataValue?.descType === 'auto'
               }
             />
-            {console.log(
-              formDataValue?.descType,
-              formDataValue?.descType === 'ai',
-              !isDescriptionEditable
-            )}
             {formDataValue?.descType === 'ai' && (
               <button
                 type="button"
@@ -668,17 +665,35 @@ export default function AddEditModal({
 
       <div className="row">
         <div className="col">
-        <div className="uploader">
-            <input className='fileinp' type="file" id="fileElem" multiple="" accept=".svg,.jpg,.jpeg,.png" hidden="" />
-            <label for="fileElem" class="uploader-content">
-                                        <div class="upload-icon">
-                                            <img src={uploadIcon} alt="upload icon" />
-                                        </div>
-                                      <p class="title-txt">Click here to upload your logo or drag</p>
-                                      <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
-                                    </label>
-            </div>
-          {/* <div className="upload-wrp">
+          <input
+            type="file"
+            id="logoUpload"
+            accept=".svg,.jpg,.jpeg,.png"
+            style={{ display: 'none' }}
+            onChange={handleFileChange}
+          />
+
+          <div
+            className="uploader"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('logoUpload').click();
+            }}
+          >
+            <label htmlFor="logoUpload" className="uploader-content">
+              <div className="upload-icon">
+                <img src={uploadIcon} alt="upload icon" />
+              </div>
+              <p className="title-txt">Click here to upload your logo</p>
+              {/* <p className="subtext">
+                Supported Format: SVG, JPG, PNG (10mb each)
+              </p> */}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      {/* <div className="upload-wrp">
             <div className="delete-blk">
               {fileData.uploadPreview && (
                 <button className="btn btn-delete" onClick={handleDeleteFile}>
@@ -716,10 +731,10 @@ export default function AddEditModal({
               </div>
             </div>
           </div> */}
-        </div>
-      </div>
+      {/* </div>
+      </div> */}
 
-      <div className="row">
+      {/* <div className="row">
         <div className="col">
           <input
             type="file"
@@ -739,7 +754,7 @@ export default function AddEditModal({
             Create Logo
           </a>
         </div>
-      </div>
+      </div> */}
       <div className="row">
         <div className="col">
           <button
@@ -747,7 +762,7 @@ export default function AddEditModal({
             className="btn btn-primary"
             onClick={() => setShowAiModal(true)}
           >
-            Generate with AI
+            Create Logo
           </button>
         </div>
       </div>
