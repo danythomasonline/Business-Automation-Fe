@@ -35,7 +35,6 @@ export const CategoryIndex = () => {
   } = categoryStore();
   const selectRef = useRef(null);
 
-
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 10,
@@ -67,25 +66,25 @@ export const CategoryIndex = () => {
     if (exitModal) {
       setShowDeleteModal(null);
       setShowModal(false);
-      setEditingStatusUserId(null)
+      setEditingStatusUserId(null);
       categoryStore.setState({
         exitModal: false,
       });
     }
   }, [exitModal]);
   useEffect(() => {
-      const handleClickOutside = (event) => {
-        if (selectRef.current && !selectRef.current.contains(event.target)) {
-          setEditingStatusUserId(null); // Close dropdown on outside click
-        }
-      };
-  
-      document.addEventListener('mousedown', handleClickOutside);
-  
-      return () => {
-        document.removeEventListener('mousedown', handleClickOutside);
-      };
-    }, []);
+    const handleClickOutside = (event) => {
+      if (selectRef.current && !selectRef.current.contains(event.target)) {
+        setEditingStatusUserId(null); // Close dropdown on outside click
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const newTotal = categoryGetData?.total_count || 0;
@@ -286,7 +285,7 @@ export const CategoryIndex = () => {
 
           <Tooltip className="tooltip-action" id="block" />
 
-          <Tooltip className="tooltip-action" id="delete" />
+          <Tooltip className="tooltip-action" id="delete" isOpen />
           <button
             className="btn btn-action delete"
             type="button"
