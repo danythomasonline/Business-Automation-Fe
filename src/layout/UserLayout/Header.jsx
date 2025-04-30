@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { getItem } from '../../helpers/localStorage';
 import { Dropdown } from 'react-bootstrap';
@@ -16,6 +16,32 @@ const Header = () => {
     { label: 'Website Builder', to: '/website' },
     { label: 'AI chat', to: '/AI-chat' },
   ];
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
+
+  const handleHamperClick = () => {
+    if (window.innerWidth <= 992) {
+      setIsExpanded((prev) => !prev);
+    }
+  };
+
+  const handleOptionClick = () => {
+    if (window.innerWidth <= 992) {
+      setIsExpanded(false);
+    }
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 992);
+      if (window.innerWidth >= 992) {
+        setIsExpanded(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <header className="header">
@@ -26,22 +52,27 @@ const Header = () => {
           </NavLink>
 
           <button
-            className="navbar-toggler"
+            className="navbar-toggler collapsed"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav"
-            aria-controls="navbarNav"
-            aria-expanded="false"
+            onClick={handleHamperClick}
             aria-label="Toggle navigation"
           >
-            <span className="navbar-toggler-icon" />
+            <span class="icon-bar top-bar" />
+            <span class="icon-bar top-bar" />
+            <span class="icon-bar top-bar" />
           </button>
 
-          <div className="collapse navbar-collapse" id="navbarNav">
+          <div
+            className={`navbar-collapse collapse ${
+              (isMobile && isExpanded) || !isMobile ? 'show' : ''
+            }`}
+            id="navbarNav"
+          >
             <ul className="navbar-nav ms-auto">
-              {menus.map(({ label, to }, idx) => (
+              {menus?.map(({ label, to }, idx) => (
                 <li className="nav-item" key={idx}>
                   <NavLink
+                    onClick={handleOptionClick}
                     to={to}
                     className={({ isActive }) =>
                       `nav-link ${
