@@ -429,6 +429,9 @@ body{
                 }
                 button{
                     width: 140px;
+                    @media ($sm-479){
+                        width: 100%;
+                    }
                     &.btn-common{
                         background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
                         border-radius: 20px;

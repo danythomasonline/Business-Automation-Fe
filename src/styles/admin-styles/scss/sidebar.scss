@@ -377,9 +377,7 @@
             width: 25px;
             height: 25px;
         }
-        @media ($sm-767){
-            padding-top: 0;
-        }
+
         span{
             width: 100%;
             border-bottom: 2px solid $colorPrimary;
