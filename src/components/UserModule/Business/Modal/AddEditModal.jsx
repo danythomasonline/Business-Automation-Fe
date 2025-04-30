@@ -96,7 +96,7 @@ export default function AddEditModal({
       category: businessDetail?.category_id,
       subCategory: businessDetail?.sub_category_id,
       description: businessDetail?.description,
-      logo: businessDetail?.photo,
+      logo: businessDetail?.logo,
       descType: '',
       // manual_desc: '',
       ai_uid: businessDetail?.ai_uid,
@@ -298,6 +298,11 @@ export default function AddEditModal({
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
     const successMessage = 'Business Added Successfully';
+    if (isEditing) {
+      patchBusiness(id, formData, successMessage);
+    } else {
+      postBusiness(formData, successMessage);
+    }
     if (formDataValue?.descType === 'auto') {
       const commonData = {
         project_name: formDataValue.projectName,
@@ -308,11 +313,6 @@ export default function AddEditModal({
         subcategory: subCategoryName,
       };
       postBusinessDescription(commonData);
-    }
-    if (isEditing) {
-      patchBusiness(id, formData, successMessage);
-    } else {
-      postBusiness(formData, successMessage);
     }
   };
 
@@ -701,7 +701,7 @@ export default function AddEditModal({
           </div>
         </div>
       </div>
-      {true && <div className="error">{errors.photo}</div>}
+      {errors.photo && <div className="error">{errors.photo}</div>}
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
@@ -719,7 +719,7 @@ export default function AddEditModal({
               </div>
             ) : null}
             <div className="info-box">
-              {/* <span className="file-name">{fileData.fileName}</span> */}
+              <span className="file-name">{fileData.fileName}</span>
               {/* <span className="file-size">{fileData.fileSize}</span> */}
             </div>
             <div className="progress-box">

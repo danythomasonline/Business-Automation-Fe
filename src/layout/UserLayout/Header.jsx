@@ -3,13 +3,14 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { getItem } from '../../helpers/localStorage';
 import { Dropdown } from 'react-bootstrap';
 import loginStore from '../../store/loginReducer';
+import userStore from '../../store/userReducer';
 
 const Header = () => {
   const location = useLocation();
   const Navigate = useNavigate();
   const authData = JSON.parse(getItem('authData') || '{}');
   const { logOutAction } = loginStore();
-
+  const { userDetail } = userStore();
   const menus = [
     { label: 'Dashboard', to: '/dashboard' },
     { label: 'Business', to: '/business' },
@@ -95,7 +96,7 @@ const Header = () => {
               id="profileDropdown"
             >
               <div className="profile-pic">
-                <img src={authData?.image || 'img/user.png'} alt="user" />
+                <img src={userDetail?.photo || 'img/user-pic.png'} alt="user" />
               </div>
 
               <div className="profile-cont">
