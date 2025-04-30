@@ -109,7 +109,7 @@ const SignUp = () => {
       <div className="island-wrp signup">
           <div className="content-in-wrp">
             <div className="title-sec">Sign up Your Account</div>
-            <div className="desc-sec">
+            {/* <div className="desc-sec">
               Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
               molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
               elit sed
@@ -306,10 +306,10 @@ const SignUp = () => {
               </div>
             </form>
         <div className="privacy-wrp">
-          <NavLink to="http://" className="link privacy">
+          <NavLink to="https://www.spericorn.com/privacy-policy.html" className="link privacy" target='_blank'>
             Privacy Policy
           </NavLink>
-          <NavLink to="https://spericorn.com/" className="link privacy">
+          <NavLink to="https://spericorn.com/" className="link privacy" target='_blank'>
             Copyright@Spericorn2025
           </NavLink>
         </div>

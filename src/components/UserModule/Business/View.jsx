@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import businessStore from '../../../store/businessReducer';
 import { useNavigate, useParams } from 'react-router-dom';
+import StartUpGuideModal from './Modal/StartUpGuideModal';
 
 const View = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const [isOPenModal, setIsOpenModal] = useState(false);
 
   const { getByIdBusiness, businessDetail } = businessStore();
 
@@ -35,7 +38,10 @@ const View = () => {
             Back
           </button>
           <div className="brand-logo">
-            <img src="/img/chefset-new.png" alt="" />
+            <img
+              src={businessDetail.logo || '/img/no-image-category.png'}
+              alt=""
+            />
           </div>
           <div className="box-title">
             {businessDetail.name || 'Business Name'}
@@ -121,7 +127,10 @@ const View = () => {
             </div>
           </div>
           <div className="navigate-blk">
-            <button className="btn btn-primary generate">
+            <button
+              className="btn btn-primary generate"
+              onClick={() => setIsOpenModal(true)}
+            >
               View Startup Guide
               <span className="icon">
                 <img src="/img/build-ai-icon-small.svg" alt="" />
@@ -130,6 +139,12 @@ const View = () => {
           </div>
         </div>
       </div>
+      {isOPenModal && (
+        <StartUpGuideModal
+          showModal={isOPenModal}
+          closeModal={() => setIsOpenModal(false)}
+        />
+      )}
     </div>
   );
 };
