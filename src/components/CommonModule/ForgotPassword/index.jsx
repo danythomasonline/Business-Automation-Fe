@@ -37,13 +37,14 @@ const ForgotPassword = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
-        <div className="content-in-wrp">
-          <div className="title-sec">Forgot Password</div>
-          <div className="desc-sec">Enter your email address</div>
-        </div>
-        <form onSubmit={handleSubmit} className="form-wrp">
-          <div className="inner-container">
+      <div className="island-wrp forget-pwd">
+        
+          <div className="content-in-wrp">
+            <div className="title-sec">Forgot Password</div>
+            <div className="desc-sec">Enter your email address</div>
+            </div>
+            <form onSubmit={handleSubmit} className="form-wrp">
+            <div className="inner-container">
             <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">

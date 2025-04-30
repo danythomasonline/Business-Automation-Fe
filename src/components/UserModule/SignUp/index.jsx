@@ -148,11 +148,11 @@ const SignUp = () => {
       <div className="island-wrp signup">
         <div className="content-in-wrp">
           <div className="title-sec">Sign up Your Account</div>
-          <div className="desc-sec">
+          {/* <div className="desc-sec">
             Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
             molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
             elit sed
-          </div>
+          </div> */}
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
           <div className="inner-container">
@@ -317,11 +317,11 @@ const SignUp = () => {
               </NavLink>
             </div>
 
-            {/* <div className="or-blk">
+            <div className="or-blk">
               <span className="txt">Or</span>
-            </div> */}
+            </div>
 
-            {/* <div className="sco-wrp">
+            <div className="sco-wrp">
               <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
                 <img src="/img/soc-1.svg" alt="" />
               </NavLink>
@@ -334,7 +334,7 @@ const SignUp = () => {
               <NavLink to="" className="soc-link" onClick={loginWithLinkedIn}>
                 <img src="./img/soc-4.svg" alt="" />
               </NavLink>
-            </div> */}
+            </div>
           </div>
         </form>
         <div className="privacy-wrp">

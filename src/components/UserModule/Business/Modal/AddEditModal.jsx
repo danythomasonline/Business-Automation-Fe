@@ -7,6 +7,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { getItem } from '../../../../helpers/localStorage';
 import CreateLogoModal from './CreateLogoModal';
 import uploadIcon from '../../../../../public/img/upload-icon.svg';
+import toastStore from '../../../../store/toastReducer';
 
 export default function AddEditModal({
   closeModal,
@@ -28,7 +29,6 @@ export default function AddEditModal({
   });
   const [fileData, setFileData] = useState({});
   const authData = JSON.parse(getItem('authData'));
-  const [isDescriptionEditable, setIsDescriptionEditable] = useState(false);
   const {
     postBusinessDescription,
     postResponseData,
@@ -52,6 +52,7 @@ export default function AddEditModal({
   const [errors, setErrors] = useState({});
   const [id, setId] = useState('');
   const [showAiModal, setShowAiModal] = useState(false);
+  const { setSuccess } = toastStore.getState();
   const categoryOptions = (
     categoryData?.data?.map((c) => ({
       value: c.id,
@@ -135,12 +136,17 @@ export default function AddEditModal({
       });
     }
 
-    if (name === 'descType' && value === 'auto' && validate('auto')) {
-      setFormDataValue((prev) => ({
-        ...prev,
-        description: value === 'auto' ? '' : prev.description,
-        [name]: value,
-      }));
+    if (name === 'descType' && value === 'auto') {
+      if (validate('auto')) {
+        setSuccess(
+          `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
+        );
+        setFormDataValue((prev) => ({
+          ...prev,
+          description: value === 'auto' ? '' : prev.description,
+          [name]: value,
+        }));
+      }
     } else {
       setFormDataValue((prev) => ({
         ...prev,
@@ -163,6 +169,9 @@ export default function AddEditModal({
       'projectName',
       'Project Name is required'
     );
+    if (formDataValue.projectName && formDataValue.projectName.length > 25) {
+      _errors.projectName = 'Name should not exceed 25 characters';
+    }
 
     if (descType === 'auto') {
       if (!formDataValue.url?.trim() || !isValidUrl(formDataValue.url)) {
@@ -302,22 +311,28 @@ export default function AddEditModal({
   };
 
   const renderHeader = () => (
-    <h1 className="modal-title fs-5">
+    <h1 className="modal-title">
       {isEdit ? 'Edit Business' : 'Add Business'}
     </h1>
   );
   const handleGenerateDesc = () => {
     if (validate('ai')) {
-      setFormDataValue({ ...formDataValue, descType: 'ai' });
-
       const uniqueId = uuidv4();
+
       const commonData = {
         project_name: formDataValue.projectName,
         ai_uid: formDataValue?.ai_uid || uniqueId,
         user_id: authData?.id,
       };
-      if (!formDataValue?.ai_uid)
-        setFormDataValue({ ...formDataValue, ai_uid: uniqueId });
+
+      const updatedFormData = {
+        ...formDataValue,
+        descType: 'ai',
+        ai_uid: formDataValue?.ai_uid || uniqueId,
+      };
+      console.log('updatedFormData', updatedFormData);
+
+      setFormDataValue(updatedFormData);
 
       const postData =
         formDataValue?.descType === 'auto'
@@ -330,6 +345,8 @@ export default function AddEditModal({
             };
 
       postBusinessDescription(postData);
+    } else {
+      setFormDataValue({ ...formDataValue, descType: '' });
     }
   };
 
@@ -576,32 +593,8 @@ export default function AddEditModal({
               value={formDataValue?.description || ''}
               onChange={handleChange}
               rows="4"
-              disabled={
-                (formDataValue?.descType === 'ai' && !isDescriptionEditable) ||
-                formDataValue?.descType === 'auto'
-              }
+              disabled={formDataValue?.descType === 'auto'}
             />
-            {console.log(
-              formDataValue?.descType,
-              formDataValue?.descType === 'ai',
-              !isDescriptionEditable
-            )}
-            {formDataValue?.descType === 'ai' && (
-              <button
-                type="button"
-                className="edit-icon-btn"
-                onClick={() => setIsDescriptionEditable(true)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  marginLeft: '8px',
-                  cursor: 'pointer',
-                }}
-                title="Edit"
-              >
-                Edit
-              </button>
-            )}
             {errors?.description && (
               <div className="error">{errors.description}</div>
             )}
@@ -668,65 +661,76 @@ export default function AddEditModal({
 
       <div className="row">
         <div className="col">
-          <div className="uploader">
-            <input
-              className="fileinp"
-              type="file"
-              id="fileElem"
-              multiple=""
-              accept=".svg,.jpg,.jpeg,.png"
-              hidden=""
-            />
-            <label for="fileElem" class="uploader-content">
-              <div class="upload-icon">
+          <input
+            type="file"
+            id="logoUpload"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={handleFileChange}
+          />
+
+          <div
+            className="uploader"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('logoUpload').click();
+            }}
+          >
+            <label htmlFor="logoUpload" className="uploader-content">
+              <div className="upload-icon">
                 <img src={uploadIcon} alt="upload icon" />
               </div>
-              <p class="title-txt">Click here to upload your logo or drag</p>
-              <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
+              <p className="title-txt">Click here to upload your logo</p>
+              {/* <p className="subtext">
+                Supported Format: SVG, JPG, PNG (10mb each)
+              </p> */}
             </label>
           </div>
-          {/* <div className="upload-wrp">
-            <div className="delete-blk">
-              {fileData.uploadPreview && (
-                <button className="btn btn-delete" onClick={handleDeleteFile}>
-                  <img src="./img/delete-icon-upload.svg" alt="Delete" />
-                </button>
-              )}
-            </div>
-            <div className="inner-blk">
-              {fileData.uploadPreview ? (
-                <div className="logo-view">
-                  <img src={fileData.uploadPreview} alt="Logo" />
-                </div>
-              ) : null}
-              <div className="info-box">
-                <span className="file-name">{fileData.fileName}</span>
-                <span className="file-size">{fileData.fileSize}</span>
-              </div>
-              <div className="progress-box">
-                <div
-                  className="progress"
-                  role="progressbar"
-                  aria-label="Upload progress"
-                  aria-valuenow={fileData.uploadProgress}
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                >
-                  <div
-                    className="progress-bar"
-                    style={{ width: `${fileData.uploadProgress}%` }}
-                  ></div>
-                </div>
-                <span className="progress-perc">
-                  {fileData.uploadProgress}%
-                </span>
-              </div>
-            </div>
-          </div> */}
         </div>
       </div>
 
-      <div className="row">
+      {fileData.uploadPreview ? (
+        <div className="upload-wrp">
+          <div className="delete-blk">
+            {fileData.uploadPreview && (
+              <button className="btn btn-delete" onClick={handleDeleteFile}>
+                <img src="./img/delete-icon-upload.svg" alt="Delete" />
+              </button>
+            )}
+          </div>
+          <div className="inner-blk">
+            {fileData.uploadPreview ? (
+              <div className="logo-view">
+                <img src={fileData.uploadPreview} alt="Logo" />
+              </div>
+            ) : null}
+            <div className="info-box">
+              <span className="file-name">{fileData.fileName}</span>
+              <span className="file-size">{fileData.fileSize}</span>
+            </div>
+            <div className="progress-box">
+              <div
+                className="progress"
+                role="progressbar"
+                aria-label="Upload progress"
+                aria-valuenow={fileData.uploadProgress}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  className="progress-bar"
+                  style={{ width: `${fileData.uploadProgress}%` }}
+                ></div>
+              </div>
+              <span className="progress-perc">{fileData.uploadProgress}%</span>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {/* </div>
+      </div> */}
+
+      {/* <div className="row">
         <div className="col">
           <input
             type="file"
@@ -746,15 +750,18 @@ export default function AddEditModal({
             Create Logo
           </a>
         </div>
-      </div>
+      </div> */}
       <div className="row">
-        <div className="col">
+        <div className="col generate-ai-wrp">
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary generate"
             onClick={() => setShowAiModal(true)}
           >
-            Generate with AI
+            Create Logo
+            <span class="icon">
+              <img alt="" src="/img/build-ai-icon-small.svg" />
+            </span>
           </button>
         </div>
       </div>
