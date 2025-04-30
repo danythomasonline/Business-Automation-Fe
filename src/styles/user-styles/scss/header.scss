@@ -237,18 +237,12 @@
                 .dropdown-item{
                     color: $contentColor;
                     font-weight: 300;
-                    font-size: 16px;
+                    font-size: 14px;
                     color: $white;
                     @media ($sm-1679){
-                        font-size: 15px;
-                    }
-                    @media ($sm-1441){
-                        font-size: 14px;
-                    }
-                    @media ($sm-1199){
                         font-size: 13px;
                     }
-                    &:hover{
+                    &:hover, &:focus{
                         background: linear-gradient(107.180deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
                     }
                 }
