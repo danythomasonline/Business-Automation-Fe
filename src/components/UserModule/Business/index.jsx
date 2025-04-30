@@ -5,6 +5,7 @@ import businessStore from '../../../store/businessReducer.js';
 import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import View from '../Business/View.jsx';
 import { useNavigate } from 'react-router-dom';
+import InfiniteScroll from 'react-infinite-scroll-component';
 
 export const Business = () => {
   const navigate = useNavigate();
@@ -14,10 +15,6 @@ export const Business = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [viewModal, setViewModal] = useState(false);
-
-  const handleDropdownToggle = (idx) => {
-    setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
-  };
 
   const {
     getBusinessList,
@@ -30,19 +27,23 @@ export const Business = () => {
 
   const [pagination, setPagination] = useState({
     page: 1,
-    limit: 10,
+    limit: 6,
     totalCount: 0,
     sortBy: 'created_at',
     sortOrder: 'DESC',
   });
 
+  console.log('pagination', pagination);
+  console.log('businessList', businessList);
+
+  // Fetch business list
   useEffect(() => {
     getBusinessList({ ...pagination, search: searchQuery });
   }, [
-    pagination.limit,
     pagination.page,
-    pagination?.sortBy,
-    pagination?.sortOrder,
+    pagination.limit,
+    pagination.sortBy,
+    pagination.sortOrder,
     searchQuery,
   ]);
 
@@ -52,8 +53,13 @@ export const Business = () => {
       setActiveDropdown(false);
     }
   }, [exitModal]);
+
   const handleDelete = () => {
     deleteBusiness(showDeleteModal?.id);
+  };
+
+  const handleDropdownToggle = (idx) => {
+    setActiveDropdown((prevIdx) => (prevIdx === idx ? null : idx));
   };
 
   return (
@@ -73,121 +79,164 @@ export const Business = () => {
             </button>
           </div>
         </div>
-
-        <div className="bussiness-blks-wrp">
-          {businessList?.rows?.length > 0 ? (
-            businessList.rows.map((item, idx) => (
-              <div className="blks" key={item.id}>
-                <div className="blk-top">
-                  <img src={item.logo || '/img/no-image-category.png'} alt="" />
-                  <div className="dropdown option-draw">
-                    <button
-                      className="btn btn-transparent"
-                      type="button"
-                      onClick={() => handleDropdownToggle(idx)}
-                    >
-                      <img src="/img/gray-circle-dot.svg" alt="" />
-                    </button>
-                    <ul
-                      className={`dropdown-menu ${
-                        activeDropdown === idx ? 'show' : ''
-                      }`}
-                    >
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => {
-                            navigate(`/business/${item.id}`);
-                            setViewModal(item);
-                          }}
-                        >
-                          <span className="icon">
-                            <img src="/img/eye-circle.svg" alt="" />
-                          </span>
-                          View
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => {
-                            setShowModal(item);
-                            getByIdBusiness(item?.id);
-                          }}
-                        >
-                          <span className="icon">
-                            <img src="/img/edit-drp.svg" alt="" />
-                          </span>
-                          Edit
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="dropdown-item"
-                          href="#"
-                          onClick={() => setShowDeleteModal(item)}
-                        >
-                          <span className="icon">
-                            <img src="/img/delete-drp.svg" alt="" />
-                          </span>
-                          Delete
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="blk-cont">
-                  <div className="box-title">{item.name}</div>
-                  <div className="box-desc">{item.description}</div>
-                  <div className="category-list">
-                    <span>Category:</span>
-                    <span className="list-item">{item.category_name}</span>
-                  </div>
-                  <div className="list-items">
-                    <div className="item-title">Website Progress</div>
-                    <div className="progress-wrp">
-                      <div
-                        className="progress"
-                        role="progressbar"
-                        aria-label="Example with label"
-                        aria-valuenow={item.progress || 0}
-                        aria-valuemin="0"
-                        aria-valuemax="100"
+        <div
+          className="custom-scroll"
+          id="scrollableDiv"
+          style={{
+            overflowY: 'auto',
+            height: '90vh',
+            maxHeight: '90vh',
+          }}
+        >
+          <InfiniteScroll
+            dataLength={businessList?.rows?.length || 0}
+            next={() => {
+              getBusinessList({
+                limit: 6,
+                ...pagination,
+                page:
+                  Math.ceil(
+                    (businessList?.data?.updatedData?.length || 1) / 6
+                  ) + 1,
+              });
+            }}
+            hasMore={businessList?.count > businessList?.rows?.length}
+            loader={<div className="loader">Loading more...</div>}
+            endMessage={
+              businessList?.rows?.length ? (
+                <p style={{ textAlign: 'center' }}>
+                  <b>No more businesses to load.</b>
+                </p>
+              ) : null
+            }
+            className="bussiness-blks-wrp"
+            scrollableTarget="scrollableDiv"
+            // scrollThreshold={0.9}
+          >
+            {businessList?.rows?.length > 0 ? (
+              businessList.rows.map((item, idx) => (
+                <div className="blks" key={item.id}>
+                  <div className="blk-top">
+                    <img
+                      src={item.logo || '/img/no-image-category.png'}
+                      alt=""
+                    />
+                    <div className="dropdown option-draw">
+                      <button
+                        className="btn btn-transparent"
+                        type="button"
+                        onClick={() => handleDropdownToggle(idx)}
                       >
+                        <img src="/img/gray-circle-dot.svg" alt="" />
+                      </button>
+                      <ul
+                        className={`dropdown-menu ${
+                          activeDropdown === idx ? 'show' : ''
+                        }`}
+                      >
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => {
+                              navigate(`/business/${item.id}`);
+                              setViewModal(item);
+                            }}
+                          >
+                            <span className="icon">
+                              <img src="/img/eye-circle.svg" alt="" />
+                            </span>
+                            View
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => {
+                              setShowModal(item);
+                              getByIdBusiness(item?.id);
+                            }}
+                          >
+                            <span className="icon">
+                              <img src="/img/edit-drp.svg" alt="" />
+                            </span>
+                            Edit
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            onClick={() => setShowDeleteModal(item)}
+                          >
+                            <span className="icon">
+                              <img src="/img/delete-drp.svg" alt="" />
+                            </span>
+                            Delete
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="blk-cont">
+                    <div className="box-title">{item?.name}</div>
+                    <div className="box-desc">
+                      {item?.description?.length > 100
+                        ? item?.description?.slice(0, 100) + '...'
+                        : item?.description}
+                    </div>
+
+                    <div className="category-list">
+                      <span>Category:</span>
+                      <span className="list-item">{item?.category_name}</span>
+                    </div>
+                    <div className="list-items">
+                      <div className="item-title">Website Progress</div>
+                      <div className="progress-wrp">
                         <div
-                          className="progress-bar"
-                          style={{ width: `${item.progress || 0}%` }}
-                        ></div>
+                          className="progress"
+                          role="progressbar"
+                          aria-label="Example with label"
+                          aria-valuenow={item?.progress || 0}
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        >
+                          <div
+                            className="progress-bar"
+                            style={{ width: `${item?.progress || 0}%` }}
+                          ></div>
+                        </div>
+                        <span className="progress-perc">
+                          {item?.progress || 0}%
+                        </span>
                       </div>
-                      <span className="progress-perc">
-                        {item.progress || 0}%
-                      </span>
                     </div>
-                  </div>
 
-                  {item.domain && item.domain !== 'undefined' && (
-                    <div className="box-url">
-                      <a
-                        className="link"
-                        href={item.domain}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {item.domain}
-                      </a>
-                    </div>
-                  )}
+                    {item?.domain && item?.domain !== 'undefined' && (
+                      <div className="box-url">
+                        <a
+                          className="link"
+                          href={item?.domain}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item?.domain}
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))
-          ) : (
-            <p>No businesses found.</p>
-          )}
+              ))
+            ) : (
+              <p>No businesses found.</p>
+            )}
+          </InfiniteScroll>
         </div>
       </div>
+
+      {/* Add/Edit Modal */}
       {!!showModal && (
         <AddEditModal
           closeModal={() => {
@@ -203,16 +252,20 @@ export const Business = () => {
           isEdit={showModal?.id || false}
         />
       )}
+
+      {/* Delete Modal */}
       {showDeleteModal && (
         <CommonActionModal
           showModal={showDeleteModal}
           closeModal={() => setShowDeleteModal(false)}
           isLoading={isBusinessLoading}
-          title={`Are you sure you want to delete busniss ${showDeleteModal?.name}?`}
+          title={`Are you sure you want to delete business ${showDeleteModal?.name}?`}
           isDelete
           handleAction={handleDelete}
         />
       )}
+
+      {/* View Modal */}
       {viewModal && (
         <View showModal={viewModal} closeModal={() => setViewModal(false)} />
       )}

@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import { create } from 'zustand';
 import toastStore from './toastReducer';
 import {
@@ -8,6 +9,7 @@ import {
   patchBusiness,
   postBusiness,
   postBusinessDescription,
+  postPlanOfAction,
 } from '../service/business';
 
 const businessStore = create((set, get) => ({
@@ -21,15 +23,33 @@ const businessStore = create((set, get) => ({
   isGetByIdLoading: false,
   businessDetail: {},
   isLoading: false,
+  isLoadingPlanOfAction: false,
   businessList: [],
   isDeleteLoading: false,
+  getIsLogo: false,
+  logoResponse: {},
 
   getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
     try {
       set({ isLoading: true });
+
+      // Fetch the business list data
       const response = await getBusinessList({ params });
-      set({ businessList: response.data?.data, isLoading: false });
+
+      set((state) => ({
+        businessList: {
+          count: response?.data?.data?.total,
+          rows:
+            params.page === 1
+              ? response?.data?.data?.rows // Replace on first page
+              : [
+                  ...(state.businessList?.rows || []),
+                  ...response?.data?.data?.rows,
+                ], // Append on subsequent pages
+        },
+        isLoading: false,
+      }));
     } catch (error) {
       set({ isLoading: false });
       setError(error?.response?.data?.message || 'Something went wrong!');
@@ -49,6 +69,24 @@ const businessStore = create((set, get) => ({
     } catch (error) {
       set({
         isBusinessDescriptionLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.response?.data?.message || 'Something went wrong!');
+    }
+  },
+  getLogo: async (payload) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ getIsLogo: true });
+      const response = await getLogo(payload);
+      set({
+        getIsLogo: false,
+        logoResponse: response?.data,
+      });
+      setSuccess(response?.data?.message || 'Success');
+    } catch (error) {
+      set({
+        getIsLogo: false,
         errorMessage: error?.data?.message || error.message,
       });
       setError(error?.response?.data?.message || 'Something went wrong!');
@@ -78,7 +116,7 @@ const businessStore = create((set, get) => ({
         set({
           existModal: true,
         });
-        get().getBusinessList({});
+        get().getBusinessList({ page: 1, limit: 6 });
         setSuccess(message);
       }
     } catch (error) {
@@ -100,7 +138,7 @@ const businessStore = create((set, get) => ({
         existModal: true,
       });
       setSuccess(response?.data?.message || message);
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({
         isBusinessLoading: false,
@@ -133,9 +171,27 @@ const businessStore = create((set, get) => ({
       await deleteBusiness(id);
       set({ isDeleteLoading: false, exitModal: true });
       setSuccess('Business deleted successfully');
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({ isDeleteLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
+  postPlanOfAction: async (params) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoadingPlanOfAction: true });
+      const response = await postPlanOfAction(params);
+      set({
+        isLoadingPlanOfAction: false,
+        PlanOfActionData: response?.data?.points,
+      });
+      setSuccess('Business deleted successfully');
+    } catch (error) {
+      set({
+        isLoadingPlanOfAction: false,
+        errorMessage: error?.data?.message || error.message,
+      });
       setError(error?.data?.message || 'Something went wrong!');
     }
   },

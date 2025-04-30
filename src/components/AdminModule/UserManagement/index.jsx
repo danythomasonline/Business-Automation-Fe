@@ -259,22 +259,18 @@ export const UserIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
-          {row.status !== '2' && (
-            <>
-              <Tooltip className="tooltip-action" id="view" />
-              <button
-                class="btn btn-action view"
-                data-tooltip-id="view"
-                data-tooltip-content="View"
-                onClick={() => {
-                  getUserById(row?.id);
-                  setShowViewModal(true);
-                }}
-              >
-                <img src="img/eye-circle.svg" alt="eye" />
-              </button>
-            </>
-          )}
+          <Tooltip className="tooltip-action" id="view" />
+          <button
+            class="btn btn-action view"
+            data-tooltip-id="view"
+            data-tooltip-content="View"
+            onClick={() => {
+              getUserById(row?.id);
+              setShowViewModal(true);
+            }}
+          >
+            <img src="img/eye-circle.svg" alt="eye" />
+          </button>
 
           {row.status !== '2' && (
             <>
@@ -293,11 +289,11 @@ export const UserIndex = () => {
             </>
           )}
 
-          {/* <Tooltip className="tooltip-action" id="block" />
+          <Tooltip className="tooltip-action" id="block" />
           <div
             data-tooltip-id="block"
             data-tooltip-content={
-              row?.status === '3' ? 'Unblock user' : 'Block user'
+              row?.status === '2' ? 'Unblock user' : 'Block user'
             }
             className="tooltip-wrapper"
           >
@@ -307,13 +303,13 @@ export const UserIndex = () => {
                 setBlockUserModal(row);
               }}
             >
-              {row?.status === '3' ? (
+              {row?.status === '2' ? (
                 <img src="img/usr-block.svg" alt="block" />
               ) : (
                 <img src="img/usr-blocked.svg" alt="block" />
               )}
             </button>
-          </div> */}
+          </div>
 
           <Tooltip className="tooltip-action" id="delete" />
           <button
@@ -379,8 +375,6 @@ export const UserIndex = () => {
             onRowDoubleClick={(row) => {
               getUserById(row?.id);
               setShowViewModal(true);
-              // Call whatever function you want on double click
-              // Example: open edit modal, navigate to detail page, etc.
             }}
           />
 
@@ -410,15 +404,15 @@ export const UserIndex = () => {
               showModal={!!blockUserModal}
               closeModal={() => setBlockUserModal(null)}
               title={`Are you sure you want to ${
-                blockUserModal?.status === '3' ? 'unblock' : 'block'
+                blockUserModal?.status === '2' ? 'unblock' : 'block'
               } ${renderName(blockUserModal)}?`}
               handleAction={async () => {
-                const newStatus = blockUserModal?.status === '3' ? '1' : '3';
+                const newStatus = blockUserModal?.status === '2' ? '1' : '2';
                 await patchUser(
                   blockUserModal?.id,
                   { status: newStatus },
                   `User ${
-                    newStatus === '3' ? 'blocked' : 'unblocked'
+                    newStatus === '2' ? 'blocked' : 'unblocked'
                   } successfully`
                 );
                 setBlockUserModal(null);

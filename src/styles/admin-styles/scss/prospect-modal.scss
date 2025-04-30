@@ -1,6 +1,7 @@
 @import "partials/partials";
 
 $primary-font:"Poppins", sans-serif;
+.common-admin-modal{
  .modal-header{
     border-bottom: none;
     font-size: 24px;
@@ -41,7 +42,7 @@ $primary-font:"Poppins", sans-serif;
   }
   
   .modal-content {
-   padding: 63px 75px;
+   padding: 63px 50px;
    border-radius: 23px;
    @media($sm-1679){
     padding: 40px;
@@ -318,4 +319,5 @@ span.error.text-danger{
   @media ($sm-1199){
     margin-bottom: 20px;
   }
+}
 }  

@@ -82,6 +82,7 @@
                 max-width: 100%;
             }
             .modal-content {
+                padding: 0;
                 .modal-hdr {
                     border: none;
                     padding: 53px 53px 33px;
@@ -134,11 +135,16 @@
                             @media ($sm-1199){
                                 height: 40px;
                             }
+                            &.txt-desc{
+                                height: 100px;
+                            }
                         }
+
                         .fetch-data-wrp{
                             .inner-radio-wrp{
                                 display: flex;
                                 margin-top: 30px;
+                                flex-wrap: wrap;
                                 @media ($sm-1679){
                                     margin-top: 25px;
                                 }
@@ -222,6 +228,18 @@
                             margin-bottom: 20px;
                             display: flex;
                             flex-direction: column;
+                            @media ($sm-1679){
+                                padding: 20px;
+                            }
+                            @media ($sm-1441){
+                                padding: 15px;
+                            }
+                            @media ($sm-1199){
+                                padding: 10px;
+                            }
+                            @media ($sm-767){
+                                padding: 10px 0px;
+                            }
                             .content-area{
                                 padding-right: 60px;
                                 font-size: 13px;
@@ -277,6 +295,62 @@
                             @media ($lg-992){
                             padding-left: 6.5px;
                             padding-right: 6.5px;
+                            }
+                        }
+                        .uploader {
+                            border: 2px dashed #00aaff;
+                            width: 100%;
+                            border-radius: 8px;
+                            padding: 35px 20px;
+                            text-align: center;
+                            cursor: pointer;
+                            margin: auto;
+                            transition: background-color 0.2s ease;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            .fileinp{
+                                display: none;
+                            }
+                            .upload-icon {
+                              margin-bottom: 23px;
+                              @media ($sm-1679) {
+                                margin-bottom: 20px;
+                              }
+                              @media ($sm-1199) {
+                                margin-bottom: 15px;
+                              }
+                              @media ($sm-579) {
+                                margin-bottom: 10px;
+                              }
+                              img {
+                                max-width: 40px;
+                              }
+                            }
+                            .title-txt {
+                              color: #000000;
+                              font-weight: 500;
+                              font-size: 16px;
+                              margin: 0 0 6px;
+                              @media ($sm-1679) {
+                                font-size: 15px;
+                              }
+                              @media ($sm-1199) {
+                                font-size: 14px;
+                              }
+                              @media ($sm-579) {
+                                font-size: 13px;
+                              }
+                            }
+                            .subtext {
+                              font-size: 13px;
+                              color: $contentColor;
+                              font-weight: 300;
+                              margin-bottom: 0px;
+                              @media ($sm-579) {
+                                font-size: 12px;
+                              }
                             }
                         }
                         .upload-wrp {
@@ -1393,6 +1467,10 @@
                         }
                     }
                 }
+                .btn-close{
+                    background: url(../../../../public/img/blue-close-btn.svg);
+                    background-size: contain;
+                }
             }
             .modal-body {
                 padding: 73px 53px 47px;
@@ -1564,6 +1642,342 @@
                   
 
             }
+        }
+    }
+}
+&.generate-logo-modal-wrap {
+    .modal-dialog {
+        @media (min-width:1200px){
+            max-width: 1100px;
+        }
+        @media (min-width:1500px){
+            max-width: 1400px;
+        }
+        @media (max-width: 767px){
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .modal-content {
+            background: #fff;
+            .modal-hdr {
+                .modal-title {
+                    color: #003171;
+                }
+            }
+        }
+        .modal-content {
+            .modal-body {
+                .prompt-wrp {
+                    display: flex;
+                    flex-direction: column;
+                    .form-label{
+                        margin-bottom: 16px;
+                        @media ($sm-991){
+                            margin-bottom: 10px;
+                        }
+                    }
+                    .prompt-text {
+                        color: #000000;
+                        font-size: 14px;
+                        line-height: 24px;
+                        font-weight: 400;
+                        border: 1px solid rgba(0, 0, 0, 0.06);
+                        padding: 35px;
+                        margin: 0 0 0 0;
+                        background: rgba(161, 161, 161, 0.04);
+                        height: 245px;
+                        @media ($sm-1679) { 
+                            padding: 30px;
+                        }
+                        @media ($sm-1441) { 
+                            padding: 25px;
+                        }
+                        @media ($sm-1199) { 
+                            padding: 20px;
+                        }
+                        @media ($sm-767) { 
+                            height: auto;
+                        }
+                    }
+                }
+                .logo-listing-blk {
+                    display: flex;
+                    flex-wrap: wrap;
+                    margin-left: -6px;
+                    margin-right: -6px;
+                    margin-top: 46px;
+                    @media ($sm-1679){
+                        margin-left: -5px;
+                        margin-right: -5px;
+                        margin-top: 40px;
+                    }
+                    @media ($sm-1441){
+                        margin-top: 35px;
+                    }
+                    @media ($sm-1199){
+                        margin-top: 30px;
+                    }
+                    @media ($sm-991){
+                        margin-top: 25px;
+                    }
+                    @media ($sm-767){
+                        margin-top: 20px;
+                    }
+                    @media ($sm-479){
+                        flex-direction: column;
+                        margin-top: 10px;
+                    }
+                    .logos {
+                        background-color: #eeeeee4d;
+                        border-radius: 10px;
+                        flex: 0 0 auto;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: calc((100% / 6) - 12px);
+                        margin: 0 6px;
+                        min-height: 95px;
+                        border: 1.17px solid transparent;
+                        position: relative;
+                        @media ($sm-1679){
+                            width: calc((100% / 6) - 12px);
+                        }
+                        @media ($sm-1199){
+                            width: calc((100% / 5) - 10px);
+                            margin: 0 5px;
+                        }
+                        @media ($sm-991){
+                            width: calc((100% / 4) - 16px);
+                            margin: 0 8px;
+                        }
+                        @media ($sm-579){
+                            width: calc((100% / 2) - 10px);
+                            margin: 5px;
+                        }
+                        @media ($sm-479){
+                            width: 100%;
+                            margin: 5px 0;
+                            min-height:60px;
+                        }
+                        .close-btn{
+                            width: 29px;
+                            height: 29px;
+                            position: absolute;
+                            right: -10px;
+                            top: -10px;
+                            @media ($sm-1679){
+                                width: 25px;
+                                height: 25px;
+                            }
+                            @media ($sm-1199){
+                                width: 20px;
+                                height: 20px;
+                            }
+                            img{
+                                width: 100%;
+                                height: 100%;
+                                object-fit: contain;
+                            }
+                        }
+                        img {
+                            max-width: 124px;
+                            height: auto;
+                            @media ($sm-1679){
+                                max-width: 100px;
+                            }
+                            @media ($sm-1199){
+                                max-width: 80px;
+                            }
+                        }
+                        &:hover {
+                            background:
+                                linear-gradient(#fafafa, white) padding-box,
+                                // inner background
+                                linear-gradient(
+                                        107.56deg,
+                                        rgba(18, 18, 18, 0.95) 0%,
+                                        rgba(28, 64, 111, 0.95) 40.58%,
+                                        rgba(40, 121, 227, 0.95) 100%
+                                    )
+                                    border-box; // border gradient
+                            border: 1.17px solid transparent;
+                            border-radius: 10px;
+                        }
+                    }
+                }
+                .banner-listing-blk {
+                    display: flex;
+                    flex-wrap: wrap;
+                    margin-left: -22px;
+                    margin-right: -22px;
+                    margin-top: 36px;
+                    background-color: #F8F8F7;
+                    border-radius: 6px;
+                    @media ($sm-1679){
+                        margin-left: -5px;
+                        margin-right: -5px;
+                        margin-top: 30px;
+                    }
+                    @media ($sm-1441){
+                        margin-top: 25px;
+                    }
+                    @media ($sm-1199){
+                        margin-top: 20px;
+                    }
+                    @media ($sm-991){
+                        margin-top: 15px;
+                    }
+                    @media ($sm-479){
+                        flex-direction: column;
+                        margin-top: 10px;
+                    }
+                    .banners {
+                        background-color: #eeeeee4d;
+                        border-radius: 10px;
+                        flex: 0 0 auto;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: calc((100% / 4) - 22px);
+                        margin: 0 11px;
+                        min-height: 95px;
+                        border: 1.17px solid transparent;
+                        position: relative;
+                        cursor: pointer;
+                        @media ($sm-1679){
+                            width: calc((100% / 4) - 18px);
+                            margin: 0 9px;
+                            min-height: 60px;
+                        }
+                        @media ($sm-991){
+                            width: calc((100% / 2) - 16px);
+                            margin: 0 8px 8px;
+                            min-height: 60px;
+                        }
+                        @media ($sm-579){
+                            width: calc((100% / 2) - 10px);
+                            margin: 5px;
+                        }
+                        @media ($sm-479){
+                            width: 100%;
+                            margin: 5px 0;
+                            min-height:50px;
+                        }
+                        .close-btn{
+                            width: 29px;
+                            height: 29px;
+                            position: absolute;
+                            right: -10px;
+                            top: -10px;
+                            cursor: pointer;
+                            @media ($sm-1679){
+                                width: 25px;
+                                height: 25px;
+                            }
+                            @media ($sm-1199){
+                                width: 20px;
+                                height: 20px;
+                            }
+                            img{
+                                width: 100%;
+                                height: 100%;
+                                object-fit: contain;
+                            }
+                        }
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            border-radius: 6px;
+                        }
+                        &:hover {
+                            background:
+                                linear-gradient(#fafafa, white) padding-box,
+                                // inner background
+                                linear-gradient(
+                                        107.56deg,
+                                        rgba(18, 18, 18, 0.95) 0%,
+                                        rgba(28, 64, 111, 0.95) 40.58%,
+                                        rgba(40, 121, 227, 0.95) 100%
+                                    )
+                                    border-box; // border gradient
+                            border: 1.17px solid transparent;
+                            border-radius: 10px;
+                        }
+                    }
+                }
+            }
+            .modal-hdr .btn-close {
+                background: url(../img/modal-close-icon.svg) no-repeat center;
+            }
+            .modal-footer {
+                padding-top: 46px;
+                @media ($sm-1679){
+                    padding-top: 30px;
+                }
+                @media ($sm-1199){
+                    padding-top: 20px;
+                }
+                .btn{
+                    &.btn-primary{
+                        min-width: 157px;
+                        height: 41px;
+                        color: $white;
+                        display: flex;
+                        align-items: center;
+                        border-radius: 20px;
+                        font-weight: 500;
+                        flex: 0 0 auto;
+                        font-size: 18px;
+                        justify-content: center;
+                        @media ($sm-1679){
+                            height: 38px;
+                            font-size: 16px;
+                        }
+                        @media ($sm-1199){
+                            height: 36px;
+                            font-size: 15px;
+                        }
+                        @media ($sm-991){
+                            font-size: 14px;
+                        }
+                        @media ($sm-579){
+                            height: 34px;
+                            font-size: 13px;
+                        }
+                        @media (max-width:360px){
+                            flex-grow: 1;
+                        }
+                        &.generate{
+                            min-width: 199px;
+                            justify-content: center;
+                            padding: 10px 20px;
+                            .icon{
+                                margin-left: 13px;
+                                width: 23px;
+                                img{
+                                    max-width: 100%;
+                                }
+                            }
+                        }
+                        .icon{
+                            margin-left: 16px;
+                            width: 13px;
+                            display: flex;
+                            img{
+                                max-width: 18px;
+                                @media ($sm-1441){
+                                    width: 16px;
+                                }
+                                @media ($sm-1199){
+                                    width: 14px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
         }
     }
 }

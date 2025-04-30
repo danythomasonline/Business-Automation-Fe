@@ -9,7 +9,17 @@ const View = () => {
 
   const [isOPenModal, setIsOpenModal] = useState(false);
 
-  const { getByIdBusiness, businessDetail } = businessStore();
+  console.log('isOPenModal', isOPenModal);
+
+  const {
+    getByIdBusiness,
+    businessDetail,
+    postPlanOfAction,
+    PlanOfActionData,
+    isLoadingPlanOfAction,
+  } = businessStore();
+
+  console.log('businessDetail', businessDetail);
 
   useEffect(() => {
     if (id) {
@@ -39,26 +49,28 @@ const View = () => {
           </button>
           <div className="brand-logo">
             <img
-              src={businessDetail.logo || '/img/no-image-category.png'}
+              src={businessDetail?.logo || '/img/no-image-category.png'}
               alt=""
             />
           </div>
           <div className="box-title">
-            {businessDetail.name || 'Business Name'}
+            {businessDetail?.name || 'Business Name'}
           </div>
           <div className="split-blk-wrp">
             <div className="split-blks">
               <div className="box-desc">
-                {businessDetail.description || 'No description provided.'}
+                {businessDetail?.description?.length > 100
+                  ? businessDetail?.description?.slice(0, 100) + '...'
+                  : businessDetail?.description}
               </div>
               <div className="box-url">
                 <a
                   className="link"
-                  href="http://support.google.com/google-ads"
+                  href={businessDetail?.domain}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  "/google-ads" in "http://support.google.com/google-ads"
+                  {businessDetail?.domain}
                 </a>
               </div>
             </div>
@@ -66,13 +78,13 @@ const View = () => {
               <div className="category-list">
                 <span>Created Date :</span>
                 <span className="list-item">
-                  {formatDate(businessDetail.created_at)}
+                  {formatDate(businessDetail?.created_at)}
                 </span>
               </div>
               <div className="category-list">
                 <span>Subcategory :</span>
                 <span className="list-item">
-                  {businessDetail.sub_category_name || 'N/A'}
+                  {businessDetail?.sub_category_name || 'N/A'}
                 </span>
               </div>
             </div>
@@ -80,7 +92,7 @@ const View = () => {
               <div className="category-list">
                 <span>Category:</span>
                 <span className="list-item">
-                  {businessDetail.category_name || 'N/A'}
+                  {businessDetail?.category_name || 'N/A'}
                 </span>
               </div>
               <div className="list-items">
@@ -110,10 +122,10 @@ const View = () => {
                 <span>Status :</span>
                 <span
                   className={`list-item ${
-                    businessDetail.status === '1' ? 'approved' : ''
+                    businessDetail?.status === '1' ? 'approved' : ''
                   }`}
                 >
-                  {businessDetail.status === '1' ? 'Approved' : 'Pending'}
+                  {businessDetail?.status === '1' ? 'Approved' : 'Pending'}
                 </span>
               </div>
             </div>
@@ -129,9 +141,18 @@ const View = () => {
           <div className="navigate-blk">
             <button
               className="btn btn-primary generate"
-              onClick={() => setIsOpenModal(true)}
+              onClick={() => {
+                if (businessDetail?.id) {
+                  postPlanOfAction({
+                    id: businessDetail?.id,
+                    url: businessDetail?.domain,
+                    description: businessDetail.description,
+                  });
+                  setIsOpenModal(true);
+                }
+              }}
             >
-              View Startup Guide
+              {isLoadingPlanOfAction ? 'Loading' : 'View Startup Guide'}
               <span className="icon">
                 <img src="/img/build-ai-icon-small.svg" alt="" />
               </span>
@@ -139,9 +160,10 @@ const View = () => {
           </div>
         </div>
       </div>
-      {isOPenModal && (
+      {isOPenModal && PlanOfActionData?.length && (
         <StartUpGuideModal
-          showModal={isOPenModal}
+          PlanOfActionData={PlanOfActionData}
+          showModal={isOPenModal && PlanOfActionData?.length}
           closeModal={() => setIsOpenModal(false)}
         />
       )}

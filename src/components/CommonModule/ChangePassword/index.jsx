@@ -33,7 +33,7 @@ const ChangePassword = () => {
 
     return (
         <div className="page-body">
-            <div className="container-fluid">
+            <div className="container custom-container">
                 <div className="row ">
                     <div className="profile-sec">
                         <div className="top-head">Change Password</div>
@@ -44,19 +44,20 @@ const ChangePassword = () => {
                                         <div className="mb ">
                                             <div className="permInputs row ">
                                                 <div className="col">
-                                                    <div className="form-floating desig-inp">
+                                                    <div className="desig-inp">
+                                                    <label className='form-label' for="floatingInput">Old password</label>
                                                         <input
                                                             type="password"
                                                             className="form-control"
                                                             id="floatingName"
                                                             value={oldPassword}
                                                             onChange={(e) => setOldPassword(e.target.value)}
-                                                        />
-                                                        <label for="floatingInput">Old password</label>
+                                                        />                             
                                                     </div>
                                                 </div>
                                                 <div className="col">
-                                                    <div className="form-floating desc-input">
+                                                    <div className="desig-inp">
+                                                    <label className='form-label' for="floatingPassword">New Password</label>
                                                         <input
                                                             type="password"
                                                             className="form-control"
@@ -64,11 +65,11 @@ const ChangePassword = () => {
                                                             value={newPassword}
                                                             onChange={(e) => setNewPassword(e.target.value)}
                                                         />
-                                                        <label for="floatingPassword">New Password</label>
                                                     </div>
                                                 </div>
                                                 <div className="col">
-                                                    <div className="form-floating desc-input">
+                                                    <div className="desig-inp">
+                                                    <label className='form-label' for="floatingPassword">Re-enter the new password</label>
                                                         <input
                                                             type="password"
                                                             className="form-control"
@@ -76,7 +77,6 @@ const ChangePassword = () => {
                                                             value={confirmPassword}
                                                             onChange={(e) => setConfirmPassword(e.target.value)}
                                                         />
-                                                        <label for="floatingPassword">Re-enter the new password</label>
                                                     </div>
                                                 </div>
                                             </div>

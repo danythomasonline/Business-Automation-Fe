@@ -4,9 +4,10 @@ import '../../../../styles/user-styles/scss/modal.scss';
 
 export default function StartUpGuideModal({
   closeModal,
-  showModal = false,
-  isEdit,
+  showModal,
+  PlanOfActionData,
 }) {
+  console.log('PlanOfActionData', PlanOfActionData);
   const renderHeader = () => (
     <>
       <h1 className="modal-title" id="paymentSuccessModalLabel">

@@ -5,6 +5,8 @@ import CommonStore from '../../../../store/commonReducer';
 import Select from 'react-select';
 import { v4 as uuidv4 } from 'uuid';
 import { getItem } from '../../../../helpers/localStorage';
+import CreateLogoModal from './CreateLogoModal';
+import uploadIcon from '../../../../../public/img/upload-icon.svg';
 
 export default function AddEditModal({
   closeModal,
@@ -26,6 +28,7 @@ export default function AddEditModal({
   });
   const [fileData, setFileData] = useState({});
   const authData = JSON.parse(getItem('authData'));
+  const [isDescriptionEditable, setIsDescriptionEditable] = useState(false);
   const {
     postBusinessDescription,
     postResponseData,
@@ -46,10 +49,9 @@ export default function AddEditModal({
     getSubCategoryByCategory,
     isLoading,
   } = CommonStore();
-
   const [errors, setErrors] = useState({});
   const [id, setId] = useState('');
-
+  const [showAiModal, setShowAiModal] = useState(false);
   const categoryOptions = (
     categoryData?.data?.map((c) => ({
       value: c.id,
@@ -63,6 +65,19 @@ export default function AddEditModal({
       label: sc.name,
     })) || []
   ).concat({ value: 'other', label: 'Other' });
+  const categoryName =
+    formDataValue?.category === 'other'
+      ? formDataValue?.otherCategory || ''
+      : categoryData?.data?.find(
+          (category) => category.id === formDataValue.category
+        )?.name || '';
+
+  const subCategoryName =
+    formDataValue?.subCategory === 'other'
+      ? formDataValue?.otherSubcategory || ''
+      : subCategorySelectOptions?.find(
+          (subCategory) => subCategory.value === formDataValue.subCategory
+        )?.label || '';
 
   useEffect(() => {
     getAllCategory();
@@ -103,7 +118,7 @@ export default function AddEditModal({
         description: postResponseData?.data?.Buisness_Content,
       });
     }
-    if (postResponseData?.data && !id) {
+    if (postResponseData?.data && formDataValue?.descType === 'ai' && !id) {
       const formData = new FormData();
       formData.append('ai_uid', formDataValue?.ai_uid);
       postBusiness(formData);
@@ -120,19 +135,18 @@ export default function AddEditModal({
       });
     }
 
-    // if (name === 'descType') {
-    //   setFormDataValue((prev) => ({
-    //     ...prev,
-    //     // description: '',
-    //     // manual_desc: value === 'auto' ? '' : prev.manual_desc,
-    //     [name]: value,
-    //   }));
-    // } else {
-    setFormDataValue((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    // }
+    if (name === 'descType' && value === 'auto' && validate('auto')) {
+      setFormDataValue((prev) => ({
+        ...prev,
+        description: value === 'auto' ? '' : prev.description,
+        [name]: value,
+      }));
+    } else {
+      setFormDataValue((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
   };
 
   const validate = (descType = '') => {
@@ -268,9 +282,18 @@ export default function AddEditModal({
     }
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
-
     const successMessage = 'Business Added Successfully';
-
+    if (formDataValue?.descType === 'auto') {
+      const commonData = {
+        project_name: formDataValue.projectName,
+        ai_uid: formDataValue?.ai_uid || uuidv4(),
+        user_id: authData?.id,
+        url: formDataValue.url,
+        category: categoryName,
+        subcategory: subCategoryName,
+      };
+      postBusinessDescription(commonData);
+    }
     if (isEditing) {
       patchBusiness(id, formData, successMessage);
     } else {
@@ -284,44 +307,29 @@ export default function AddEditModal({
     </h1>
   );
   const handleGenerateDesc = () => {
-    if (!formDataValue?.descType) {
-      setErrors({ ...errors, descType: 'Required Field' });
-    } else {
-      if (validate(formDataValue?.descType)) {
-        const categoryName =
-          formDataValue?.category === 'other'
-            ? formDataValue?.otherCategory || ''
-            : categoryData?.data.find(
-                (category) => category.id === formDataValue.category
-              )?.name || '';
+    if (validate('ai')) {
+      setFormDataValue({ ...formDataValue, descType: 'ai' });
 
-        const subCategoryName =
-          formDataValue?.subCategory === 'other'
-            ? formDataValue?.otherSubcategory || ''
-            : subCategorySelectOptions.find(
-                (subCategory) => subCategory.value === formDataValue.subCategory
-              )?.label || '';
-        const uniqueId = uuidv4();
-        const commonData = {
-          project_name: formDataValue.projectName,
-          ai_uid: formDataValue?.ai_uid || uniqueId,
-          user_id: authData?.id,
-        };
-        if (!formDataValue?.ai_uid)
-          setFormDataValue({ ...formDataValue, ai_uid: uniqueId });
+      const uniqueId = uuidv4();
+      const commonData = {
+        project_name: formDataValue.projectName,
+        ai_uid: formDataValue?.ai_uid || uniqueId,
+        user_id: authData?.id,
+      };
+      if (!formDataValue?.ai_uid)
+        setFormDataValue({ ...formDataValue, ai_uid: uniqueId });
 
-        const postData =
-          formDataValue?.descType === 'auto'
-            ? { ...commonData, url: formDataValue.url }
-            : {
-                ...commonData,
-                category: categoryName,
-                subcategory: subCategoryName,
-                description: formDataValue.description,
-              };
+      const postData =
+        formDataValue?.descType === 'auto'
+          ? { ...commonData, url: formDataValue.url }
+          : {
+              ...commonData,
+              category: categoryName,
+              subcategory: subCategoryName,
+              description: formDataValue.description,
+            };
 
-        postBusinessDescription(postData);
-      }
+      postBusinessDescription(postData);
     }
   };
 
@@ -553,11 +561,58 @@ export default function AddEditModal({
           </div>
         </div>
       </div>
+      <div className="row">
+        <div className="col">
+          <div className="form-group">
+            <label htmlFor="description" className="form-label req">
+              Description
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              className={`form-control txt-desc ${
+                errors?.description ? 'error-border' : ''
+              }`}
+              value={formDataValue?.description || ''}
+              onChange={handleChange}
+              rows="4"
+              disabled={
+                (formDataValue?.descType === 'ai' && !isDescriptionEditable) ||
+                formDataValue?.descType === 'auto'
+              }
+            />
+            {console.log(
+              formDataValue?.descType,
+              formDataValue?.descType === 'ai',
+              !isDescriptionEditable
+            )}
+            {formDataValue?.descType === 'ai' && (
+              <button
+                type="button"
+                className="edit-icon-btn"
+                onClick={() => setIsDescriptionEditable(true)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  marginLeft: '8px',
+                  cursor: 'pointer',
+                }}
+                title="Edit"
+              >
+                Edit
+              </button>
+            )}
+            {errors?.description && (
+              <div className="error">{errors.description}</div>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div className="row">
         <div className="col fetch-data-wrp">
           <div className="form-group">
-            <label className="form-label req">Description</label>
+            {/* <label className="form-label req">Description</label> */}
             <div className="inner-radio-wrp">
               <div className="form-check form-check-inline">
                 <input
@@ -581,13 +636,13 @@ export default function AddEditModal({
                   id="descAI"
                   value="ai"
                   checked={formDataValue.descType === 'ai'}
-                  onChange={handleChange}
+                  onChange={handleGenerateDesc}
                 />
                 <label className="form-check-label" htmlFor="descAI">
                   Generate With AI
                 </label>
               </div>
-              <div className="generate-data-blk" style={{ border: 'none' }}>
+              {/* <div className="generate-data-blk" style={{ border: 'none' }}>
                 <div className="btn-blk">
                   <button
                     className="btn btn-secondary"
@@ -604,64 +659,26 @@ export default function AddEditModal({
                     Generate
                   </button>
                 </div>
-              </div>
+              </div> */}
             </div>
             {errors?.descType && <div className="error">{errors.descType}</div>}
           </div>
         </div>
       </div>
 
-      {/* <div className="row">
+      <div className="row">
         <div className="col">
-          <div className="generate-data-blk">
-            <div className="content-area">{formDataValue.description}</div>
-            <div className="btn-blk">
-              <button
-                className="btn btn-secondary"
-                onClick={handleGenerateDesc}
-                disabled={isBusinessDescriptionLoading}
-              >
-                {isBusinessDescriptionLoading ? (
-                  <span
-                    className="spinner-border spinner-border-sm me-2"
-                    role="status"
-                    aria-hidden="true"
-                  ></span>
-                ) : null}
-                Generate
-              </button>
+        <div className="uploader">
+            <input className='fileinp' type="file" id="fileElem" multiple="" accept=".svg,.jpg,.jpeg,.png" hidden="" />
+            <label for="fileElem" class="uploader-content">
+                                        <div class="upload-icon">
+                                            <img src={uploadIcon} alt="upload icon" />
+                                        </div>
+                                      <p class="title-txt">Click here to upload your logo or drag</p>
+                                      <p class="subtext">Supported Format: SVG, JPG, PNG (10mb each)</p>
+                                    </label>
             </div>
-          </div>
-        </div>
-      </div> */}
-
-      <div className="row">
-        <div className="col">
-          <div className="form-group">
-            <label htmlFor="description" className="form-label req">
-              Description
-            </label>
-            <textarea
-              id="description"
-              name="description"
-              className={`form-control ${
-                errors?.description ? 'error-border' : ''
-              }`}
-              value={formDataValue?.description || ''}
-              onChange={handleChange}
-              rows="4"
-              // disabled={formDataValue?.descType === 'auto'}
-            />
-            {errors?.description && (
-              <div className="error">{errors.description}</div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="row">
-        <div className="col">
-          <div className="upload-wrp">
+          {/* <div className="upload-wrp">
             <div className="delete-blk">
               {fileData.uploadPreview && (
                 <button className="btn btn-delete" onClick={handleDeleteFile}>
@@ -698,7 +715,7 @@ export default function AddEditModal({
                 </span>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -721,6 +738,17 @@ export default function AddEditModal({
           >
             Create Logo
           </a>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setShowAiModal(true)}
+          >
+            Generate with AI
+          </button>
         </div>
       </div>
     </div>
@@ -751,18 +779,32 @@ export default function AddEditModal({
   );
 
   return (
-    <CustomModal
-      className="modal fade add-asset-modal bussiness-modal"
-      dialgName="modal-dialog-scrollable"
-      contentClassName="modal-content"
-      show={showModal}
-      closeModal={closeModal}
-      body={renderBody()}
-      header={renderHeader()}
-      defaultHeader={isEdit ? 'Edit Category' : 'Add Category'}
-      headerClass="modal-hdr"
-      createModal
-      footer={renderFooter()}
-    />
+    <>
+      <CustomModal
+        className="modal fade add-asset-modal bussiness-modal"
+        dialgName="modal-dialog-scrollable"
+        contentClassName="modal-content"
+        show={showModal}
+        closeModal={closeModal}
+        body={renderBody()}
+        header={renderHeader()}
+        defaultHeader={isEdit ? 'Edit Category' : 'Add Category'}
+        headerClass="modal-hdr"
+        createModal
+        footer={renderFooter()}
+      />
+      {showAiModal ? (
+        <CreateLogoModal
+          showModal={showAiModal}
+          close={() => setShowAiModal()}
+          data={formDataValue}
+          handleSelectImage={(imgPath) => {
+            if (imgPath) {
+              setFormDataValue({ ...formDataValue, logo: imgPath });
+            }
+          }}
+        />
+      ) : null}
+    </>
   );
 }
