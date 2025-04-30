@@ -4,7 +4,7 @@ import loginStore from '../../../store/loginReducer';
 import CommonActionModal from '../../../Common/CommonActionModal';
 import { Tooltip } from 'react-tooltip';
 
-const Sidemenu = () => {
+const Sidemenu = ({ isExpanded, setIsExpanded }) => {
   const { logOutAction } = loginStore();
   const location = useLocation();
 
@@ -46,7 +46,6 @@ const Sidemenu = () => {
     },
   ];
 
-  const [isExpanded, setIsExpanded] = useState(true);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
 
   // ✅ Set correct initial sidebar state on mount and on resize
