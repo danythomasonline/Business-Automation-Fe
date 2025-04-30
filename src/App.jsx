@@ -17,7 +17,9 @@ function App() {
   }, [success, error]);
 
   useEffect(() => {
-    getUserById(authData?.id);
+    if (authData?.id) {
+      getUserById(authData?.id);
+    }
   }, []);
 
   return (
