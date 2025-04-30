@@ -762,7 +762,7 @@ export default function AddEditModal({
             className="btn btn-primary generate"
             onClick={() => setShowAiModal(true)}
           >
-            Generate with AI
+            Create Logo
             <span class="icon"><img alt="" src="/img/build-ai-icon-small.svg" /></span>
           </button>
         </div>
