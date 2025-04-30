@@ -98,9 +98,9 @@ export const UserIndex = () => {
 
   const USER_STATUS = {
     // DELETED: '0',
-    APPROVED: '1',
-    PENDING: '2',
-    REJECTED: '3',
+    ACTIVE: '1',
+    BLOCKED: '2',
+    PENDING: '3',
   };
 
   const handleSearchChange = (e) => {
@@ -128,9 +128,9 @@ export const UserIndex = () => {
 
   const statusOptions = [
     // { label: 'DELETED', value: '0' },
-    { label: 'APPROVED', value: '1' },
-    { label: 'PENDING', value: '2' },
-    { label: 'REJECTED', value: '3' },
+    { label: 'ACTIVE', value: '1' },
+    { label: 'BLOCKED', value: '2' },
+    { label: 'PENDING', value: '3' },
   ];
 
   const selectRef = useRef(null);
@@ -157,51 +157,51 @@ export const UserIndex = () => {
     if (editingStatusUserId === row.id) {
       return (
         <div className="status">
-        <div className="loan-status-wrp" ref={selectRef}>
-          <CustomSelect
-            name="status"
-            options={statusOptions}
-            value={statusOptions.find((opt) => opt.value === row.status)}
-            isLoading={patchUserLoading}
-            onChange={(selected) => {
-              const selectedValue = selected.value;
-              if (selectedValue !== row.status) {
-                patchUser(row?.id, { status: selectedValue }, null, () => {
+          <div className="loan-status-wrp" ref={selectRef}>
+            <CustomSelect
+              name="status"
+              options={statusOptions}
+              value={statusOptions.find((opt) => opt.value === row.status)}
+              isLoading={patchUserLoading}
+              onChange={(selected) => {
+                const selectedValue = selected.value;
+                if (selectedValue !== row.status) {
+                  patchUser(row?.id, { status: selectedValue }, null, () => {
+                    setEditingStatusUserId(null);
+                  });
+                } else {
                   setEditingStatusUserId(null);
-                });
-              } else {
-                setEditingStatusUserId(null);
-              }
-            }}
-            disabled={patchUserLoading}
-            classNamePrefix="react-select"
-            isSearchable={false}
-            isClearable={false}
-            showIndicator
-            isDisabled={false}
-          />
-        </div>
+                }
+              }}
+              disabled={patchUserLoading}
+              classNamePrefix="react-select"
+              isSearchable={false}
+              isClearable={false}
+              showIndicator
+              isDisabled={false}
+            />
+          </div>
         </div>
       );
     }
 
     return (
       <>
-      <div className="status">
-        <button
-          className={`btn btn-status ${
-            statusName ? statusName.toLowerCase() : ''
-          }`}
-        >
-          {statusName || 'Unknown'}
-        </button>
-        <img
-          className="edit-btn"
-          onClick={() => setEditingStatusUserId(row.id)}
-          src={editPenIcon}
-          alt="edit"
-        />
-      </div>
+        <div className="status">
+          <button
+            className={`btn btn-status ${
+              statusName ? statusName.toLowerCase() : ''
+            }`}
+          >
+            {statusName || 'Unknown'}
+          </button>
+          <img
+            className="edit-btn"
+            onClick={() => setEditingStatusUserId(row.id)}
+            src={editPenIcon}
+            alt="edit"
+          />
+        </div>
       </>
     );
   };
