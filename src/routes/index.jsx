@@ -37,7 +37,7 @@ export const router = createBrowserRouter([
             element: <LandingPage />,
           },
           {
-            path: '/login/admin',
+            path: '/admin-login',
             element: <AdminLogin />,
           },
           {

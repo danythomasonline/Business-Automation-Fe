@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Slider from 'react-slick';
 
 // Landing page styles
@@ -22,8 +22,7 @@ import { NavLink } from 'react-router-dom';
 const LandingPage = () => {
   const containerRef = useRef(null);
   const a = useCustomScrollbar();
-
-  console.log(a);
+  const [menu, setMenu] = useState(false);
 
   return (
     <>
@@ -39,7 +38,7 @@ const LandingPage = () => {
               <nav className="menu-wrap navbar navbar-expand-lg">
                 <div className="navbar navbar-expand-lg">
                   <div
-                    className="collapse navbar-collapse"
+                    className={`navbar-collapse ${menu ? 'show' : 'collapse'}`}
                     id="navbarSupportedContent"
                   >
                     <ul>
@@ -51,8 +50,8 @@ const LandingPage = () => {
                       </li>
                       <li className="button-li">
                         <div className="button-wrap">
-                          <NavLink to="login" className="btn btn-trans">
-                            <span>Sign In</span>
+                          <NavLink to="signup" className="btn btn-trans">
+                            <span>Sign Up</span>
                           </NavLink>
                           <NavLink to="login" className="btn btn-blue-grad">
                             <span>Login</span>
@@ -65,8 +64,8 @@ const LandingPage = () => {
               </nav>
 
               <div className="button-wrap">
-                <NavLink to="login" className="btn btn-trans">
-                  <span>Sign In</span>
+                <NavLink to="signup" className="btn btn-trans">
+                  <span>Sign Up</span>
                 </NavLink>
                 <NavLink to="login" className="btn btn-blue-grad">
                   <span>Login</span>
@@ -81,6 +80,7 @@ const LandingPage = () => {
                 aria-controls="navbarSupportedContent"
                 aria-expanded="false"
                 aria-label="Toggle navigation"
+                onClick={() => setMenu(!menu)}
               >
                 {/* <!-- <img src="img/menu.svg" alt="" className="img"/>  */}
                 <span className="icon-bar top-bar"></span>

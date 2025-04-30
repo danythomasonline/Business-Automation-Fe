@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import dashboardStore from '../../../store/dashboardReducer';
+import userStore from '../../../store/userReducer';
 
 const Dashboard = () => {
   const { getDashboardData, dashboardData } = dashboardStore();
+  const { userDetail } = userStore();
 
   const dashboardConfig = {
     users_count: { label: 'No. Of Users', icon: 'img/user-dash.svg' },
@@ -23,7 +25,9 @@ const Dashboard = () => {
       <div className="prospect">
         <div className="container-fluid">
           <div className="greetings-blk">
-            <div className="greetings-title">Hi Admin 👋</div>
+            <div className="greetings-title">
+              Hi {userDetail?.first_name} {userDetail?.last_name||""} 👋
+            </div>
             <div className="greetings-txt">
               Today is a new day. It's your day. You shape it. Sign in to
               <br /> start managing your projects.
