@@ -259,34 +259,41 @@ export const UserIndex = () => {
       disableViewClick: true,
       cell: ({ row }) => (
         <div className="actions">
-          <Tooltip className="tooltip-action" id="view" />
+          {row.status !== '2' && (
+            <>
+              <Tooltip className="tooltip-action" id="view" />
+              <button
+                class="btn btn-action view"
+                data-tooltip-id="view"
+                data-tooltip-content="View"
+                onClick={() => {
+                  getUserById(row?.id);
+                  setShowViewModal(true);
+                }}
+              >
+                <img src="img/eye-circle.svg" alt="eye" />
+              </button>
+            </>
+          )}
 
-          <button
-            class="btn btn-action view"
-            data-tooltip-id="view"
-            data-tooltip-content="View"
-            onClick={() => {
-              getUserById(row?.id);
-              setShowViewModal(true);
-            }}
-          >
-            <img src="img/eye-circle.svg" alt="eye" />
-          </button>
-          <Tooltip className="tooltip-action" id="edit" />
+          {row.status !== '2' && (
+            <>
+              <Tooltip className="tooltip-action" id="edit" />
+              <button
+                className="btn btn-action edit"
+                onClick={() => {
+                  setSelectedUser(row);
+                  setShowModal(true);
+                }}
+                data-tooltip-id="edit"
+                data-tooltip-content="Edit User"
+              >
+                <img src="img/edit.svg" alt="edit" />
+              </button>
+            </>
+          )}
 
-          <button
-            className="btn btn-action edit"
-            onClick={() => {
-              setSelectedUser(row);
-              setShowModal(true);
-            }}
-            data-tooltip-id="edit"
-            data-tooltip-content="Edit User"
-          >
-            <img src="img/edit.svg" alt="edit" />
-          </button>
-
-          <Tooltip className="tooltip-action" id="block" />
+          {/* <Tooltip className="tooltip-action" id="block" />
           <div
             data-tooltip-id="block"
             data-tooltip-content={
@@ -306,7 +313,7 @@ export const UserIndex = () => {
                 <img src="img/usr-blocked.svg" alt="block" />
               )}
             </button>
-          </div>
+          </div> */}
 
           <Tooltip className="tooltip-action" id="delete" />
           <button
