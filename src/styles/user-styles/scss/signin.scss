@@ -91,6 +91,10 @@
             .content-in-wrp{
                 max-width: 548px;
                 margin: 0 auto;
+                width: 100%;
+                @media ($sm-991){
+                    padding: 0 20px;
+                }
             }
             .title-sec{
                 color: $titleColor;
@@ -520,11 +524,13 @@
             }
             .inner-container{
                 height: auto;
+                overflow: visible;
+                padding: 0;
                 @media ($sm-991){
                     padding: 0;
                 }
                 .content-in-wrp{
-                    max-width: 508px;
+                    max-width: 548px;
                     width: 100%;
                     margin: 0 auto;
                 }
@@ -532,22 +538,23 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    margin-top: 40px;
+                    margin: 20px 0 40px;
                     @media ($sm-1679){
-                        margin-top: 35px;
+                        margin: 15px 0 35px;
                     }
                     @media ($sm-1441){
-                        margin-top: 30px;
+                        margin: 10px 0 30px;
                     }
                     @media ($sm-1199){
-                        margin-top: 25px;
+                        margin: 5px 0 25px;
                     }
                     @media ($sm-579){
-                        margin-top: 20px;
+                        margin: 0px 0 20px;
                     }
+                    
                     .otp-inp{
                         width: 77px;
-                        height: 73px;
+                        height: 73px ;
                         color: #000;
                         font-size: 26px;
                         display: flex;
@@ -560,29 +567,30 @@
                         margin: 0 4px;
                         box-shadow: none;
                         outline: none;
+                        flex-grow: 1;
                         @media ($sm-1679){
-                            width: 72px;
-                            height: 70px;
+                            width: 72px ;
+                            height: 70px ;
                             font-size: 24px;
                         }
                         @media ($sm-1441){
-                            width:60px;
-                            height: 60px;
+                            width:60px ;
+                            height: 80px ;
                             font-size: 22px;
                         }
                         @media ($sm-1199){
-                            width:50px;
-                            height: 50px;
+                            width:50px ;
+                            height: 70px ;
                             font-size: 20px;
                         }
                         @media ($sm-991){
-                            width:40px;
-                            height: 40px;
+                            width:40px ;
+                            height: 60px ;
                             font-size: 18px;
                         }
                         @media ($sm-579){
-                            width:30px;
-                            height: 30px;
+                            width:30px ;
+                            height: 50px ;
                             font-size: 16px;
                         }
                         &.error{
@@ -594,6 +602,7 @@
                 }
                 .btn-wrp{
                     margin-top: 42px;
+                    padding: 0 37px;
                     @media ($sm-1679){
                         margin-top: 35px;
                     }
