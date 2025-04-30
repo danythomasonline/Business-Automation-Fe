@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CustomModal from '../../../../Common/CustomModal';
 import Skeleton from 'react-loading-skeleton';
 import moment from 'moment';
 
 const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
   const renderSkeletonOr = (content) =>
     isLoading ? <Skeleton height={20} /> : content;
 
@@ -19,10 +22,25 @@ const ViewModal = ({ showModal, closeModal, data, isLoading }) => {
     <>
       <div className="col-12 d-flex justify-content-center">
         <div className="round-img">
+          {!imageLoaded && !imageError && (
+            <Skeleton circle height={100} width={100} />
+          )}
           <img
-            src={data?.photo || 'img/user-pic.png'}
+            src={
+              imageError
+                ? 'img/user-pic.png'
+                : data?.photo || 'img/user-pic.png'
+            }
             alt="Profile"
             className="add-modal-img"
+            style={{
+              display: imageLoaded && !imageError ? 'block' : 'none',
+            }}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => {
+              setImageError(true);
+              setImageLoaded(true);
+            }}
           />
         </div>
       </div>
