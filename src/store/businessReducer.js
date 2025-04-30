@@ -35,8 +35,6 @@ const businessStore = create((set, get) => ({
       // Fetch the business list data
       const response = await getBusinessList({ params });
 
-      console.log('API Response:', response?.data?.data?.total); // Log the API response
-
       set((state) => ({
         businessList: {
           count: response?.data?.data?.total,
@@ -116,7 +114,7 @@ const businessStore = create((set, get) => ({
         set({
           existModal: true,
         });
-        get().getBusinessList({});
+        get().getBusinessList({ page: 1, limit: 6 });
         setSuccess(message);
       }
     } catch (error) {
@@ -138,7 +136,7 @@ const businessStore = create((set, get) => ({
         existModal: true,
       });
       setSuccess(response?.data?.message || message);
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({
         isBusinessLoading: false,
@@ -171,7 +169,7 @@ const businessStore = create((set, get) => ({
       await deleteBusiness(id);
       set({ isDeleteLoading: false, exitModal: true });
       setSuccess('Business deleted successfully');
-      get().getBusinessList({});
+      get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({ isDeleteLoading: false });
       setError(error?.data?.message || 'Something went wrong!');
