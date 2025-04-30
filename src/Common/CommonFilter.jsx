@@ -107,7 +107,6 @@ const CommonFilter = ({
             </DateRangePicker>
             <span
               className="calendar-icon position-absolute"
-              style={{ top: '10px', right: '10px' }}
             >
               <img src="img/calend-icon.svg" alt="Calendar" />
             </span>
