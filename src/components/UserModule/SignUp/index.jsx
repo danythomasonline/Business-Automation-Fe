@@ -106,20 +106,20 @@ const SignUp = () => {
 
   return (
     <div className="outer-wrp">
-      <div className="island-wrp">
-        <div className="inner-container">
-          <div className="content-in-wrp">
-            <div className="title-sec">Sign up Your Account</div>
-            {/* <div className="desc-sec">
-              Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
-              molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
-              elit sed
-            </div> */}
-
-            <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+      <div className="island-wrp signup">
+        <div className="content-in-wrp">
+          <div className="title-sec">Sign up Your Account</div>
+          <div className="desc-sec">
+            Donec dictum tristique porta. Etiam convallis lorem lobortis nulla
+            molestie, nec tincidunt ex ullamcorper. Quisque ultrices lobortis
+            elit sed
+          </div>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="form-wrp">
+          <div className="inner-container">
+            <div className="content-in-wrp">
               <div className="form-area">
                 <div className="input-area">
-                  {/* First Name */}
                   <div className="inp-grp">
                     <div className="icon-blk">
                       <img src="./img/user-icon.svg" alt="" />
@@ -135,7 +135,6 @@ const SignUp = () => {
                       <span className="error">{errors.firstName.message}</span>
                     )}
                   </div>
-
                   {/* Last Name */}
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -153,7 +152,6 @@ const SignUp = () => {
                       <span className="error">{errors.lastName.message}</span>
                     )}
                   </div>
-
                   {/* Email */}
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -170,7 +168,6 @@ const SignUp = () => {
                       <span className="error">{errors.email.message}</span>
                     )}
                   </div>
-
                   {/* Password */}
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -201,7 +198,6 @@ const SignUp = () => {
                       <span className="error">{errors.password.message}</span>
                     )}
                   </div>
-
                   {/* Confirm Password */}
                   <div className="inp-grp">
                     <div className="icon-blk">
@@ -234,7 +230,6 @@ const SignUp = () => {
                       </span>
                     )}
                   </div>
-
                   {/* Terms Checkbox */}
                   <div className="accept-row">
                     <div className="form-check">
@@ -260,54 +255,62 @@ const SignUp = () => {
                   </div>
                 </div>
               </div>
-
-              {/* Submit Button */}
-              <div className="btn-wrp">
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={signUpLoading}
-                >
-                  {signUpLoading ? <Loader /> : '   Sign up'}
-                </button>
-              </div>
-
-              {/* Footer Links */}
-              <div className="acc-blk">
-                Don’t have an account?{' '}
-                <NavLink className="link" to="/login">
-                  {' '}
-                  Log in
-                </NavLink>
-              </div>
-
-              <div className="or-blk">
-                <span className="txt">Or</span>
-              </div>
-
-              <div className="sco-wrp">
-                <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
-                  <img src="/img/soc-1.svg" alt="" />
-                </NavLink>
-                <a href="#" className="soc-link">
-                  <img src="./img/soc-2.svg" alt="" />
-                </a>
-                <a href="#" className="soc-link">
-                  <img src="./img/soc-3.svg" alt="" />
-                </a>
-                <a href="#" className="soc-link">
-                  <img src="./img/soc-4.svg" alt="" />
-                </a>
-              </div>
-            </form>
+            </div>
           </div>
-        </div>
+          {/* Submit Button */}
+          <div className="content-in-wrp">
+            <div className="btn-wrp">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={signUpLoading}
+              >
+                {signUpLoading ? <Loader /> : '   Sign up'}
+              </button>
+            </div>
 
+            {/* Footer Links */}
+            <div className="acc-blk">
+              Don’t have an account?{' '}
+              <NavLink className="link" to="/login">
+                {' '}
+                Log in
+              </NavLink>
+            </div>
+
+            <div className="or-blk">
+              <span className="txt">Or</span>
+            </div>
+
+            <div className="sco-wrp">
+              <NavLink to="" className="soc-link" onClick={loginWithGoogle}>
+                <img src="/img/soc-1.svg" alt="" />
+              </NavLink>
+              <a href="#" className="soc-link">
+                <img src="./img/soc-2.svg" alt="" />
+              </a>
+              <a href="#" className="soc-link">
+                <img src="./img/soc-3.svg" alt="" />
+              </a>
+              <a href="#" className="soc-link">
+                <img src="./img/soc-4.svg" alt="" />
+              </a>
+            </div>
+          </div>
+        </form>
         <div className="privacy-wrp">
-          <NavLink to="https://www.spericorn.com/privacy-policy.html" className="link privacy" target='_blank'>
+          <NavLink
+            to="https://www.spericorn.com/privacy-policy.html"
+            className="link privacy"
+            target="_blank"
+          >
             Privacy Policy
           </NavLink>
-          <NavLink to="https://spericorn.com/" className="link privacy" target='_blank'>
+          <NavLink
+            to="https://spericorn.com/"
+            className="link privacy"
+            target="_blank"
+          >
             Copyright@Spericorn2025
           </NavLink>
         </div>
