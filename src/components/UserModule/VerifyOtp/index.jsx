@@ -3,7 +3,7 @@ import OtpInput from 'react-otp-input';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import userStore from '../../../store/userReducer';
 
 // Validation schema
@@ -27,9 +27,10 @@ const VerifyOtpPage = () => {
   });
   const { VerifyOtp, verifyLoading } = userStore();
 
+  const params = useParams();
+  const navigate = useNavigate();
   const onSubmit = (data) => {
-    console.log('Submitted OTP:', data.otp);
-    VerifyOtp;
+    VerifyOtp({ token: params?.id, otp: data?.otp }, () => navigate('/login'));
     // Your OTP verification logic here
   };
 

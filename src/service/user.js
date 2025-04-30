@@ -16,7 +16,7 @@ export const ResetPassword = (token, password) =>
   Gateway.post(`${serviceEndPoints.reset}/${token}`, { password });
 
 export const VerifyOtp = (token, otp) =>
-  Gateway.post(`${serviceEndPoints.reset}/${token}`, { otp });
+  Gateway.post(`${serviceEndPoints.otpVerify}/${token}`, { otp });
 
 export const signUpUser = (data) => Gateway.post(serviceEndPoints.signup, data);
 
