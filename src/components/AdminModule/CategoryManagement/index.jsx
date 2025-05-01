@@ -307,8 +307,7 @@ export const CategoryIndex = () => {
   return (
     <div className="page-body">
       <div className="prospect">
-        <div className="container-fluid">
-          <CommonHeader
+      <CommonHeader
             title="Category Management"
             searchPlaceholder="Search Categories..."
             onSearchChange={handleSearchChange}
@@ -319,7 +318,7 @@ export const CategoryIndex = () => {
             statusFilter={statusOptions}
             filterValue={filterData}
           />
-
+        <div className="container-fluid">
           <CommonTable
             columns={columns}
             data={categoryGetData?.data}

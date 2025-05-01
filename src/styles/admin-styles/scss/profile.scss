@@ -173,11 +173,12 @@
         }
         span.icon{
             color: $colorPrimary;
+            margin-right: 10px;
         }
         .text-sec {
             font-size: 14px;
             line-height: 20px;
-            padding-left: 15px;
+            padding-left: 25px;
             @media ($sm-991){
                 font-size: 13px;
             }

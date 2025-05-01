@@ -15,12 +15,12 @@ const CommonHeader = ({
   const [showFilter, setShowFilter] = useState(false); // state to toggle filter
 
   return (
+    
       <div className="top-sec">
+        <div className="container-fluid">
         <div className="row">
-          <div className="col-md-5 col-12 align-items-center d-flex">
+          <div className="col-12 dash-top">
             <div className="heading left-sec">{title}</div>
-          </div>
-          <div className="col-md-7 col-12">
             <div className="right-sec d-flex align-items-center justify-content-end flex-wrap">
               <div className="search-group">
                 <div className="input-group">
@@ -87,7 +87,9 @@ const CommonHeader = ({
             </div>
           </div>
         </div>
+        </div>
       </div>
+        
   );
 };
 

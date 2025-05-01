@@ -86,20 +86,31 @@ line-height: 22px;
     @media($sm-991){
         padding: 25px 10px 5px 10px;
     }
-    .col-12{
-        @media ($sm-767){
-            padding-left: 6px;
-            padding-right: 6px;
-        }
-    }
-    .col-lg-2{
-        @media($sm-1199){
-            width: 100%;
-        }
-    }
+    // .col-12{
+    //     @media ($sm-767){
+    //         padding-left: 6px;
+    //         padding-right: 6px;
+    //     }
+    // }
+    // .col-lg-2{
+    //     @media($sm-1199){
+    //         width: 100%;
+    //     }
+    // }
     .col-lg-10{
         @media($sm-1199){
             width: 100%;
+        }
+    }
+    .dash-top{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-left: 0;
+        padding-right: 0;
+        @media ($sm-767){
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
     .heading{
@@ -131,6 +142,11 @@ line-height: 22px;
         display: flex;
         justify-content: end;
         align-items: center;
+        margin-left: auto;
+        @media ($sm-767){
+            margin-left: 0px;
+            width: 100%;
+        }
         .filter-items {
             display: flex;
             min-height: 40px;
@@ -149,13 +165,17 @@ line-height: 22px;
                     }
                     @media ($sm-767) {
                         width: 400px;
-                        right: 0px !important;
+                        right: 0px;
                     }
                     @media ($sm-579) {
                         width: 350px;
+                        right: 0px;
                     }
                     @media ($sm-479) {
                         width: 300px;
+                        position: fixed;
+                        top: auto;
+                        right: 0px;
                     }
     
                     &:before {
@@ -436,9 +456,7 @@ line-height: 22px;
     .search-group{
         position: relative;
         margin-right: 10px;
-        @media($sm-1199){
-            width: 60%; 
-        }
+        max-width: 330px;
         @media($sm-991){
             margin: 15px 5px 15px 0;
             width: calc(100% - 116px);
@@ -447,6 +465,7 @@ line-height: 22px;
         @media($sm-479){
             margin: 15px 0px 15px 0px;
             width: 100%;
+            max-width: 100%;
         }
         .input-group-text {
             padding: 13px 15px 10px 16px;
