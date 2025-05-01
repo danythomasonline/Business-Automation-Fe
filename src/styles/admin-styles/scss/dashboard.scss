@@ -78,7 +78,7 @@
             }
             @media ($sm-767){
                 font-size: 15px;
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-579){
                 font-size: 14px;
@@ -271,6 +271,16 @@
                 line-height: 26px;
                 margin-bottom: 10px;
             }
+            @media ($sm-991){
+                font-size: 18px;
+                line-height: 24px;
+                margin-bottom: 10px;
+            }
+            @media ($sm-767){
+                font-size: 16px;
+                line-height: 22px;
+                margin-bottom: 10px;
+            }
         }
         .greetings-txt{
             font-size: 18px;
@@ -289,6 +299,9 @@
             }
             @media ($sm-579){
                 font-size: 13px;
+            }
+            @media ($sm-479){
+                font-size: 12px;
             }
             br{
                 @media ($sm-1199){

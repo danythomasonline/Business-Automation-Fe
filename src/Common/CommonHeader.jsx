@@ -15,7 +15,6 @@ const CommonHeader = ({
   const [showFilter, setShowFilter] = useState(false); // state to toggle filter
 
   return (
-    <div className="row">
       <div className="top-sec">
         <div className="row">
           <div className="col-md-5 col-12 align-items-center d-flex">
@@ -23,7 +22,7 @@ const CommonHeader = ({
           </div>
           <div className="col-md-7 col-12">
             <div className="right-sec d-flex align-items-center justify-content-end flex-wrap">
-              <div className="search-group mx-2">
+              <div className="search-group">
                 <div className="input-group">
                   <span className="input-group-text">
                     <img src="img/search-normal.svg" alt="Search Icon" />
@@ -39,7 +38,7 @@ const CommonHeader = ({
 
               <div className="filter-items d-flex align-items-center">
                 <div className="filter-items">
-                  <div className="filter mx-2">
+                  <div className="filter">
                     <button
                       className="btn-common"
                       role="button"
@@ -70,7 +69,7 @@ const CommonHeader = ({
                 </div>
 
                 {onAddClick && (
-                  <div className="create-btn mx-2">
+                  <div className="create-btn ms-1">
                     <button
                       className="btn-common green-btn"
                       type="button"
@@ -89,7 +88,6 @@ const CommonHeader = ({
           </div>
         </div>
       </div>
-    </div>
   );
 };
 

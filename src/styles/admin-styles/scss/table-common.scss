@@ -65,6 +65,11 @@ line-height: 22px;
 
 }
 .prospect{
+    .container-fluid{
+        @media ($sm-991){
+            padding: 0;
+        }
+    }
 .top-sec{
     justify-content: space-between;
     align-items: center;
@@ -80,6 +85,12 @@ line-height: 22px;
     
     @media($sm-991){
         padding: 25px 10px 5px 10px;
+    }
+    .col-12{
+        @media ($sm-767){
+            padding-left: 6px;
+            padding-right: 6px;
+        }
     }
     .col-lg-2{
         @media($sm-1199){
@@ -424,6 +435,19 @@ line-height: 22px;
     }
     .search-group{
         position: relative;
+        margin-right: 10px;
+        @media($sm-1199){
+            width: 60%; 
+        }
+        @media($sm-991){
+            margin: 15px 5px 15px 0;
+            width: calc(100% - 116px);
+            flex-grow: 1;
+        }
+        @media($sm-479){
+            margin: 15px 0px 15px 0px;
+            width: 100%;
+        }
         .input-group-text {
             padding: 13px 15px 10px 16px;
             @media($sm-1679){
@@ -449,18 +473,7 @@ line-height: 22px;
                 }
             }
         }
-        @media($sm-1199){
-            width: 60%; 
-        }
-        @media($sm-991){
-            margin: 15px 0px;
-            width: calc(100% - 116px);
-            flex-grow: 1;
-        }
-        @media($sm-479){
-            margin: 15px 0px 15px 0px;
-            width: 100%;
-        }
+
        
         .input-group{
  
