@@ -14,12 +14,12 @@ const View = () => {
   const {
     getByIdBusiness,
     businessDetail,
-    postPlanOfAction,
+    getPlanOfAction,
     PlanOfActionData,
     isLoadingPlanOfAction,
   } = businessStore();
 
-  console.log('businessDetail', businessDetail);
+  console.log('isLoadingPlanOfAction', isLoadingPlanOfAction);
 
   useEffect(() => {
     if (id) {
@@ -32,6 +32,13 @@ const View = () => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-GB'); // "DD/MM/YYYY"
   };
+
+  const totalSteps = PlanOfActionData?.length || 0;
+  const markedSteps =
+    PlanOfActionData?.filter((step) => step.isMarked).length || 0;
+  const progressPercent = totalSteps
+    ? Math.round((markedSteps / totalSteps) * 100)
+    : 0;
 
   return (
     <div className="inner-wrp">
@@ -99,19 +106,19 @@ const View = () => {
                 <div className="item-title">Website Progress</div>
                 <div className="progress-wrp">
                   <div
+                    aria-label="Example with label"
                     className="progress"
                     role="progressbar"
-                    aria-label="Example with label"
-                    aria-valuenow="10"
+                    aria-valuenow={progressPercent}
                     aria-valuemin="0"
                     aria-valuemax="100"
                   >
                     <div
                       className="progress-bar"
-                      style={{ width: '10%' }}
+                      style={{ width: `${progressPercent}%` }}
                     ></div>
                   </div>
-                  <span className="progress-perc">10%</span>
+                  <span className="progress-perc">{progressPercent}%</span>
                 </div>
               </div>
             </div>
@@ -143,11 +150,7 @@ const View = () => {
               className="btn btn-primary generate"
               onClick={() => {
                 if (businessDetail?.id) {
-                  postPlanOfAction({
-                    id: businessDetail?.id,
-                    url: businessDetail?.domain,
-                    description: businessDetail.description,
-                  });
+                  getPlanOfAction(businessDetail?.id);
                   setIsOpenModal(true);
                 }
               }}

@@ -1,163 +1,104 @@
 import React from 'react';
 import CustomModal from '../../../../Common/CustomModal';
 import '../../../../styles/user-styles/scss/modal.scss';
+import businessStore from '../../../../store/businessReducer';
+import { useParams } from 'react-router-dom';
 
 export default function StartUpGuideModal({
   closeModal,
   showModal,
   PlanOfActionData,
 }) {
-  console.log('PlanOfActionData', PlanOfActionData);
-  const renderHeader = () => (
-    <>
-      <h1 className="modal-title" id="paymentSuccessModalLabel">
-        Startup Guide:
-      </h1>
-      <div className="list-items">
-        <div className="item-title">Website Progress</div>
-        <div className="progress-wrp">
-          <div
-            className="progress"
-            role="progressbar"
-            aria-label="Example with label"
-            aria-valuenow="10"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div className="progress-bar" style={{ width: '10%' }}></div>
+  const { id } = useParams();
+  const { putPlanOfAction } = businessStore();
+
+  const handleStepClick = async (step, index, allSteps) => {
+    const previousSteps = allSteps.slice(0, index);
+    const allPreviousMarked = previousSteps.every((s) => s.isMarked);
+
+    if (!allPreviousMarked) {
+      alert('Please complete previous steps before marking this one.');
+      return;
+    }
+
+    try {
+      await putPlanOfAction({
+        id: step.id,
+        isMarked: step.isMarked ? 0 : 1,
+        itemId: id,
+      });
+      // Optionally refresh data here
+    } catch (err) {
+      console.error('Failed to toggle step mark:', err);
+    }
+  };
+
+  const renderHeader = () => {
+    const totalSteps = PlanOfActionData?.length || 0;
+    const markedSteps =
+      PlanOfActionData?.filter((step) => step.isMarked).length || 0;
+    const progressPercent = totalSteps
+      ? Math.round((markedSteps / totalSteps) * 100)
+      : 0;
+
+    return (
+      <>
+        <h1 className="modal-title" id="paymentSuccessModalLabel">
+          Startup Guide:
+        </h1>
+        <div className="list-items">
+          <div className="item-title">Website Progress</div>
+          <div className="progress-wrp">
+            <div
+              className="progress"
+              role="progressbar"
+              aria-label="Progress bar"
+              aria-valuenow={progressPercent}
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                className="progress-bar"
+                style={{ width: `${progressPercent}%` }}
+              ></div>
+            </div>
+            <span className="progress-perc">{progressPercent}%</span>
           </div>
-          <span className="progress-perc">10%</span>
         </div>
-      </div>
-      <button
-        type="button"
-        className="btn-close"
-        data-bs-dismiss="modal"
-        aria-label="Close"
-      ></button>
-    </>
-  );
+        <button
+          type="button"
+          className="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </>
+    );
+  };
 
   const renderBody = () => (
-    <>
-      <div className="stepper">
-        <div className="step completed">
-          <div className="circle">✔</div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 1</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Donec vitae mi vulputate, suscipit urna in, malesuada nisl...
-            </div>
-          </div>
-        </div>
-
-        <div className="step completed">
-          <div className="circle">✔</div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 2</span> Set Up Your Website
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi, et pulvinar massa eleifend
-              sed...
+    <div className="stepper">
+      {PlanOfActionData?.sort((a, b) => a.order - b.order).map(
+        (step, index) => (
+          <div
+            key={step.id}
+            className={`step ${step?.isMarked ? 'completed' : 'upcoming'}`}
+            onClick={() => handleStepClick(step, index, PlanOfActionData)}
+            style={{ cursor: 'pointer' }}
+          >
+            <div className="circle">{step.isMarked ? '✔' : ''}</div>
+            <div className="content">
+              <div className="step-title">
+                <span>Step {index + 1}</span>{' '}
+                {step?.title
+                  .replace(/_/g, ' ')
+                  .replace(/\b\w/g, (c) => c.toUpperCase())}
+              </div>
+              <div className="step-desc">{step?.description}</div>
             </div>
           </div>
-        </div>
-
-        <div className="step completed">
-          <div className="circle">✔</div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 3</span> Customize Your Chatbot
-            </div>
-            <div className="step-desc">
-              Massa eleifend sed. Donec vitae mi vulputate...
-            </div>
-          </div>
-        </div>
-
-        <div className="step completed">
-          <div className="circle">✔</div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 4</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pulvinar massa eleifend sed. Donec vitae mi vulputate...
-            </div>
-          </div>
-        </div>
-
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 5</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 6</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 7</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 8</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 9</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-        <div className="step upcoming">
-          <div className="circle"></div>
-          <div className="content">
-            <div className="step-title">
-              <span>Step 10</span> Purchase A Domain
-            </div>
-            <div className="step-desc">
-              Pellentesque laoreet pretium nisi...
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+        )
+      )}
+    </div>
   );
 
   return (

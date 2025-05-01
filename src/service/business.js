@@ -28,5 +28,8 @@ export const deleteBusiness = (id) =>
 export const getLogo = (payload) =>
   PythonGateway.get(`${serviceEndPoints.ml_business}`, payload);
 
-export const postPlanOfAction = (params) =>
-  Gateway.post(serviceEndPoints.planOfAction, params);
+export const getPlanOfAction = (id) =>
+  Gateway.get(`${serviceEndPoints.businessPlan}/${id}`);
+
+export const putPlanOfAction = (id, isMarked) =>
+  Gateway.put(`${serviceEndPoints.businessPlan}/${id}?isMarked=${isMarked}`);

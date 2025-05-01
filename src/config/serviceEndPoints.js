@@ -13,6 +13,7 @@ const serviceEndPoints = {
   contact: '/contact',
   planOfAction: '/plan-of-action',
   otpVerify: '/otp-verification',
+  businessPlan: '/business-management/plan',
 };
 
 export default serviceEndPoints;
