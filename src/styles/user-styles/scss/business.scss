@@ -241,6 +241,8 @@
             overflow-y: auto;
             padding-right: 10px;
             text-align: justify;
+            word-wrap: break-word;
+            word-break: break-word;
             // max-width: 630px;
         }
     }
@@ -338,8 +340,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    // margin-left: -6.5px;
-    // margin-right: -6.5px;
+    margin-left: -6.5px;
+    margin-right: -6.5px;
     .loadmore{
         display: flex;
         align-items: center;
