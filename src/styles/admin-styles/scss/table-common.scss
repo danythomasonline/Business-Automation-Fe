@@ -172,12 +172,12 @@ line-height: 22px;
                         z-index: 1;
                     }
                     .drop-title {
-                        padding: 38px 30px 22px;
+                        padding: 20px 30px 22px;
                         border-bottom: 1px solid #b3c6dd69;
                         font-weight: 500;
                         font-size: 18px;
                         @media ($sm-1679) {
-                            padding: 20px 30px 20px;
+                            padding: 15px 25px 20px;
                             font-size: 16px;
                         }
                         @media ($sm-1441) {
@@ -228,10 +228,10 @@ line-height: 22px;
                             position: relative;
                             .calendar-icon {
                                 position: absolute;
-                                width: 22px;
-                                height: 22px;
-                                right: 24px;
-                                top: 5px;
+                                width: 20px;
+                                height: 20px;
+                                right: 25px;
+                                top: 11px;
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;

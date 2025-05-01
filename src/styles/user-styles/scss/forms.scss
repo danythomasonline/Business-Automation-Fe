@@ -7,6 +7,9 @@
     @media ($sm-1199){
         font-size: 13px;
     }
+    &.date-pick{
+        height: 44px;
+    }
 }
 .form-check{
     display: flex;

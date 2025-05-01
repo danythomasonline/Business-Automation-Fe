@@ -99,7 +99,7 @@ const CommonFilter = ({
               }}
               onCallback={(start, end) => handleDateRangeChange(start, end)}
             >
-              <button className="form-control">
+              <button className="form-control date-pick">
                 {filter?.fromDate && filter?.toDate
                   ? `${filter.fromDate} - ${filter.toDate}`
                   : 'Select Date Range'}
