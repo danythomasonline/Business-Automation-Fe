@@ -98,17 +98,14 @@
     &.create-modal{
         max-width: 500px;
         .modal-content{
-            padding: 60px;
+            padding: 50px;
             @media ($sm-1679){
-                padding: 50px;
-            }
-            @media ($sm-1441){
                 padding: 40px;
             }
-            @media ($sm-1199){
+            @media ($sm-1441){
                 padding: 35px;
             }
-            @media ($sm-991){
+            @media ($sm-1199){
                 padding: 30px;
             }
             .modal-header{
