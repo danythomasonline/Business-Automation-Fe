@@ -39,6 +39,9 @@
             justify-content: center;
             padding: 10px 30px 20px;
            }
+       .short-logo{
+        display: none;
+       }    
        .logo{
         img{
             max-width: 100%;
@@ -332,14 +335,29 @@
     }
     &:not(.show){
         max-width: 72px;
+        .st-wrp{
+            right: -34px;
+            top: 27px;
+        }
         .logoWrp{
-            padding: 55px 15px 35px;
-            @media ($sm-1679){
-                padding:55px 15px 30px;
+            padding: 25px 15px 35px;
+        }
+        .short-logo{
+            display: block;
+        }
+        .logo{
+            display: none;
+        }
+        .sidebar-toggle{
+            img{
+                transform: rotate(180deg);
             }
         }
         .menuWrp {
             .menu {
+                .menu-link{
+                    padding-left: 10px;
+                }
                 .link {
                     .txt{
                         display: none;
@@ -358,10 +376,16 @@
     position: absolute;
     left: auto;
     right: 15px;
-    top: 16px;
+    top: 33px;
     display: flex;
     align-items: center;
     justify-content: center;
+    @media ($sm-1679){
+        top: 23px;
+    }
+    @media ($sm-1441){
+        top: 18px;
+    }
     @media ($sm-991){
         top: 10px;
     }
@@ -369,15 +393,22 @@
         padding: 6px;
         width: 30px;
         height: 30px;
-        background: #e7eef3;
+        background: $colorPrimary;
         border-radius: 50%;
         border: none !important;
         padding-top: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         @media ($sm-991){
             width: 25px;
             height: 25px;
         }
-
+img{
+    transition: all 0.3s linear;
+    filter: brightness(20.5);
+    max-width: 7px;
+}
         span{
             width: 100%;
             border-bottom: 2px solid $colorPrimary;
