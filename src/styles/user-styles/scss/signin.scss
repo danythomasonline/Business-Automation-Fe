@@ -82,6 +82,8 @@
                                 }
                                 .accept-row{
                                     width: 100%;
+                                    position: relative;
+                                    margin-bottom: 10px;
                                 }
                             }
                         }
@@ -289,6 +291,9 @@
                                 text-align: left;
                                 width: 100%;
                                 font-size: 13px;
+                                @media ($sm-767){
+                                    font-size: 12px;
+                                }
                             }
                         }
                         .accept-row{
