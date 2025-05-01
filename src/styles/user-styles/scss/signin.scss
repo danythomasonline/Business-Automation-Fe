@@ -107,25 +107,25 @@
                 margin-bottom: 13px;
                 text-align: center;
                 @media ($sm-1679){
-                    font-size: 30px;
-                    line-height: 40px;
+                    font-size: 28px;
+                    line-height: 38px;
                     margin-bottom: 10px;
                 }
                 @media ($sm-1441){
-                    font-size:28px;
-                    line-height: 38px;
+                    font-size:26px;
+                    line-height: 36px;
                 }
                 @media ($sm-1199){
-                    font-size:26px;
-                    line-height: 34px;
-                }
-                @media ($sm-991){
                     font-size:24px;
                     line-height: 30px;
                 }
-                @media ($sm-579){
+                @media ($sm-991){
                     font-size:22px;
                     line-height: 28px;
+                }
+                @media ($sm-579){
+                    font-size:20px;
+                    line-height: 26px;
                 }
             }
             .desc-sec{
