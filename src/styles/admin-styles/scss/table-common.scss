@@ -132,7 +132,7 @@ line-height: 22px;
                     box-shadow: 3px 15px 14.9px 0px #0000000f;
                     margin-top: 20px !important;
                     top: 30px;
-                    right: -25px;
+                    right: 0px;
                     @media ($sm-1679) {
                         width: 520px;
                     }
@@ -293,7 +293,7 @@ line-height: 22px;
                             background: transparent;
                             border: 1px solid $colorPrimary;
                             &.btn-primary {
-                                background: #1A8FFF;
+                                background: $colorPrimary;
                                 color: #fff;
                             }
                             &.btn-cancel {
@@ -334,6 +334,7 @@ line-height: 22px;
                                 font-weight: 300;
                                 height: auto;
                                 margin-left: 0;
+                                color: $colorPrimary;
                                 &:hover {
                                     background-color: transparent;
                                     color: $colorPrimary;
