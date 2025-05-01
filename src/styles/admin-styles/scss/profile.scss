@@ -28,12 +28,16 @@
     }
     .top-img{
         // padding-bottom: 20px;
-        width: 30%;
+        width: calc((100% / 3) - 30px);
         padding-top: 0;
         padding-bottom: 26px;
+        padding: 0 15px;
         @media ($sm-1679){
             padding-top: 0;
             padding-bottom: 20px;
+        }
+        @media ($sm-1199){
+            width: calc((100% / 2) - 30px);
         }
         @media ($sm-991){
             width: calc((100% /2) - 20px);
@@ -86,6 +90,12 @@
         @media($sm-1679){
             padding: 40px;
         }
+        @media($sm-1441){
+            padding: 30px;
+        }
+        @media($sm-991){
+            padding: 20px;
+        }
         .change-password-fields{
             .desc-input{
                 .form-control{
@@ -95,6 +105,9 @@
                     background-color: transparent;
                     border: none;
                 }
+            }
+            .desig-inp{
+                margin-bottom: 20px;
             }
         }
         .permInputs{
@@ -232,6 +245,10 @@
                 }
                 @media ($sm-991){
                     height: 34px;
+                    padding: 8px 20px;
+                }
+                @media ($sm-579){
+                    height: 34px;
                 }
             }
             &.chg-pwd{
@@ -244,6 +261,9 @@
                     flex-direction: column-reverse;
                 }
                 button{
+                    @media ($sm-991){
+                        height: 34px;
+                    }
                     @media ($sm-479){
                         margin-right: 0px;
                         margin-bottom: 10px;

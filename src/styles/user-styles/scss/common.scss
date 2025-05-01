@@ -171,364 +171,364 @@ body{
     }
 }
 
-.profile-sec{
-    padding: 0 12px;
-    @media ($sm-991){
-        padding: 0;
-    }
-    .profile-details{
-        padding-left: 60px;
-        width: calc(100% - 60px);
-        display: flex;
-        @media ($sm-1679){
-            padding-left: 40px;
-        }
-        @media ($sm-1441){
-            padding-left: 30px;
-        }
-        @media($sm-1281){
-            padding-left: 20px;
-            width: calc(100% - 30px);
-        }
-        @media($sm-991){
-            padding-left: 0px;
-            width: 100%;
-            flex-direction: column;
-        }
+// .profile-sec{
+//     padding: 0 12px;
+//     @media ($sm-991){
+//         padding: 0;
+//     }
+//     .profile-details{
+//         padding-left: 60px;
+//         width: calc(100% - 60px);
+//         display: flex;
+//         @media ($sm-1679){
+//             padding-left: 40px;
+//         }
+//         @media ($sm-1441){
+//             padding-left: 30px;
+//         }
+//         @media($sm-1281){
+//             padding-left: 20px;
+//             width: calc(100% - 30px);
+//         }
+//         @media($sm-991){
+//             padding-left: 0px;
+//             width: 100%;
+//             flex-direction: column;
+//         }
        
-    }
-    .top-img{
-        // padding-bottom: 20px;
-        width: 30%;
-        padding-top: 0;
-        padding-bottom: 26px;
-        @media ($sm-1679){
-            padding-top: 0;
-            padding-bottom: 20px;
-        }
-        @media ($sm-991){
-            width: calc((100% /2) - 20px);
-            padding-top:0px;
-            padding-bottom: 10px;
-        }
-        @media ($sm-579){
-            width: 100%;
-        }
-        &:last-child{
-            // padding-bottom: 0px;
-        }
-    }
-    .top-head {
-        font-weight: 600;
-        font-size: 20px;
-        line-height: 30px;
-        letter-spacing: 0.1px;
-        padding-top: 26px;
-        padding-bottom: 41px;
-        @media($sm-1679){
-            font-size: 18px;
-            line-height: 1.5;
-            padding: 20px 10px;
-        }
-        @media($sm-991){
-            font-size: 16px;
-            padding: 20px 10px;
-        }
+//     }
+//     .top-img{
+//         // padding-bottom: 20px;
+//         width: 30%;
+//         padding-top: 0;
+//         padding-bottom: 26px;
+//         @media ($sm-1679){
+//             padding-top: 0;
+//             padding-bottom: 20px;
+//         }
+//         @media ($sm-991){
+//             width: calc((100% /2) - 20px);
+//             padding-top:0px;
+//             padding-bottom: 10px;
+//         }
+//         @media ($sm-579){
+//             width: 100%;
+//         }
+//         &:last-child{
+//             // padding-bottom: 0px;
+//         }
+//     }
+//     .top-head {
+//         font-weight: 600;
+//         font-size: 20px;
+//         line-height: 30px;
+//         letter-spacing: 0.1px;
+//         padding-top: 26px;
+//         padding-bottom: 41px;
+//         @media($sm-1679){
+//             font-size: 18px;
+//             line-height: 1.5;
+//             padding: 20px 10px;
+//         }
+//         @media($sm-991){
+//             font-size: 16px;
+//             padding: 20px 10px;
+//         }
     
-    }
-    .profile-pic,.profile-details 
-        {
-            @media($sm-991){
-                width: 100%;
-                justify-content: center;
-                display: flex;
-            }
-        } 
-    .profile-inner{
-        display: flex;
-        justify-content: flex-start;
-        border: 1px solid $formBorder;
-        border-radius: 15px;
-        position: relative;
-        // align-items: center;
-        background-color: #fff;
-        padding: 60px;
-        @media($sm-1679){
-            padding: 40px;
-        }
-        .change-password-fields{
-            .desc-input{
-                .form-control{
-                    padding-right: 40px;
-                }
-                .input-group-text{
-                    background-color: transparent;
-                    border: none;
-                }
-            }
-        }
-        .permInputs{
-            @media($sm-991){
-                flex-direction: column;
-            }
-        }
-        @media($sm-1281){
+//     }
+//     .profile-pic,.profile-details 
+//         {
+//             @media($sm-991){
+//                 width: 100%;
+//                 justify-content: center;
+//                 display: flex;
+//             }
+//         } 
+//     .profile-inner{
+//         display: flex;
+//         justify-content: flex-start;
+//         border: 1px solid $formBorder;
+//         border-radius: 15px;
+//         position: relative;
+//         // align-items: center;
+//         background-color: #fff;
+//         padding: 60px;
+//         @media($sm-1679){
+//             padding: 40px;
+//         }
+//         .change-password-fields{
+//             .desc-input{
+//                 .form-control{
+//                     padding-right: 40px;
+//                 }
+//                 .input-group-text{
+//                     background-color: transparent;
+//                     border: none;
+//                 }
+//             }
+//         }
+//         .permInputs{
+//             @media($sm-991){
+//                 flex-direction: column;
+//             }
+//         }
+//         @media($sm-1281){
            
-            padding: 30px 20px;
-        }
-        @media($sm-991){
-            flex-direction: column;
-           padding: 30px 20px;
-        }
-        .profile-img{
-            width: 173px;
-            height: 173px;
-            border: 8px solid $formBorder;
-            border-radius: 100px;
-            @media ($sm-1679){
-                width: 140px;
-                height: 140px;
-            }
-            @media($sm-1281){
-                width: 100px;
-                height: 100px;
+//             padding: 30px 20px;
+//         }
+//         @media($sm-991){
+//             flex-direction: column;
+//            padding: 30px 20px;
+//         }
+//         .profile-img{
+//             width: 173px;
+//             height: 173px;
+//             border: 8px solid $formBorder;
+//             border-radius: 100px;
+//             @media ($sm-1679){
+//                 width: 140px;
+//                 height: 140px;
+//             }
+//             @media($sm-1281){
+//                 width: 100px;
+//                 height: 100px;
                 
-            }
-            @media($sm-991){
-                width: 100px;
-                margin-bottom: 10px;
-                height: 100px;
-            }
-            .loader{
-                position: relative;
-                top: -4px;
-            }
-            img{
-                object-fit: cover;
-                width: 100%;
-                height: 100%;
-                border-radius: 100px;
-            }
-            &.edit{
-                @media ($sm-991){
-                    margin-bottom: 30px;
-                }
-            }
-        }
-        span.details {
-        font-size: 14px;
-            line-height: 17px;
-            font-weight: 300;
-            margin-left: 5px;
-            letter-spacing: 0px;
-            color: $primaryColor;
-            @media ($sm-991){
-                font-size: 13px;
-            }
-        }
-        span.icon{
-            color: $primaryColor;
-        }
-        .text-sec {
-            font-size: 14px;
-            line-height: 20px;
-            padding-left: 15px;
-            @media ($sm-991){
-                font-size: 13px;
-            }
+//             }
+//             @media($sm-991){
+//                 width: 100px;
+//                 margin-bottom: 10px;
+//                 height: 100px;
+//             }
+//             .loader{
+//                 position: relative;
+//                 top: -4px;
+//             }
+//             img{
+//                 object-fit: cover;
+//                 width: 100%;
+//                 height: 100%;
+//                 border-radius: 100px;
+//             }
+//             &.edit{
+//                 @media ($sm-991){
+//                     margin-bottom: 30px;
+//                 }
+//             }
+//         }
+//         span.details {
+//         font-size: 14px;
+//             line-height: 17px;
+//             font-weight: 300;
+//             margin-left: 5px;
+//             letter-spacing: 0px;
+//             color: $primaryColor;
+//             @media ($sm-991){
+//                 font-size: 13px;
+//             }
+//         }
+//         span.icon{
+//             color: $primaryColor;
+//         }
+//         .text-sec {
+//             font-size: 14px;
+//             line-height: 20px;
+//             padding-left: 15px;
+//             @media ($sm-991){
+//                 font-size: 13px;
+//             }
            
-        }
-        .edit-sec{
-            max-width: 114px;
-            width: 100%;
-            @media ($sm-991){
-                margin-top: 20px;
-                max-width: 85px;
-                position: absolute;
-                margin: 0px;
-                top: 20px;
-                right: 20px;
-            }
-            @media ($sm-479){
-                max-width: 40px;
-            }
-        }
-        .edit-btn{
-            background-color: transparent;
-            border-radius: 9px;
-            border: 1px solid $primaryColor;
-            color: $primaryColor;
-            align-items: center;
-            padding-left: 23px;
-            margin-right: 0px;
-            width: 100%;
-            line-height: 14px;
-            @media ($sm-1679){
-                padding-left: 18px;
-                padding-top: 9px;
-                padding-bottom: 9px;
-            }
-            @media ($sm-991){
-                padding-left: 15px;
-            }
-            @media ($sm-479){
-                padding-left: 12px;
-                padding-top: 6px;
-            }
+//         }
+//         .edit-sec{
+//             max-width: 114px;
+//             width: 100%;
+//             @media ($sm-991){
+//                 margin-top: 20px;
+//                 max-width: 85px;
+//                 position: absolute;
+//                 margin: 0px;
+//                 top: 20px;
+//                 right: 20px;
+//             }
+//             @media ($sm-479){
+//                 max-width: 40px;
+//             }
+//         }
+//         .edit-btn{
+//             background-color: transparent;
+//             border-radius: 9px;
+//             border: 1px solid $primaryColor;
+//             color: $primaryColor;
+//             align-items: center;
+//             padding-left: 23px;
+//             margin-right: 0px;
+//             width: 100%;
+//             line-height: 14px;
+//             @media ($sm-1679){
+//                 padding-left: 18px;
+//                 padding-top: 9px;
+//                 padding-bottom: 9px;
+//             }
+//             @media ($sm-991){
+//                 padding-left: 15px;
+//             }
+//             @media ($sm-479){
+//                 padding-left: 12px;
+//                 padding-top: 6px;
+//             }
 
-            cursor: pointer;
-            .icon{
-                margin-right: 16px;
-            }
-            span{
-                &:not(.icon){
-                    @media ($sm-479){
-                        display: none;
-                    }
-                }
-            }
-        }
-        .two-btn {
-            display: flex;
-            justify-content: end;
-            margin-top: 100px;
-            button{
-                justify-content: center;
-                align-items: center;
-                display: flex;
-                @media ($sm-1679){
-                    border-radius: 12px;
-                    height: 36px;
-                }
-                @media ($sm-991){
-                    height: 34px;
-                }
-            }
-            &.chg-pwd{
-                margin-top: 64px;
-                @media($sm-991){
-                    margin-top: 10px;
-                    padding-top: 0px;
-                }
-                @media ($sm-479){
-                    flex-direction: column-reverse;
-                }
-                button{
-                    @media ($sm-479){
-                        margin-right: 0px;
-                        margin-bottom: 10px;
-                    }
-                }
-            }
+//             cursor: pointer;
+//             .icon{
+//                 margin-right: 16px;
+//             }
+//             span{
+//                 &:not(.icon){
+//                     @media ($sm-479){
+//                         display: none;
+//                     }
+//                 }
+//             }
+//         }
+//         .two-btn {
+//             display: flex;
+//             justify-content: end;
+//             margin-top: 100px;
+//             button{
+//                 justify-content: center;
+//                 align-items: center;
+//                 display: flex;
+//                 @media ($sm-1679){
+//                     border-radius: 12px;
+//                     height: 36px;
+//                 }
+//                 @media ($sm-991){
+//                     height: 34px;
+//                 }
+//             }
+//             &.chg-pwd{
+//                 margin-top: 64px;
+//                 @media($sm-991){
+//                     margin-top: 10px;
+//                     padding-top: 0px;
+//                 }
+//                 @media ($sm-479){
+//                     flex-direction: column-reverse;
+//                 }
+//                 button{
+//                     @media ($sm-479){
+//                         margin-right: 0px;
+//                         margin-bottom: 10px;
+//                     }
+//                 }
+//             }
         
-            &.edit-pro{
-                margin-top: 26px;
-                @media($sm-991){
-                    margin-top: 20px;
-                    padding-top: 0px;
-                }
-                @media ($sm-479){
-                    flex-direction: column-reverse;
-                }
-                button{
-                    width: 140px;
-                    @media ($sm-479){
-                        width: 100%;
-                    }
-                    &.btn-common{
-                        background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
-                        border-radius: 20px;
-                    }
-                    &.btn-outline{
-                        background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
-    border: 1px solid transparent;
-    border-radius: 20px;
-    padding: 0.5rem 1rem;
-    color: #003171;
-                    }
-                    @media ($sm-479){
-                        margin-right: 0px;
-                        margin-bottom: 10px;
-                    }
-                }
-            }
-            &.two-btns{
-                margin-top: 50px;
-            }
-            @media($sm-991){
-                margin-top: 0px;
-                // padding-top: 0px !important;
-            }
-            button{
-                padding: 11px 42px;
-                margin-right: 10px;
-                @media ($sm-479){
-                    flex: 1;
-                    align-items: center;
-                    justify-content: center;
-                    // margin-right: 0px !important;
-                    // margin-bottom: 10px;
-                }
-                &:first-child{
-                    @media ($sm-479){
-                        margin-bottom: 0px;
-                    }
-                }
-                &:last-child{
-                    margin-right: 0;
-                }
-                &.close{
-                    background-color: #DEF0F2;
-                    color: $primaryColor;
-                }
-            }
-        }
-    }
+//             &.edit-pro{
+//                 margin-top: 26px;
+//                 @media($sm-991){
+//                     margin-top: 20px;
+//                     padding-top: 0px;
+//                 }
+//                 @media ($sm-479){
+//                     flex-direction: column-reverse;
+//                 }
+//                 button{
+//                     width: 140px;
+//                     @media ($sm-479){
+//                         width: 100%;
+//                     }
+//                     &.btn-common{
+//                         background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+//                         border-radius: 20px;
+//                     }
+//                     &.btn-outline{
+//                         background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+//     border: 1px solid transparent;
+//     border-radius: 20px;
+//     padding: 0.5rem 1rem;
+//     color: #003171;
+//                     }
+//                     @media ($sm-479){
+//                         margin-right: 0px;
+//                         margin-bottom: 10px;
+//                     }
+//                 }
+//             }
+//             &.two-btns{
+//                 margin-top: 50px;
+//             }
+//             @media($sm-991){
+//                 margin-top: 0px;
+//                 // padding-top: 0px !important;
+//             }
+//             button{
+//                 padding: 11px 42px;
+//                 margin-right: 10px;
+//                 @media ($sm-479){
+//                     flex: 1;
+//                     align-items: center;
+//                     justify-content: center;
+//                     // margin-right: 0px !important;
+//                     // margin-bottom: 10px;
+//                 }
+//                 &:first-child{
+//                     @media ($sm-479){
+//                         margin-bottom: 0px;
+//                     }
+//                 }
+//                 &:last-child{
+//                     margin-right: 0;
+//                 }
+//                 &.close{
+//                     background-color: #DEF0F2;
+//                     color: $primaryColor;
+//                 }
+//             }
+//         }
+//     }
 
-    .profile-name {
-        display: flex;
-        padding-bottom: 26px;
-        flex-wrap: wrap;
-        flex: 1;
-        justify-content: space-between;
-        margin-right: 20px;
-        @media($sm-991){
-            padding-bottom: 0px;
-        }
-        @media ($sm-579){
-            flex-direction: column;
-        }
-        form{
-            flex: 1;
-        }
-        .permInputs{
-            .form-floating{
-                margin-bottom: 56px;
-                @media ($sm-1679){
-                    margin-bottom: 45px;
-                }
-                @media ($sm-991){
-                    width: 100%;
-                    margin-bottom: 30px;
-                }
-            }
-            [class*="col"]{
-                @media ($lg-1200){
-                padding-left: 20px !important;
-                padding-right: 20px !important;
-                }
-            }
-        }
-    }
-    .permInputs{
-        .col{
-            @media ($lg-992){
-            padding-left: 20px;
-            padding-right: 20px;
-            }
-        }
-    }
-}
+//     .profile-name {
+//         display: flex;
+//         padding-bottom: 26px;
+//         flex-wrap: wrap;
+//         flex: 1;
+//         justify-content: space-between;
+//         margin-right: 20px;
+//         @media($sm-991){
+//             padding-bottom: 0px;
+//         }
+//         @media ($sm-579){
+//             flex-direction: column;
+//         }
+//         form{
+//             flex: 1;
+//         }
+//         .permInputs{
+//             .form-floating{
+//                 margin-bottom: 56px;
+//                 @media ($sm-1679){
+//                     margin-bottom: 45px;
+//                 }
+//                 @media ($sm-991){
+//                     width: 100%;
+//                     margin-bottom: 30px;
+//                 }
+//             }
+//             [class*="col"]{
+//                 @media ($lg-1200){
+//                 padding-left: 20px !important;
+//                 padding-right: 20px !important;
+//                 }
+//             }
+//         }
+//     }
+//     .permInputs{
+//         .col{
+//             @media ($lg-992){
+//             padding-left: 20px;
+//             padding-right: 20px;
+//             }
+//         }
+//     }
+// }
 
 .generator-loader-wrp{
     display: flex;
