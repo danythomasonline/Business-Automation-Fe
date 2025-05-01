@@ -150,6 +150,10 @@ line-height: 22px;
         .filter-items {
             display: flex;
             min-height: 40px;
+            @media ($sm-479){
+                order: 2;
+                margin-left: 5px;
+            }
             .filter{
                 position: relative;
                 .filter-dropdown {
@@ -175,7 +179,7 @@ line-height: 22px;
                         width: 300px;
                         position: fixed;
                         top: auto;
-                        right: 0px;
+                        right: 10px;
                     }
     
                     &:before {
