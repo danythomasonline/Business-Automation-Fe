@@ -69,7 +69,7 @@ export const Contactus = () => {
                     onChange={handleChange}
                   />
                   {errors.firstName && (
-                    <span className="error-border">{errors.firstName}</span>
+                    <span className="error">{errors.firstName}</span>
                   )}
                 </div>
               </div>
@@ -84,7 +84,7 @@ export const Contactus = () => {
                     onChange={handleChange}
                   />
                   {errors.lastName && (
-                    <span className="error-border">{errors.lastName}</span>
+                    <span className="error">{errors.lastName}</span>
                   )}
                 </div>
               </div>
@@ -102,7 +102,7 @@ export const Contactus = () => {
                     onChange={handleChange}
                   />
                   {errors.email && (
-                    <span className="error-border">{errors.email}</span>
+                    <span className="error">{errors.email}</span>
                   )}
                 </div>
               </div>
@@ -131,7 +131,7 @@ export const Contactus = () => {
                     onChange={handleChange}
                   ></textarea>
                   {errors.description && (
-                    <span className="error-border">{errors.description}</span>
+                    <span className="error">{errors.description}</span>
                   )}
                 </div>
               </div>
