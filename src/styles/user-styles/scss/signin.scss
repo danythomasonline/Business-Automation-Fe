@@ -63,6 +63,7 @@
                         //     max-height: calc(100vh - 450px);
                         // }
                         .form-area{
+                            margin-bottom: 20px;
                             .input-area{
                                 flex-direction: row;
                                 flex-wrap: wrap;
@@ -230,16 +231,10 @@
                                 img{
                                     max-width: 20px;
                                     @media ($sm-1679){
-                                        max-width: 18px;
-                                    }
-                                    @media ($sm-1199){
-                                        max-width: 16px;
-                                    }
-                                    @media ($sm-991){
-                                        max-width: 15px;
+                                        max-width: 14px;
                                     }
                                     @media ($sm-767){
-                                        max-width: 14px;
+                                        max-width: 13px;
                                     }
                                 }
                             }
@@ -265,7 +260,7 @@
                                 border-radius: 6px;
                                 font-size: 16px;
                                 @media ($sm-1679){
-                                    height: 50px;
+                                    height: 45px;
                                     font-size: 15px;
                                 }
                                 @media ($sm-1441){
@@ -386,7 +381,7 @@
                     font-size: 16px;
                     font-weight: 400;
                     @media ($sm-1679){
-                        margin: 20px 0;
+                        margin: 15px 0;
                         font-size: 15px;
                     }
                     @media ($sm-1441){
@@ -430,6 +425,10 @@
                         color: $primaryColor;
                         font-size: 13px;
                         background-color: #E8F5FB;
+                        @media ($sm-1679){
+                            width: 30px;
+                            height: 30px;
+                        }
                     }
                 }
                 .sco-wrp{
@@ -438,9 +437,6 @@
                     justify-content: center;
                     margin-top: 26px;
                     @media ($sm-1679){
-                        margin-top: 20px;
-                    }
-                    @media ($sm-1441){
                         margin-top: 15px;
                     }
                     @media ($sm-767){
@@ -482,15 +478,15 @@
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            margin-top: 0px;
-            padding: 0 34px;
+            margin-top: 0px; 
+            padding: 20px 34px 0;
             @media ($sm-1679){
                 // margin-top: 30px;
-                padding: 0 30px;
+                padding: 20px 30px 0;
             }
             @media ($sm-1199){
                 // margin-top: 25px;
-                padding: 0 25px;
+                padding: 20px 25px 0;
             }
             @media ($sm-991){
                 // margin-top:20px;
