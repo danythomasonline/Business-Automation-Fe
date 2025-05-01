@@ -7,6 +7,8 @@
     border: 1px solid $formBorder;
     border-radius: 12px;
     margin-bottom: 30px;
+    padding-left: 0px;
+    padding-right: 0px;
     @media ($sm-1679){
         margin-bottom: 25px;
     }

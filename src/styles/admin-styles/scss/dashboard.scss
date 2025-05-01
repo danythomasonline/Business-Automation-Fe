@@ -46,15 +46,15 @@
         }
     }
     .top-sec{
-        padding: 25px 10px;
+        padding: 25px 0;
         @media ($sm-1679){
-            padding: 20px 10px;
+            padding: 20px 0;
         }
         @media ($sm-1199){
-            padding: 15px 10px;
+            padding: 15px 0;
         }
         @media ($sm-767){
-            padding: 10px;
+            padding: 10px 0;
         }
         .heading{
             font-size: 24px;
@@ -64,17 +64,17 @@
             color: #171717;
             @media ($sm-1679){
                 font-size: 18px;
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-1441){
                 font-size: 17px;
             }
             @media ($sm-1199){
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-991){
                 font-size: 16px;
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-767){
                 font-size: 15px;
