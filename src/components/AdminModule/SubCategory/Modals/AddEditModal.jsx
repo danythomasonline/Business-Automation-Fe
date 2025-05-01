@@ -109,7 +109,7 @@ const AddEditModal = ({ showModal, closeModal }) => {
                   }`}
                   id="floatingName"
                   name="name"
-                  placeholder="Name"
+                  placeholder=""
                   value={formData.name}
                   onChange={handleChange}
                   // required

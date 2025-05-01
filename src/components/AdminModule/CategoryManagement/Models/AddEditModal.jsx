@@ -96,13 +96,13 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
               type="text"
               className={`form-control ${errors.name ? 'error-border' : ''}`}
               id="floatingName"
-              placeholder="Category Name"
+              placeholder=""
               name="name"
               value={formData.name}
               onChange={handleChange}
             />
             <label htmlFor="floatingName">
-              Name <span className="star">*</span>
+              Category Name <span className="star">*</span>
             </label>
           </div>
 
