@@ -95,6 +95,12 @@
         padding-top: 25px;
         flex-wrap: wrap;
         gap: 12px;
+        @media ($sm-1679){
+            padding-top: 20px;
+        }
+        @media ($sm-1199){
+            padding-top: 15px;
+        }
         .card{
             background-color: 	#fff;
             margin-bottom: 9px;
@@ -219,7 +225,7 @@
         flex-direction: column;
         justify-content: center;
         color: $white;
-        margin: 7px 0;
+        margin: 20px 0 0;
         box-shadow: 0 7px 5px 0 rgba(65, 69, 88, 0.1);
         position: relative;
         overflow: hidden;
