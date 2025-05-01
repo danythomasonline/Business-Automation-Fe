@@ -359,6 +359,21 @@
                     padding-left: 10px;
                 }
                 .link {
+                    width: 48px;
+                    margin: 0 auto;
+                    @media ($sm-1679){
+                    width: 42px;
+                    }
+                    @media ($sm-1441){
+                        width: 40px;
+                    }
+                    @media ($sm-991){
+                        width: 30px;
+                        
+                    }
+                    .ico{
+                        margin-right: 0;
+                    }
                     .txt{
                         display: none;
                     }
