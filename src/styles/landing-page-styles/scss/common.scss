@@ -183,6 +183,15 @@ a {
 
 .title-head-wrap {
     padding: 0 0 50px 0;
+    @media ($sm-1679){
+        padding: 0 0 40px 0;
+    }
+    @media ($sm-1441){
+        padding: 0 0 35px 0;
+    }
+    @media ($sm-1199){
+        padding: 0 0 30px 0;
+    }
     .tag {
         color: $primaryColor;
         font-size: 26px;
