@@ -361,21 +361,18 @@
             flex-direction: column;
             margin-top: 90px;
             @media ($sm-1679){
-                margin-top: 70px;
-            }
-            @media ($sm-1441){
                 margin-top: 60px;
             }
-            @media ($sm-1199){
+            @media ($sm-1441){
                 margin-top: 50px;
             }
-            @media ($sm-991){
+            @media ($sm-1199){
                 margin-top: 40px;
             }
-            @media ($sm-767){
+            @media ($sm-991){
                 margin-top: 30px;
             }
-            @media ($sm-579){
+            @media ($sm-767){
                 margin-top: 20px;
             }
             .board-title{
