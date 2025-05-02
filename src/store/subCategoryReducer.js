@@ -1,91 +1,101 @@
 import { create } from 'zustand';
 // import axiosGateway from '../config/serviceConfig';
-import { getSubCategoryById, getSubCategoryList, patchSubCategory, postSubCategory } from '../service/subCategory';
+import {
+  getSubCategoryById,
+  getSubCategoryList,
+  patchSubCategory,
+  postSubCategory,
+} from '../service/subCategory';
 import toastStore from './toastReducer';
 
 const subCategoryStore = create((set, get) => ({
-    subCategoryGetData: [],
-    subCategoryDetail: {},
-    isLoading: false,
-    isGetLoading: false,
-    errorMessage: null,
-    exitModal: true,
+  subCategoryGetData: [],
+  subCategoryDetail: {},
+  isLoading: false,
+  isGetLoading: false,
+  errorMessage: null,
+  exitModal: true,
+  totalSub: null,
 
-    // POST: Add Category
-    postSubCategory: async (payload) => {
-        const { setSuccess, setError } = toastStore.getState();
-        try {
-            set({ isLoading: true });
-            const response = await postSubCategory(payload);
-            set({ isLoading: false, exitModal: true });
-            setSuccess(response?.data?.message || 'Category added successfully');
-            get().getSubCategory({});
-        } catch (error) {
-            set({
-                isLoading: false,
-                errorMessage: error?.data?.message || error.message,
-            });
-            setError(error?.data?.message || 'Something went wrong!');
-        }
-    },
+  // POST: Add Category
+  postSubCategory: async (payload) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await postSubCategory(payload);
+      set({ isLoading: false, exitModal: true });
+      setSuccess(response?.data?.message || 'Category added successfully');
+      get().getSubCategory({});
+    } catch (error) {
+      set({
+        isLoading: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    // GET: Category List
-    getSubCategory: async (params = {}) => {
-        const { setError } = toastStore.getState();
-        try {
-            set({ isGetLoading: true });
+  // GET: Category List
+  getSubCategory: async (params = {}) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isGetLoading: true });
 
-            const response = await getSubCategoryList(params);
-            set({ subCategoryGetData: response.data, isGetLoading: false });
-        } catch (error) {
-            set({ isGetLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
-        }
-    },
+      const response = await getSubCategoryList(params);
+      set({
+        subCategoryGetData: response.data,
+        isGetLoading: false,
+        totalSub: response.data.total_count,
+      });
+    } catch (error) {
+      set({ isGetLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    // GET: Category By ID
-    getSubCategoryById: async (id) => {
-        const { setError } = toastStore.getState();
-        try {
-            set({ isLoading: true });
-            const response = await getSubCategoryById(id);
-            set({ subCategoryDetail: response.data, isLoading: false });
-        } catch (error) {
-            set({ isLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
-        }
-    },
+  // GET: Category By ID
+  getSubCategoryById: async (id) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await getSubCategoryById(id);
+      set({ subCategoryDetail: response.data, isLoading: false });
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    // PATCH: Update Category
-    patchSubCategory: async (id, payload, cb) => {
-        const { setSuccess, setError } = toastStore.getState();
-        try {
-            set({ isLoading: true });
-            const response = await patchSubCategory(id, payload);
-            set({ isLoading: false });
-            setSuccess(response?.data?.message || 'Category updated successfully');
-            cb && cb();
-            get().getSubCategory({});
-        } catch (error) {
-            set({ isLoading: false });
-            setError(error?.data?.message || 'Something went wrong!');
-        }
-    },
+  // PATCH: Update Category
+  patchSubCategory: async (id, payload, cb) => {
+    const { setSuccess, setError } = toastStore.getState();
+    try {
+      set({ isLoading: true });
+      const response = await patchSubCategory(id, payload);
+      set({ isLoading: false });
+      setSuccess(response?.data?.message || 'Category updated successfully');
+      cb && cb();
+      get().getSubCategory({});
+    } catch (error) {
+      set({ isLoading: false });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
 
-    // DELETE: Category
-    // deleteCategory: async ({ id, data }) => {
-    //     const { setSuccess, setError } = toastStore.getState();
-    //     try {
-    //         set({ isLoading: true });
-    //         const response = await patchCategory(id, data);
-    //         set({ isLoading: false, exitModal: true });
-    //         setSuccess('Category deleted successfully');
-    //         get().getSubCategory({});
-    //     } catch (error) {
-    //         set({ isLoading: false });
-    //         setError(error?.data?.message || 'Something went wrong!');
-    //     }
-    // },
+  // DELETE: Category
+  // deleteCategory: async ({ id, data }) => {
+  //     const { setSuccess, setError } = toastStore.getState();
+  //     try {
+  //         set({ isLoading: true });
+  //         const response = await patchCategory(id, data);
+  //         set({ isLoading: false, exitModal: true });
+  //         setSuccess('Category deleted successfully');
+  //         get().getSubCategory({});
+  //     } catch (error) {
+  //         set({ isLoading: false });
+  //         setError(error?.data?.message || 'Something went wrong!');
+  //     }
+  // },
 }));
 
 export default subCategoryStore;
