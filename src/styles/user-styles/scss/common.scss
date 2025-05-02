@@ -628,3 +628,22 @@ input:-webkit-autofill {
         }
     }
 }
+.react-select__menu{
+    .react-select__menu-list{
+        max-height: 180px;
+        .react-select__option{
+            &:hover{
+            background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+            }
+            &.react-select__option--is-focused{
+                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                color: $white !important;
+            }
+            &.react-select__option--is-selected{
+                background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                color: $white !important;
+            }
+        }
+        
+    }
+}
