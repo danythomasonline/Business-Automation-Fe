@@ -25,7 +25,6 @@ const CreateLogoModal = ({
     const fileName = imageUrl?.split('/')?.pop()?.split('?')[0] || 'image.jpg';
 
     const estimatedSizeMB = '1 MB';
-
     const fileObject = {
       uploadProgress: 100,
       fileName: fileName,
