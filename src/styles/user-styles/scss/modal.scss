@@ -819,6 +819,12 @@
                 align-items: center;
                 justify-content: center;
                 margin: 10px;
+                @media ($sm-1679){
+                    margin: 8px;
+                }
+                @media ($sm-1199){
+                    margin: 6px;
+                }
                 @media ($sm-479){
                     width: 100%;
                     max-width: 100%;
