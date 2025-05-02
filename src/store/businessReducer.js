@@ -6,11 +6,12 @@ import {
   getBusinessDescription,
   getBusinessList,
   getByIdBusiness,
+  getPlanOfAction,
   getLogo,
   patchBusiness,
   postBusiness,
   postBusinessDescription,
-  postPlanOfAction,
+  putPlanOfAction,
 } from '../service/business';
 
 const businessStore = create((set, get) => ({
@@ -30,6 +31,9 @@ const businessStore = create((set, get) => ({
   getIsLogo: false,
   logoResponse: {},
   postBusinessData: {},
+  PlanOfActionData: [],
+  putPlanOfActionRespones: {},
+  isLoadingPutPlanOfAction: false,
 
   getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
@@ -179,19 +183,36 @@ const businessStore = create((set, get) => ({
       setError(error?.data?.message || 'Something went wrong!');
     }
   },
-  postPlanOfAction: async (params) => {
-    const { setSuccess, setError } = toastStore.getState();
+  getPlanOfAction: async (id) => {
+    const { setError } = toastStore.getState();
     try {
       set({ isLoadingPlanOfAction: true });
-      const response = await postPlanOfAction(params);
+      const response = await getPlanOfAction(id);
       set({
         isLoadingPlanOfAction: false,
-        PlanOfActionData: response?.data?.points,
+        PlanOfActionData: response?.data?.data,
       });
-      setSuccess('Business deleted successfully');
     } catch (error) {
       set({
         isLoadingPlanOfAction: false,
+        errorMessage: error?.data?.message || error.message,
+      });
+      setError(error?.data?.message || 'Something went wrong!');
+    }
+  },
+  putPlanOfAction: async ({ id, isMarked, itemId }) => {
+    const { setError } = toastStore.getState();
+    try {
+      set({ isLoadingPutPlanOfAction: true });
+      const response = await putPlanOfAction(id, isMarked);
+      set({
+        isLoadingPutPlanOfAction: false,
+        putPlanOfActionRespones: response,
+      });
+      get().getPlanOfAction(itemId);
+    } catch (error) {
+      set({
+        isLoadingPutPlanOfAction: false,
         errorMessage: error?.data?.message || error.message,
       });
       setError(error?.data?.message || 'Something went wrong!');

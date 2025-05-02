@@ -101,7 +101,7 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
               onChange={handleChange}
             />
             <label htmlFor="floatingName">
-              Name <span className="star">*</span>
+              Category Name <span className="star">*</span>
             </label>
           </div>
 

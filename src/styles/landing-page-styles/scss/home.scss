@@ -696,6 +696,18 @@ body {
                 display: none;
             }
         }
+        .input-wrap{
+            position: relative;
+        }
+         .error {
+            position: absolute;
+            bottom: 20px;
+            display: block;
+            color: red;
+            text-align: left;
+            width: 100%;
+            font-size: 14px;
+        }
     }
 }
 

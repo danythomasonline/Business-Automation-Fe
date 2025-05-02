@@ -1,7 +1,7 @@
 @import "partials/partials";
 .dashboard-header{
     background: $sidenavBg;
-    padding: 1px;
+    padding: 5px;
 
     .actn-col{
         display: flex;
@@ -113,7 +113,9 @@
                         letter-spacing: 0.07px;
                         font-size: 16px;
 
-                        
+                        &:hover{
+                            color: $colorPrimary;
+                        }
                         @media($sm-1679){
                             font-size: 14px;
                         }

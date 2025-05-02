@@ -15,7 +15,7 @@
         max-width: 280px;
     } 
     @media($sm-1281){
-        max-width: 250px;
+        max-width: 280px;
     } 
     @media ($sm-991){
         max-width: 72px;
@@ -35,6 +35,13 @@
         @media ($sm-1481){
             padding: 20px 25px 25px;
         }
+        @media ($sm-991){
+            justify-content: center;
+            padding: 10px 30px 20px;
+           }
+       .short-logo{
+        display: none;
+       }    
        .logo{
         img{
             max-width: 100%;
@@ -45,11 +52,11 @@
         @media ($sm-1281){
             max-width: 120px;
         }
-       }
-       @media ($sm-991){
-         justify-content: center;
-         padding: 10px;
+        @media ($sm-991){
+            max-width: 90px;
         }
+       }
+       
         .dt-logo{
             @media ($sm-991){
                 display: none;
@@ -134,7 +141,7 @@
                     padding-right: 10px;
                 }
                 @media ($sm-991){
-                    padding-left: 15px;
+                    padding-left: 10px;
                     
                 }
                 position: relative;
@@ -155,7 +162,7 @@
                 @media ($sm-1679){
                     font-size: 14px;
                 }
-                @media ($sm-1199){
+                @media ($sm-1441){
                     font-size: 13px;
                 }
                 @media ($sm-991){
@@ -165,6 +172,7 @@
                      justify-content: center;
                      width: 30px;
                      height: 30px;
+                     font-size: 12px;
                 }
                 .txt{
                     @media ($sm-991){
@@ -268,13 +276,13 @@
             span{
                 max-width: 18px;
                 &:nth-child(1){
-                    transform: rotate(45deg) translate(3px,4px); 
+                    // transform: rotate(45deg) translate(3px,4px); 
                 }
                 &:nth-child(2){
-                    opacity: 0;  
+                    // opacity: 0;  
                 }
                 &:nth-child(3){
-                    transform: rotate(-45deg)  translate(3px,-4px); 
+                    // transform: rotate(-45deg)  translate(3px,-4px); 
                 }
             }
         }
@@ -327,15 +335,45 @@
     }
     &:not(.show){
         max-width: 72px;
+        .st-wrp{
+            right: -34px;
+            top: 18px;
+        }
         .logoWrp{
-            padding: 29px 15px 35px;
-            @media ($sm-1679){
-                padding: 25px 15px 30px;
+            padding: 15px 15px 35px;
+        }
+        .short-logo{
+            display: block;
+        }
+        .logo{
+            display: none;
+        }
+        .sidebar-toggle{
+            img{
+                transform: rotate(180deg);
             }
         }
         .menuWrp {
             .menu {
+                .menu-link{
+                    padding-left: 10px;
+                }
                 .link {
+                    width: 48px;
+                    margin: 0 auto;
+                    @media ($sm-1679){
+                    width: 42px;
+                    }
+                    @media ($sm-1441){
+                        width: 40px;
+                    }
+                    @media ($sm-991){
+                        width: 30px;
+                        
+                    }
+                    .ico{
+                        margin-right: 0;
+                    }
                     .txt{
                         display: none;
                     }
@@ -351,24 +389,47 @@
     //     display: none;
     // }
     position: absolute;
-    left: calc(100% + 15px);
-    top: 16px;
+    left: auto;
+    right: 15px;
+    top: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media ($sm-1679){
+        top: 23px;
+    }
+    @media ($sm-1441){
+        top: 18px;
+    }
+    @media ($sm-991){
+        top: 10px;
+    }
     .sidebar-toggle{
-        padding: 5px;
+        padding: 6px;
         width: 30px;
-        height: 25px;
-        background: transparent;
+        height: 30px;
+        background: $colorPrimary;
+        border-radius: 50%;
         border: none !important;
-        padding-top: 10px;
-        @media ($sm-767){
-            padding-top: 0;
+        padding-top: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @media ($sm-991){
+            width: 25px;
+            height: 25px;
         }
+img{
+    transition: all 0.3s linear;
+    filter: brightness(20.5);
+    max-width: 7px;
+}
         span{
             width: 100%;
             border-bottom: 2px solid $colorPrimary;
             display: block;
-            margin-top: 4px;
-            margin-bottom: 3px;
+            margin-top: 3px;
+            margin-bottom: 2px;
         }
         &.side-open{
             

@@ -129,11 +129,11 @@ const Header = () => {
                       </li>
                       <li className="mob-only-items">
                         <Dropdown.Item as="a" href="#">
+                        <Link to="admin-change-password">
                           <span className="ico">
                             <img src="img/change-password.svg" alt="Channels" />
                           </span>
-                          <Link to="admin-change-password" className="txt">
-                            Change Password
+                          <span className="name">Change Password</span>
                           </Link>
                         </Dropdown.Item>
                       </li>

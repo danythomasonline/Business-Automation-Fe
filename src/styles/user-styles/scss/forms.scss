@@ -7,11 +7,15 @@
     @media ($sm-1199){
         font-size: 13px;
     }
+    &.date-pick{
+        height: 44px;
+    }
 }
 .form-check{
     display: flex;
     align-items: center;
     .form-check-input{
+        margin-top: 0;
         width: 13px;
         height: 13px;
         border-radius: 2px;

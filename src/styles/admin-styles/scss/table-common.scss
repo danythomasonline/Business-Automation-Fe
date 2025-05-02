@@ -20,7 +20,7 @@ $primary-font:"Poppins", sans-serif;
 
 .table-responsive{
     // height: calc(100vh - 212px);
-    height: calc(100vh - 223px);
+    height: calc(100vh - 250px);
     @media ($sm-1679){
         height: calc(100vh - 250px);
     }
@@ -65,6 +65,11 @@ line-height: 22px;
 
 }
 .prospect{
+    .container-fluid{
+        @media ($sm-991){
+            padding: 0;
+        }
+    }
 .top-sec{
     justify-content: space-between;
     align-items: center;
@@ -81,14 +86,31 @@ line-height: 22px;
     @media($sm-991){
         padding: 25px 10px 5px 10px;
     }
-    .col-lg-2{
+    // .col-12{
+    //     @media ($sm-767){
+    //         padding-left: 6px;
+    //         padding-right: 6px;
+    //     }
+    // }
+    // .col-lg-2{
+    //     @media($sm-1199){
+    //         width: 100%;
+    //     }
+    // }
+    .col-lg-10{
         @media($sm-1199){
             width: 100%;
         }
     }
-    .col-lg-10{
-        @media($sm-1199){
-            width: 100%;
+    .dash-top{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-left: 0;
+        padding-right: 0;
+        @media ($sm-767){
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
     .heading{
@@ -120,9 +142,18 @@ line-height: 22px;
         display: flex;
         justify-content: end;
         align-items: center;
+        margin-left: auto;
+        @media ($sm-767){
+            margin-left: 0px;
+            width: 100%;
+        }
         .filter-items {
             display: flex;
             min-height: 40px;
+            @media ($sm-479){
+                order: 2;
+                margin-left: 5px;
+            }
             .filter{
                 position: relative;
                 .filter-dropdown {
@@ -132,19 +163,23 @@ line-height: 22px;
                     box-shadow: 3px 15px 14.9px 0px #0000000f;
                     margin-top: 20px !important;
                     top: 30px;
-                    right: -25px;
+                    right: 0px;
                     @media ($sm-1679) {
                         width: 520px;
                     }
                     @media ($sm-767) {
                         width: 400px;
-                        right: 0px !important;
+                        right: 0px;
                     }
                     @media ($sm-579) {
                         width: 350px;
+                        right: 0px;
                     }
                     @media ($sm-479) {
                         width: 300px;
+                        position: fixed;
+                        top: auto;
+                        right: 10px;
                     }
     
                     &:before {
@@ -172,12 +207,12 @@ line-height: 22px;
                         z-index: 1;
                     }
                     .drop-title {
-                        padding: 38px 30px 22px;
+                        padding: 20px 30px 22px;
                         border-bottom: 1px solid #b3c6dd69;
                         font-weight: 500;
                         font-size: 18px;
                         @media ($sm-1679) {
-                            padding: 20px 30px 20px;
+                            padding: 15px 25px 20px;
                             font-size: 16px;
                         }
                         @media ($sm-1441) {
@@ -228,10 +263,10 @@ line-height: 22px;
                             position: relative;
                             .calendar-icon {
                                 position: absolute;
-                                width: 22px;
-                                height: 22px;
-                                right: 24px;
-                                top: 5px;
+                                width: 20px;
+                                height: 20px;
+                                right: 25px;
+                                top: 11px;
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
@@ -293,7 +328,7 @@ line-height: 22px;
                             background: transparent;
                             border: 1px solid $colorPrimary;
                             &.btn-primary {
-                                background: #1A8FFF;
+                                background: $colorPrimary;
                                 color: #fff;
                             }
                             &.btn-cancel {
@@ -334,6 +369,7 @@ line-height: 22px;
                                 font-weight: 300;
                                 height: auto;
                                 margin-left: 0;
+                                color: $colorPrimary;
                                 &:hover {
                                     background-color: transparent;
                                     color: $colorPrimary;
@@ -423,6 +459,18 @@ line-height: 22px;
     }
     .search-group{
         position: relative;
+        margin-right: 10px;
+        max-width: 330px;
+        @media($sm-991){
+            margin: 15px 5px 15px 0;
+            width: calc(100% - 116px);
+            flex-grow: 1;
+        }
+        @media($sm-479){
+            margin: 15px 0px 15px 0px;
+            width: 100%;
+            max-width: 100%;
+        }
         .input-group-text {
             padding: 13px 15px 10px 16px;
             @media($sm-1679){
@@ -448,18 +496,7 @@ line-height: 22px;
                 }
             }
         }
-        @media($sm-1199){
-            width: 60%; 
-        }
-        @media($sm-991){
-            margin: 15px 0px;
-            width: calc(100% - 116px);
-            flex-grow: 1;
-        }
-        @media($sm-479){
-            margin: 15px 0px 15px 0px;
-            width: 100%;
-        }
+
        
         .input-group{
  
@@ -576,9 +613,9 @@ line-height: 22px;
     background:$colorPrimary;
     color: #fff;
 }
-.custom-container{
-    max-width: 1600px;
-}
+// .custom-container{
+//     max-width: 1600px;
+// }
 
 .table {
   width: 100%;
@@ -611,9 +648,6 @@ line-height: 22px;
         padding: 12px 10px;
     }
     @media ($sm-1199){
-        font-size: 14px;
-    }
-    @media ($sm-991){
         font-size: 13px;
     }
     .sort{
@@ -824,7 +858,7 @@ line-height: 22px;
             min-width: 180px;
         }
         &.jd{
-            min-width: 200px;
+            min-width: 210px;
         }
         &.cwc{
             min-width: 255px;

@@ -241,6 +241,8 @@
             overflow-y: auto;
             padding-right: 10px;
             text-align: justify;
+            word-wrap: break-word;
+            word-break: break-word;
             // max-width: 630px;
         }
     }
@@ -338,8 +340,12 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
+    gap: 13px;
     // margin-left: -6.5px;
     // margin-right: -6.5px;
+    @media ($sm-991){
+        gap: 10px;
+    }
     .loadmore{
         display: flex;
         align-items: center;
@@ -357,16 +363,14 @@
         flex: 0 0 calc((100% / 3) - 13px);
         max-width: calc((100% /3) - 13px);
         align-items: stretch;
-        margin: 6.5px 6.5px;
+        // margin: 6.5px 6.5px;
         @media ($sm-991){
             flex: 0 0 calc((100% / 2) - 10px);
             max-width: calc((100% / 2) - 10px);
-            margin: 5px;
         }
         @media ($sm-579){
             flex: 0 0 100%;
             max-width: 100%;
-            margin: 5px 0;
         }
         .blk-top{
             border-bottom: 1px solid #EDEDED;

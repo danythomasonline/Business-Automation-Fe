@@ -78,14 +78,15 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
       <div className={`sidebar ${isExpanded ? 'show' : ''}`}>
         <div className="st-wrp">
           <button className="sidebar-toggle" onClick={handleHamperClick}>
-            <span></span>
-            <span></span>
-            <span></span>
+            <img src="img/chevron-back.svg" alt="" />
           </button>
         </div>
         <div className="logoWrp">
           <a href="#" className="logo">
             <img src="img/logo-dark.svg" alt="dashboard" />
+          </a>
+          <a href="#" className="short-logo">
+            <img src="img/short-logo.svg" alt="dashboard" />
           </a>
         </div>
 

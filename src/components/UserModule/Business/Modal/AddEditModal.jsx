@@ -684,7 +684,7 @@ export default function AddEditModal({
       </div>
 
       <div className="row">
-        <div className="col">
+        <div className="col form-group">
           <input
             type="file"
             id="logoUpload"
@@ -709,9 +709,10 @@ export default function AddEditModal({
               </p> */}
             </label>
           </div>
+          {errors.photo && <div className="error">{errors.photo}</div>}
         </div>
       </div>
-      {errors.photo && <div className="error">{errors.photo}</div>}
+ 
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
@@ -795,7 +796,7 @@ export default function AddEditModal({
   return (
     <>
       <CustomModal
-        className="modal fade add-asset-modal bussiness-modal"
+        className="modal fade bussiness-modal"
         dialgName="modal-dialog-scrollable"
         contentClassName="modal-content"
         show={showModal}

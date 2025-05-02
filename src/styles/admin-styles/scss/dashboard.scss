@@ -46,15 +46,18 @@
         }
     }
     .top-sec{
-        padding: 25px 10px;
+        padding: 25px 0;
         @media ($sm-1679){
-            padding: 20px 10px;
+            padding: 20px 0;
         }
         @media ($sm-1199){
-            padding: 15px 10px;
+            padding: 15px 0;
         }
         @media ($sm-767){
-            padding: 10px;
+            padding: 10px 0;
+        }
+        .container-fluid{
+            padding: 0 15px;
         }
         .heading{
             font-size: 24px;
@@ -64,25 +67,40 @@
             color: #171717;
             @media ($sm-1679){
                 font-size: 18px;
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-1441){
                 font-size: 17px;
             }
             @media ($sm-1199){
-                padding: 0 10px;
+                padding: 0;
             }
             @media ($sm-991){
                 font-size: 16px;
-                padding: 0 10px;
+                padding: 0;
+            }
+            @media ($sm-767){
+                font-size: 15px;
+                padding: 0;
+            }
+            @media ($sm-579){
+                font-size: 14px;
+                padding: 0;
             }
         }
+
     }
     .count-section{
         display: flex;
         padding-top: 25px;
         flex-wrap: wrap;
         gap: 12px;
+        @media ($sm-1679){
+            padding-top: 20px;
+        }
+        @media ($sm-1199){
+            padding-top: 15px;
+        }
         .card{
             background-color: 	#fff;
             margin-bottom: 9px;
@@ -207,7 +225,7 @@
         flex-direction: column;
         justify-content: center;
         color: $white;
-        margin: 7px 0;
+        margin: 20px 0 0;
         box-shadow: 0 7px 5px 0 rgba(65, 69, 88, 0.1);
         position: relative;
         overflow: hidden;
@@ -262,6 +280,16 @@
                 line-height: 26px;
                 margin-bottom: 10px;
             }
+            @media ($sm-991){
+                font-size: 18px;
+                line-height: 24px;
+                margin-bottom: 10px;
+            }
+            @media ($sm-767){
+                font-size: 16px;
+                line-height: 22px;
+                margin-bottom: 10px;
+            }
         }
         .greetings-txt{
             font-size: 18px;
@@ -280,6 +308,9 @@
             }
             @media ($sm-579){
                 font-size: 13px;
+            }
+            @media ($sm-479){
+                font-size: 12px;
             }
             br{
                 @media ($sm-1199){

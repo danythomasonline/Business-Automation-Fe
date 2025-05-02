@@ -110,25 +110,33 @@ a {
 .title {
     font-size: 56px;
     color: #ffffff;
-    line-height: 1.2;
+    line-height: 68px;
     font-weight: 500;
     padding: 0;
     margin: 0;
     @media ($sm-1679) {
-        font-size: 50px;
-    }
-    @media ($sm-1199) {
         font-size: 46px;
+        line-height: 58px;
+    }
+    @media ($sm-1441) {
+        font-size: 38px;
+        line-height: 50px;
     }
     @media ($sm-1199) {
-        font-size: 42px;
+        font-size: 34px;
+        line-height: 44px;
+    }
+    @media ($sm-991) {
+        font-size: 30px;
+        line-height: 38px;
     }
     @media ($sm-767) {
-        font-size: 36px;
-        line-height: 1.1;
+        font-size: 28px;
+        line-height: 34px;
     }
-    @media ($sm-479) {
-        font-size: 32px;
+    @media ($sm-579) {
+        font-size: 24px;
+        line-height: 32px;
     }
 }
 .des {
@@ -175,6 +183,15 @@ a {
 
 .title-head-wrap {
     padding: 0 0 50px 0;
+    @media ($sm-1679){
+        padding: 0 0 40px 0;
+    }
+    @media ($sm-1441){
+        padding: 0 0 35px 0;
+    }
+    @media ($sm-1199){
+        padding: 0 0 30px 0;
+    }
     .tag {
         color: $primaryColor;
         font-size: 26px;
@@ -196,21 +213,33 @@ a {
     .sub-title {
         color: $whiteColor;
         font-size: 53px;
-        line-height: 1.2;
+        line-height: 65px;
         font-weight: 500;
         margin: 0;
         padding: 0 0 0 0;
         @media ($sm-1679) {
             font-size: 46px;
+            line-height: 58px;
         }
-        @media ($sm-1481) {
+        @media ($sm-1441) {
             font-size: 38px;
+            line-height: 50px;
         }
         @media ($sm-1199) {
             font-size: 34px;
+            line-height: 44px;
         }
-        @media ($sm-479) {
-            font-size: 33px;
+        @media ($sm-991) {
+            font-size: 30px;
+            line-height: 38px;
+        }
+        @media ($sm-767) {
+            font-size: 28px;
+            line-height: 34px;
+        }
+        @media ($sm-579) {
+            font-size: 24px;
+            line-height: 32px;
         }
     }
 }
