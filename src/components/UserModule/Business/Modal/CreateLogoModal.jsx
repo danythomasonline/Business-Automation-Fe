@@ -10,11 +10,14 @@ const CreateLogoModal = ({
 }) => {
   const [promptText, setPromptText] = useState('');
   const [selectedImage, setSelectedImage] = useState(null);
+  const [promptError, setPromptError] = useState('');
 
   const { getLogo, logoResponse, getIsLogo } = businessStore();
 
-
   const handleGenerate = () => {
+    const error = !promptText.trim();
+    setPromptError(error);
+    if (error) return;
     getLogo({ ...data, user_prompt: promptText });
   };
 
@@ -75,7 +78,7 @@ const CreateLogoModal = ({
         <textarea
           id="prompt"
           name="prompt"
-          className="prompt-text"
+          className={`prompt-text ${promptError ? 'error-border' : ''}`}
           value={promptText}
           onChange={(e) => setPromptText(e.target.value)}
           rows="6"
