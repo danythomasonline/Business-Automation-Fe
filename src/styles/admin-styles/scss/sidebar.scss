@@ -74,7 +74,8 @@
         //     padding-top: 30px;
         // }
         .submenu{
-            font-size: 14px;
+            padding-left: 30px;
+            padding-right: 10px;
             padding-top: 10px;
             padding-bottom: 10px;
             .drp-ico{
@@ -91,6 +92,17 @@
             }
             ul{
                 list-style: none;
+            }
+            .submenu-link{
+                padding: 5px 0;
+                .link{
+                    .txt{
+                        font-size: 13px;
+                        @media ($sm-991){
+                            font-size: 12px;
+                        }
+                    }
+                }
             }
         }
         .submenu_items{
@@ -173,6 +185,14 @@
                      width: 30px;
                      height: 30px;
                      font-size: 12px;
+                }
+                &.has-submenu{
+                    cursor: pointer;
+                    .arrow{
+                        position: absolute;
+                        right: 20px;
+                        color: $colorPrimary;
+                    }
                 }
                 .txt{
                     @media ($sm-991){
@@ -287,8 +307,8 @@
             }
         }
         @media ($sm-991){
-            max-width: 266px;
-            width: 266px;
+            max-width: 280px;
+            width: 280px;
             .logoWrp{
                 justify-content: flex-start;
                 .dt-logo{
@@ -311,6 +331,9 @@
                         width: unset;
                         justify-content: flex-start;
                         padding: 4px 16px;
+                        @media ($sm-991){
+                            padding: 4px 10px;
+                        }
                           .txt{
                             display: block;
                             padding-left: 10px;
@@ -328,6 +351,12 @@
         bottom: 0px;
         img{
             max-width: 100%;
+        }
+        @media (max-width:1750px){
+            height: 200px;
+        }
+        @media ($sm-1199){
+            height: 170px;
         }
         @media ($sm-991){
             display: none;
@@ -371,6 +400,14 @@
                         width: 30px;
                         
                     }
+                    &.has-submenu{
+                        .arrow{
+                            position: absolute;
+                            right: 10px;
+                            color: $colorPrimary;
+                            display: none;
+                        }
+                    }
                     .ico{
                         margin-right: 0;
                     }
@@ -379,6 +416,12 @@
                     }
                 }
             }
+            .submenu{
+                padding-left: 8px;
+            }
+        }
+        .side-btm{
+            display: none;
         }
     }
 }

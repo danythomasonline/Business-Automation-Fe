@@ -35,27 +35,27 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
     },
     {
       label: 'Settings',
-      icon: 'img/settings-icon.svg',
+      icon: 'img/settings.svg',
       children: [
         {
           label: 'Category Management',
           to: '/category-management',
-          icon: 'img/store-mngmnt.svg',
+          icon: 'img/category.svg',
         },
         {
           label: 'Sub-Category Management',
           to: '/sub-category-management',
-          icon: 'img/category-icon.svg',
+          icon: 'img/sub-category-icon.svg',
         },
         {
           label: 'Profile',
           to: '/adminProfile',
-          icon: 'img/profile-icon.svg',
+          icon: 'img/user-access.svg',
         },
         {
           label: 'Change Password',
           to: '/admin-change-password',
-          icon: 'img/password-icon.svg',
+          icon: 'img/change-passwd.svg',
         },
       ],
     },
