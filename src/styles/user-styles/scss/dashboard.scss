@@ -151,6 +151,18 @@
                         .lead-form{
                             .two-btn {
                                 &.chg-pwd{
+                                    @media ($sm-1679){
+                                        margin-top: 50px;
+                                    }
+                                    @media ($sm-1199){
+                                        margin-top: 40px;
+                                    }
+                                    @media ($sm-991){
+                                        margin-top: 30px;
+                                    }
+                                    @media ($sm-579){
+                                        margin-top: 20px;
+                                    }
                                     button{
                                         width: 140px;
                                         font-size: 16px;
