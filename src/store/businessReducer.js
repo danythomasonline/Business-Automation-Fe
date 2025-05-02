@@ -71,7 +71,6 @@ const businessStore = create((set, get) => ({
         isBusinessDescriptionLoading: false,
         postResponseData: response?.data,
       });
-      setSuccess(response?.data?.message || 'Success');
     } catch (error) {
       set({
         isBusinessDescriptionLoading: false,
