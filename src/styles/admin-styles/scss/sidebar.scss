@@ -74,7 +74,8 @@
         //     padding-top: 30px;
         // }
         .submenu{
-            font-size: 14px;
+            padding-left: 30px;
+            padding-right: 10px;
             padding-top: 10px;
             padding-bottom: 10px;
             .drp-ico{
@@ -91,6 +92,13 @@
             }
             ul{
                 list-style: none;
+            }
+            .submenu-link{
+                .link{
+                    .txt{
+                        font-size: 13px;
+                    }
+                }
             }
         }
         .submenu_items{
@@ -173,6 +181,13 @@
                      width: 30px;
                      height: 30px;
                      font-size: 12px;
+                }
+                &.has-submenu{
+                    .arrow{
+                        position: absolute;
+                        right: 20px;
+                        color: $colorPrimary;
+                    }
                 }
                 .txt{
                     @media ($sm-991){
@@ -329,6 +344,12 @@
         img{
             max-width: 100%;
         }
+        @media (max-width:1750px){
+            height: 200px;
+        }
+        @media ($sm-1199){
+            height: 170px;
+        }
         @media ($sm-991){
             display: none;
         }
@@ -371,6 +392,13 @@
                         width: 30px;
                         
                     }
+                    &.has-submenu{
+                        .arrow{
+                            position: absolute;
+                            right: 10px;
+                            color: $colorPrimary;
+                        }
+                    }
                     .ico{
                         margin-right: 0;
                     }
@@ -378,6 +406,9 @@
                         display: none;
                     }
                 }
+            }
+            .submenu{
+                padding-left: 8px;
             }
         }
     }
