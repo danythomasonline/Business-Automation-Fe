@@ -1814,12 +1814,18 @@
     }
 }
 &.generate-logo-modal-wrap {
+    &.show~.modal-backdrop{
+        z-index: 1055;
+    }
     .modal-dialog {
+        @media (min-width:1500px){
+            max-width: 1400px;
+        }
         @media (min-width:1200px){
             max-width: 1100px;
         }
-        @media (min-width:1500px){
-            max-width: 1400px;
+        @media (min-width:992px){
+            max-width: 937px;
         }
         @media (max-width: 767px){
             margin-left: auto;
@@ -1926,6 +1932,10 @@
                             width: 100%;
                             margin: 5px 0;
                             min-height:60px;
+                        }
+                        &.selected_image{
+                            border: 1px solid $titleColor;
+                            padding: 10px;
                         }
                         .close-btn{
                             width: 29px;
