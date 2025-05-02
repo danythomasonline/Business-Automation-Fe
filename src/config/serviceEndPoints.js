@@ -12,7 +12,7 @@ const serviceEndPoints = {
   reset: '/auth/verify-link',
   contact: '/contact',
   planOfAction: '/plan-of-action',
-  otpVerify: '/otp-verification',
+  otpVerify: '/auth/verify-otp',
   businessPlan: '/business-management/plan',
 };
 

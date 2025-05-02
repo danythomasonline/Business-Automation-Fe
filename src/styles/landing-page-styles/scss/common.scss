@@ -48,6 +48,15 @@ a {
             @media ($sm-1679) {
                 font-size: 16px;
             }
+            @media ($sm-1441) {
+                font-size: 15px;
+            }
+            @media ($sm-1199) {
+                font-size: 14px;
+            }
+            @media ($sm-767) {
+                font-size: 13px;
+            }
         }
     }
     .btn-blue-grad {
