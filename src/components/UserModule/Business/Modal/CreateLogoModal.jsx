@@ -10,18 +10,31 @@ const CreateLogoModal = ({
 }) => {
   const [promptText, setPromptText] = useState('');
   const [selectedImage, setSelectedImage] = useState(null);
+  const [promptError, setPromptError] = useState('');
 
   const { getLogo, logoResponse, getIsLogo } = businessStore();
 
   const handleGenerate = () => {
-    console.log(data);
-    getLogo({ ...data, promptText });
+    const error = !promptText.trim();
+    setPromptError(error);
+    if (error) return;
+    getLogo({ ...data, user_prompt: promptText });
   };
 
-  const handleSelectImage = (image) => {
-    setSelectedImage(image);
-  };
+  const handleSelectImage = (imageUrl) => {
+    const fileName = imageUrl.split('/').pop().split('?')[0] || 'image.jpg';
 
+    const estimatedSizeMB = '1 MB';
+
+    const fileObject = {
+      uploadProgress: 100,
+      fileName: fileName,
+      fileSize: estimatedSizeMB,
+      uploadPreview: imageUrl,
+    };
+
+    setSelectedImage(fileObject);
+  };
   const renderHeader = () => <h1 className="modal-title">Generate Logo</h1>;
 
   const renderFooter = () => (
@@ -56,7 +69,6 @@ const CreateLogoModal = ({
       </button>
     </>
   );
-
   const renderBody = () => (
     <div>
       <div className="prompt-wrp">
@@ -66,7 +78,7 @@ const CreateLogoModal = ({
         <textarea
           id="prompt"
           name="prompt"
-          className="prompt-text"
+          className={`prompt-text ${promptError ? 'error-border' : ''}`}
           value={promptText}
           onChange={(e) => setPromptText(e.target.value)}
           rows="6"
@@ -74,12 +86,12 @@ const CreateLogoModal = ({
       </div>
 
       <div className="logo-listing-blk">
-        {logoResponse?.images?.length
-          ? logoResponse.images.map((imgUrl, idx) => (
+        {logoResponse?.logo_urls?.length
+          ? logoResponse.logo_urls.map((imgUrl, idx) => (
               <div
                 key={idx}
                 className={`logos ${
-                  selectedImage === imgUrl ? 'selected' : ''
+                  selectedImage === imgUrl ? 'selected_image' : ''
                 }`}
                 onClick={() => handleSelectImage(imgUrl)}
               >

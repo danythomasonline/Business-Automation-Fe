@@ -7,11 +7,11 @@ import {
   getBusinessList,
   getByIdBusiness,
   getPlanOfAction,
-  getLogo,
   patchBusiness,
   postBusiness,
   postBusinessDescription,
   putPlanOfAction,
+  postLogo,
 } from '../service/business';
 
 const businessStore = create((set, get) => ({
@@ -83,7 +83,7 @@ const businessStore = create((set, get) => ({
     const { setSuccess, setError } = toastStore.getState();
     try {
       set({ getIsLogo: true });
-      const response = await getLogo(payload);
+      const response = await postLogo(payload);
       set({
         getIsLogo: false,
         logoResponse: response?.data,
@@ -142,7 +142,7 @@ const businessStore = create((set, get) => ({
         businessData: response?.data,
         existModal: true,
       });
-      setSuccess(response?.data?.message || message);
+      setSuccess(response?.data?.message);
       get().getBusinessList({ page: 1, limit: 6 });
     } catch (error) {
       set({

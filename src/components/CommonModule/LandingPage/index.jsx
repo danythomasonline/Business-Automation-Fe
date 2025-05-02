@@ -139,7 +139,7 @@ const LandingPage = () => {
         <div className="container custom-container">
           <div className="content-wrap">
             <h1 className="title">
-              We create fast, responsive, and secure websites that match your
+              We create fast, responsive, and secure<br /> websites that match your
               brand and grow with your business.
             </h1>
             <p className="des large">

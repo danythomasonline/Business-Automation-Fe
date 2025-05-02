@@ -10,7 +10,7 @@ const Gateway = axios.create({
 const PythonGateway = axios.create({
   baseURL: `${import.meta.env.VITE_PYTHON_API_URL}/api`,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 30000,
+  timeout: 100000,
 });
 
 [Gateway, PythonGateway].forEach((instance) => {
