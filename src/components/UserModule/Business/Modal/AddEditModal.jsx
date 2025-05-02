@@ -375,6 +375,7 @@ export default function AddEditModal({
           }));
         }
       };
+      console.log('file', file);
 
       reader.onload = () => {
         setFileData((prev) => ({
@@ -460,7 +461,6 @@ export default function AddEditModal({
               Category
             </label>
             <Select
-              menuIsOpen
               id="category"
               name="category"
               classNamePrefix="react-select"
