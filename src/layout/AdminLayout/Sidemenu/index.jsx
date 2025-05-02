@@ -7,12 +7,19 @@ import { Tooltip } from 'react-tooltip';
 const Sidemenu = ({ isExpanded, setIsExpanded }) => {
   const { logOutAction } = loginStore();
   const location = useLocation();
-
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [expandedMenus, setExpandedMenus] = useState({}); // 🔽 tracks dropdown state
 
   const handleLogout = () => {
     logOutAction();
     setShowLogoutModal(false);
+  };
+
+  const toggleMenu = (label) => {
+    setExpandedMenus((prev) => ({
+      ...prev,
+      [label]: !prev[label],
+    }));
   };
 
   const menus = [
@@ -27,14 +34,30 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
       icon: 'img/usr-mngmnt.svg',
     },
     {
-      label: 'Category Management',
-      to: '/category-management',
-      icon: 'img/store-mngmnt.svg',
-    },
-    {
-      label: 'Sub-Category Management',
-      to: 'sub-category-management',
-      icon: 'img/category-icon.svg',
+      label: 'Settings',
+      icon: 'img/settings-icon.svg',
+      children: [
+        {
+          label: 'Category Management',
+          to: '/category-management',
+          icon: 'img/store-mngmnt.svg',
+        },
+        {
+          label: 'Sub-Category Management',
+          to: '/sub-category-management',
+          icon: 'img/category-icon.svg',
+        },
+        {
+          label: 'Profile',
+          to: '/adminProfile',
+          icon: 'img/profile-icon.svg',
+        },
+        {
+          label: 'Change Password',
+          to: '/admin-change-password',
+          icon: 'img/password-icon.svg',
+        },
+      ],
     },
     {
       label: 'Logout',
@@ -48,25 +71,22 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
 
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
 
-  // ✅ Set correct initial sidebar state on mount and on resize
   useEffect(() => {
     const handleResize = () => {
       const isNowMobile = window.innerWidth <= 992;
       setIsMobile(isNowMobile);
-      setIsExpanded(!isNowMobile); // expanded on desktop, collapsed on mobile
+      setIsExpanded(!isNowMobile);
     };
 
-    handleResize(); // set once on mount
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // ✅ Toggle sidebar
   const handleHamperClick = () => {
     setIsExpanded((prev) => !prev);
   };
 
-  // ✅ Collapse on mobile after clicking menu
   const handleOptionClick = () => {
     if (isMobile) {
       setIsExpanded(false);
@@ -92,31 +112,92 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
 
         <div className="menuWrp">
           <ul className="menu">
-            {menus?.map((e) => (
-              <li
-                className="menu-link"
-                data-tooltip-id="view"
-                data-tooltip-content={e?.label}
-              >
-                <NavLink
-                  to={e?.to ? e?.to : ''}
-                  onClick={(event) => {
-                    e?.do?.(event);
-                    handleOptionClick(e?.to);
-                  }}
-                  className={`link ${
-                    location?.pathname?.includes(e?.to) ? 'active' : ''
-                  }`}
+            {menus.map((menu, idx) => (
+              <React.Fragment key={idx}>
+                <li
+                  className="menu-link"
+                  data-tooltip-id="view"
+                  data-tooltip-content={menu.label}
                 >
-                  <span className="ico">
-                    <img src={e?.icon} alt="" />
-                  </span>
-                  <span className="txt">{e?.label}</span>
-                  {!isExpanded && (
-                    <Tooltip className="tooltip-action" id="view" />
+                  {menu.to ? (
+                    <NavLink
+                      to={menu.to}
+                      onClick={(event) => {
+                        menu.do?.(event);
+                        handleOptionClick(menu.to);
+                      }}
+                      className={`link ${
+                        location.pathname.includes(menu.to) ? 'active' : ''
+                      }`}
+                    >
+                      <span className="ico">
+                        <img src={menu.icon} alt="" />
+                      </span>
+                      <span className="txt">{menu.label}</span>
+                      {!isExpanded && (
+                        <Tooltip className="tooltip-action" id="view" />
+                      )}
+                    </NavLink>
+                  ) : menu.children ? (
+                    <div
+                      className="link has-submenu"
+                      onClick={() => toggleMenu(menu.label)}
+                    >
+                      <span className="ico">
+                        <img src={menu.icon} alt="" />
+                      </span>
+                      <span className="txt">{menu.label}</span>
+                      <span className="arrow">
+                        {expandedMenus[menu.label] ? '▲' : '▼'}
+                      </span>
+                    </div>
+                  ) : (
+                    <div
+                      className="link"
+                      onClick={(e) => {
+                        menu.do?.(e);
+                        handleOptionClick();
+                      }}
+                    >
+                      <span className="ico">
+                        <img src={menu.icon} alt="" />
+                      </span>
+                      <span className="txt">{menu.label}</span>
+                    </div>
                   )}
-                </NavLink>
-              </li>
+                </li>
+
+                {menu.children && expandedMenus[menu.label] && (
+                  <ul className="submenu">
+                    {menu.children.map((subItem, subIdx) => (
+                      <li
+                        key={subIdx}
+                        className="submenu-link"
+                        data-tooltip-id="view"
+                        data-tooltip-content={subItem.label}
+                      >
+                        <NavLink
+                          to={subItem.to}
+                          onClick={() => handleOptionClick(subItem.to)}
+                          className={`link ${
+                            location.pathname.includes(subItem.to)
+                              ? 'active'
+                              : ''
+                          }`}
+                        >
+                          <span className="ico">
+                            <img src={subItem.icon} alt="" />
+                          </span>
+                          <span className="txt">{subItem.label}</span>
+                          {!isExpanded && (
+                            <Tooltip className="tooltip-action" id="view" />
+                          )}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </React.Fragment>
             ))}
           </ul>
         </div>
@@ -124,6 +205,7 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
           <img src="img/sidenav-btm-bg.png" alt="side nav btm img" />
         </div>
       </div>
+
       {showLogoutModal && (
         <CommonActionModal
           showModal={showLogoutModal}
