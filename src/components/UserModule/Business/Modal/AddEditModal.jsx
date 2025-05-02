@@ -171,101 +171,74 @@ export default function AddEditModal({
     }
   };
 
-  const validate = (descType = '') => {
+  const validate = (type = '') => {
     const _errors = {};
 
-    const isRequired = (field, fieldName, message) => {
-      if (typeof field === 'string' && !field.trim()) {
-        _errors[fieldName] = message || 'Required';
+    const trimVal = (val) => (typeof val === 'string' ? val.trim() : '');
+
+    const isRequired = (value, key, message = 'Required') => {
+      if (!trimVal(value)) {
+        _errors[key] = message;
       }
     };
-
-    isRequired(
-      formDataValue.projectName || '',
-      'projectName',
-      'Project Name is required'
-    );
-    if (formDataValue.projectName && formDataValue.projectName.length > 25) {
-      _errors.projectName = 'Name should not exceed 25 characters';
-    }
-
-    if (descType === 'auto') {
-      if (!formDataValue.url?.trim() || !isValidUrl(formDataValue.url)) {
-        _errors.url = 'Valid URL is required';
-      }
-    }
-
-    if (descType === 'ai') {
-      isRequired(
-        formDataValue.category || '',
-        'category',
-        'Category is required'
-      );
-
+    const validateCategoryFields = () => {
+      isRequired(formDataValue.category, 'category', 'Category is required');
       if (formDataValue.category === 'other') {
         isRequired(
-          formDataValue.otherCategory || '',
+          formDataValue.otherCategory,
           'otherCategory',
           'Category name is required'
         );
       }
 
       isRequired(
-        formDataValue.subCategory || '',
+        formDataValue.subCategory,
         'subCategory',
         'Sub-category is required'
       );
-
       if (formDataValue.subCategory === 'other') {
         isRequired(
-          formDataValue.otherSubcategory || '',
+          formDataValue.otherSubcategory,
           'otherSubcategory',
           'Sub-category name is required'
         );
       }
+    };
 
+    const projectName = trimVal(formDataValue.projectName);
+    isRequired(projectName, 'projectName', 'Project Name is required');
+    if (projectName.length > 25) {
+      _errors.projectName = 'Name should not exceed 25 characters';
+    }
+    if (type === 'logo') {
+      validateCategoryFields();
+    }
+
+    if (type === 'auto') {
+      const url = trimVal(formDataValue.url);
+      if (!url || !isValidUrl(url)) {
+        _errors.url = 'Valid URL is required';
+      }
+    }
+
+    if (type === 'ai') {
+      validateCategoryFields();
       isRequired(
-        formDataValue.description || '',
+        formDataValue.description,
         'description',
         'Description is required'
       );
     }
 
-    if (!descType) {
-      isRequired(
-        formDataValue.category || '',
-        'category',
-        'Category is required'
-      );
-      if (formDataValue.category === 'other') {
-        isRequired(
-          formDataValue.otherCategory || '',
-          'otherCategory',
-          'Category name is required'
-        );
-      }
-
-      isRequired(
-        formDataValue.subCategory || '',
-        'subCategory',
-        'Sub-category is required'
-      );
-
-      if (formDataValue.subCategory === 'other') {
-        isRequired(
-          formDataValue.otherSubcategory || '',
-          'otherSubcategory',
-          'Sub-category name is required'
-        );
-      }
-
-      if (formDataValue.url?.trim() && !isValidUrl(formDataValue.url)) {
+    if (!type) {
+      validateCategoryFields();
+      const url = trimVal(formDataValue.url);
+      if (url && !isValidUrl(url)) {
         _errors.url = 'Valid URL is required';
       }
 
       if (
-        // !formDataValue.manual_desc?.trim() &&
-        !formDataValue.description?.trim() &&
+        !trimVal(formDataValue.description) &&
         formDataValue.descType !== 'auto'
       ) {
         _errors.description = 'Description is required';
@@ -712,7 +685,6 @@ export default function AddEditModal({
           {errors.photo && <div className="error">{errors.photo}</div>}
         </div>
       </div>
- 
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
@@ -757,10 +729,12 @@ export default function AddEditModal({
           <button
             type="button"
             className="btn btn-primary generate"
-            onClick={() => setShowAiModal(true)}
+            onClick={() => {
+              if (validate('logo')) setShowAiModal(true);
+            }}
           >
             Create Logo
-            <span class="icon">
+            <span className="icon">
               <img alt="" src="/img/build-ai-icon-small.svg" />
             </span>
           </button>
@@ -812,10 +786,18 @@ export default function AddEditModal({
         <CreateLogoModal
           showModal={showAiModal}
           close={() => setShowAiModal()}
-          data={formDataValue}
-          handleSelectImage={(imgPath) => {
+          data={{
+            projectName: formDataValue?.projectName,
+            categoryName,
+            subCategoryName,
+          }}
+          handleCreateLogoSubmit={(imgPath) => {
             if (imgPath) {
               setFormDataValue({ ...formDataValue, logo: imgPath });
+              setFileData({
+                uploadProgress: 100,
+                uploadPreview: imgPath,
+              });
             }
           }}
         />
