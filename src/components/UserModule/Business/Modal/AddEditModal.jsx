@@ -105,7 +105,7 @@ export default function AddEditModal({
     });
     setFileData({
       fileName: businessDetail?.fileName,
-      fileSize: formatBytes(businessDetail?.fileSize),
+      fileSize: formatBytes(businessDetail?.logoSize),
       uploadProgress: 100,
       uploadPreview: businessDetail?.logo,
     });
