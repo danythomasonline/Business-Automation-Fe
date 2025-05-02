@@ -138,6 +138,49 @@
                             }
                         }
                     }
+                    .change-password-fields{
+                        .lead-form{
+                            .two-btn {
+                                &.chg-pwd{
+                                    button{
+                                        width: 140px;
+                                        font-size: 16px;
+                                        padding: 16px 20px;
+                                        @media ($sm-1679){
+                                            font-size: 15px;
+                                            padding: 14px 20px;
+                                        }
+                                        @media ($sm-1441){
+                                            font-size: 14px;
+                                        }
+                                        @media ($sm-991){
+                                            font-size: 13px;
+                                            padding: 10px 20px;
+                                        }
+                                        @media ($sm-479){
+                                            width: 100%;
+                                        }
+                                        &.btn-outline{
+                                            background: linear-gradient(white, white) padding-box, linear-gradient(90deg, #1849d6 0%, #0d2670 100%) border-box;
+                                            border: 1px solid transparent;
+                                            border-radius: 20px;
+                                            color: #003171;
+                                        }
+                                        &.btn-common{
+                                            background: linear-gradient(107.56deg, rgba(18, 18, 18, 0.95) 0%, rgba(28, 64, 111, 0.95) 40.58%, rgba(40, 121, 227, 0.95) 100%);
+                                            color: #fff;
+                                            border-radius: 20px;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border: 1px solid transparent;
+    
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
