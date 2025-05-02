@@ -27,6 +27,7 @@ export default function AddEditModal({
     otherCategory: '',
   });
   const [fileData, setFileData] = useState({});
+  const [generate, setIsGenerate] = useState(false);
   const authData = JSON.parse(getItem('authData'));
   const {
     postBusinessDescription,
@@ -115,7 +116,7 @@ export default function AddEditModal({
   }, [businessDetail]);
 
   useEffect(() => {
-    if (formDataValue?.descType === 'auto') {
+    if (formDataValue?.descType === 'auto' && generate) {
       const commonData = {
         project_name: formDataValue.projectName,
         ai_uid: formDataValue?.ai_uid || uuidv4(),
@@ -126,7 +127,7 @@ export default function AddEditModal({
       };
       postBusinessDescription(commonData);
     }
-  }, [postBusinessData]);
+  }, [postBusinessData, businessData]);
 
   useEffect(() => {
     setId(businessData?.business_id);
@@ -174,7 +175,7 @@ export default function AddEditModal({
   const validate = (type = '') => {
     const _errors = {};
 
-    const trimVal = (val) => (typeof val === 'string' ? val.trim() : '');
+    const trimVal = (val) => (typeof val === 'string' ? val.trim() : val);
 
     const isRequired = (value, key, message = 'Required') => {
       if (!trimVal(value)) {
@@ -207,7 +208,7 @@ export default function AddEditModal({
 
     const projectName = trimVal(formDataValue.projectName);
     isRequired(projectName, 'projectName', 'Project Name is required');
-    if (projectName.length > 25) {
+    if (projectName?.length > 25) {
       _errors.projectName = 'Name should not exceed 25 characters';
     }
     if (type === 'logo') {
@@ -273,15 +274,14 @@ export default function AddEditModal({
 
     const description = formDataValue?.description;
     formData.append('description', description);
-
-    if (formDataValue?.logo) {
+    if (formDataValue?.logo !== businessData?.log || !showModal?.id) {
       formData.append('logo_url', formDataValue?.logo);
     }
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
     const successMessage = 'Business Added Successfully';
-    if (isEditing) {
-      patchBusiness(id, formData, successMessage);
+    if (isEditing || showModal?.id) {
+      patchBusiness(id || showModal?.id, formData, successMessage);
     } else {
       postBusiness(formData, successMessage);
     }
@@ -320,6 +320,7 @@ export default function AddEditModal({
     }
     if (type === 'auto') {
       if (validate('auto')) {
+        setIsGenerate(true);
         setSuccess(
           `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
         );
@@ -372,7 +373,6 @@ export default function AddEditModal({
           }));
         }
       };
-
       reader.onload = () => {
         setFileData((prev) => ({
           ...prev,
@@ -788,15 +788,25 @@ export default function AddEditModal({
           close={() => setShowAiModal()}
           data={{
             projectName: formDataValue?.projectName,
-            categoryName,
-            subCategoryName,
+            business_category: categoryName,
+            business_subcategory: subCategoryName,
+            business_description: formDataValue?.description,
           }}
           handleCreateLogoSubmit={(imgPath) => {
             if (imgPath) {
-              setFormDataValue({ ...formDataValue, logo: imgPath });
+              setFormDataValue({
+                ...formDataValue,
+                logo: imgPath?.uploadPreview,
+              });
               setFileData({
                 uploadProgress: 100,
-                uploadPreview: imgPath,
+                uploadPreview: imgPath?.uploadPreview,
+                fileName: imgPath?.fileName,
+                fileSize: imgPath?.fileSize,
+              });
+              setShowAiModal(false);
+              businessStore.setState({
+                logoResponse: {},
               });
             }
           }}
