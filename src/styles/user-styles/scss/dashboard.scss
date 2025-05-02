@@ -6,7 +6,7 @@
     height: 100vh;
     background-color: #f8f8f7;
     .inner-wrp{
-        padding: 88px 0 20px;
+        padding: 60px 0 20px;
         width: 100%;
         overflow-y: auto;
         height: calc(100vh - 95px);
@@ -27,6 +27,15 @@
         }
         .page-body{
             .profile-sec{
+                .top-head{
+                    padding: 0 0 20px;
+                    @media ($sm-1199){
+                        padding: 0 0 15px;
+                    }
+                    @media ($sm-991){
+                        padding: 0 0 10px;
+                    }
+                }
                 .profile-inner{
                     .profile-details{
                         .profile-name{
