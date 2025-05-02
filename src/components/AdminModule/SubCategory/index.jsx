@@ -14,15 +14,19 @@ const SubCategory = () => {
   const [params, setParams] = useState({
     page: 1,
     limit: 10,
-    totalCount: 0,
     search: '',
     status: '',
     fromDate: null,
     toDate: null,
   });
 
-  const { getSubCategory, subCategoryGetData, isGetLoading, patchSubCategory } =
-    subCategoryStore();
+  const {
+    getSubCategory,
+    subCategoryGetData,
+    isGetLoading,
+    patchSubCategory,
+    totalSub,
+  } = subCategoryStore();
 
   useEffect(() => {
     getSubCategory(params);
@@ -190,7 +194,7 @@ const SubCategory = () => {
             data={subCategoryGetData?.data}
             isLoading={isGetLoading}
             currentPage={params?.page}
-            totalCount={params?.totalCount || 0}
+            totalCount={totalSub || 0}
             onSorting={(sortBy) => {
               setParams({
                 ...params,
@@ -199,6 +203,19 @@ const SubCategory = () => {
                 page: 1,
               });
             }}
+            onPageChange={(currentPage) =>
+              setParams((prevState) => ({
+                ...prevState,
+                page: currentPage,
+              }))
+            }
+            setLimit={(limit) =>
+              setParams((prevState) => ({
+                ...prevState,
+                limit,
+              }))
+            }
+            limit={params?.limit}
           />
           {(showModal.type === 'ADD' || showModal.type === 'EDIT') && (
             <AddEditModal showModal={showModal} closeModal={closeModal} />
