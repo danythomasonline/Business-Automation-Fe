@@ -176,7 +176,7 @@ export default function AddEditModal({
   const validate = (type = '') => {
     const _errors = {};
 
-    const trimVal = (val) => (typeof val === 'string' ? val.trim() : '');
+    const trimVal = (val) => (typeof val === 'string' ? val.trim() :val)
 
     const isRequired = (value, key, message = 'Required') => {
       if (!trimVal(value)) {
@@ -624,7 +624,7 @@ export default function AddEditModal({
                     setFormDataValue({
                       ...formDataValue,
                       descType: 'ai',
-                      description: '',
+                      
                     });
                     setErrors({});
                   }}
