@@ -5,9 +5,7 @@ import businessStore from '../../../../store/businessReducer';
 const CreateLogoModal = ({ showModal, close, data }) => {
   const [promptText, setPromptText] = useState('');
   const { getLogo, logoResponse, getIsLogo } = businessStore();
-  const renderHeader = () => (
-      <h1 class="modal-title">Generate Logo</h1>
-  );
+  const renderHeader = () => <h1 class="modal-title">Generate Logo</h1>;
   const renderFooter = () => (
     <>
       <button
@@ -26,13 +24,13 @@ const CreateLogoModal = ({ showModal, close, data }) => {
           <img src="./img/build-ai-icon-small.svg" alt="" />
         </span>
       </button>
-      <button class="btn btn-primary generate">
+      {/* <button class="btn btn-primary generate">
         Submit
         <span class="icon">
           <img src="./img/build-ai-icon-small.svg" alt="" />
         </span>
-      </button>
-      </>
+      </button> */}
+    </>
   );
   const renderBody = () => (
     <div>
@@ -52,25 +50,7 @@ const CreateLogoModal = ({ showModal, close, data }) => {
       <div className="logo-listing-blk">
         <div
           className="logos"
-          onClick={() => handleSelectImage('./img/client-logo.png')}
-        >
-          <img src="./img/client-logo.png" alt="" />
-        </div>
-        <div
-          className="logos"
-          onClick={() => handleSelectImage('./img/client-logo2.png')}
-        >
-          <img src="./img/client-logo2.png" alt="" />
-        </div>
-        <div
-          className="logos"
-          onClick={() => handleSelectImage('./img/client-logo3.png')}
-        >
-          <img src="./img/client-logo3.png" alt="" />
-        </div>
-        <div
-          className="logos"
-          onClick={() => handleSelectImage('./img/client-logo.png')}
+          // onClick={() => handleSelectImage('./img/client-logo.png')}
         >
           <img src="./img/client-logo.png" alt="" />
         </div>
