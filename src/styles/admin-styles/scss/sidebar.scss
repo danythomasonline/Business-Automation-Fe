@@ -94,9 +94,13 @@
                 list-style: none;
             }
             .submenu-link{
+                padding: 5px 0;
                 .link{
                     .txt{
                         font-size: 13px;
+                        @media ($sm-991){
+                            font-size: 12px;
+                        }
                     }
                 }
             }
@@ -303,8 +307,8 @@
             }
         }
         @media ($sm-991){
-            max-width: 266px;
-            width: 266px;
+            max-width: 280px;
+            width: 280px;
             .logoWrp{
                 justify-content: flex-start;
                 .dt-logo{
@@ -327,6 +331,9 @@
                         width: unset;
                         justify-content: flex-start;
                         padding: 4px 16px;
+                        @media ($sm-991){
+                            padding: 4px 10px;
+                        }
                           .txt{
                             display: block;
                             padding-left: 10px;
