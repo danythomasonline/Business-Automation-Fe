@@ -218,16 +218,28 @@ a {
         margin: 0;
         padding: 0 0 0 0;
         @media ($sm-1679) {
-            font-size: 46px;
+            font-size: 50px;
+            line-height: 62px;
         }
-        @media ($sm-1481) {
-            font-size: 38px;
+        @media ($sm-1441) {
+            font-size: 40px;
+            line-height: 50px;
         }
         @media ($sm-1199) {
-            font-size: 34px;
+            font-size: 30px;
+            line-height: 40px;
+        }
+        @media ($sm-991) {
+            font-size: 26px;
+            line-height: 34px;
+        }
+        @media ($sm-767) {
+            font-size: 24px;
+            line-height: 30px;
         }
         @media ($sm-479) {
-            font-size: 28px;
+            font-size: 22px;
+            line-height: 32px;
         }
     }
 }
