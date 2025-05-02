@@ -43,6 +43,10 @@
             @media ($sm-1199){
                 overflow: auto;
             }
+            .custom-container{
+                max-width: 100%;
+                padding: 0 15px;
+            }
         }
     }
     .top-sec{
