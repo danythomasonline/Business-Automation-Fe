@@ -58,9 +58,9 @@ const Header = () => {
             onClick={handleHamperClick}
             aria-label="Toggle navigation"
           >
-            <span class="icon-bar top-bar" />
-            <span class="icon-bar top-bar" />
-            <span class="icon-bar top-bar" />
+            <span className="icon-bar top-bar" />
+            <span className="icon-bar top-bar" />
+            <span className="icon-bar top-bar" />
           </button>
 
           <div

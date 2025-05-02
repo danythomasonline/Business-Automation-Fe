@@ -8,11 +8,12 @@ const serviceEndPoints = {
   signup: 'auth/signup',
   auth: '/auth',
   ml_business: '/buisness-profile/generate-content/',
+  ml_generate_logo: '/generate-logo/generate',
   business: '/business-management',
   reset: '/auth/verify-link',
   contact: '/contact',
   planOfAction: '/plan-of-action',
-  otpVerify: '/otp-verification',
+  otpVerify: '/auth/verify-otp',
   businessPlan: '/business-management/plan',
 };
 

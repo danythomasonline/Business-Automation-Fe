@@ -60,6 +60,13 @@ const SubCategory = () => {
       isDate: true,
     },
     {
+      name: 'Updated On',
+      selector: 'updatedAt',
+      thclass: 'jd',
+      sort: true,
+      isDate: true,
+    },
+    {
       name: 'Status',
       selector: 'status',
       thclass: 'status-th',

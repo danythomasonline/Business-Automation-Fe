@@ -66,7 +66,7 @@ body {
         margin: auto;
         height: 113px;
         @media ($sm-1679) {
-            height: 83px;
+            height: 70px;
             top: 130px;
         }
         @media ($sm-1199) {
@@ -689,7 +689,7 @@ body {
             position: absolute;
             right: -1580px;
             left: 0;
-            bottom: -280px;
+            bottom: -240px;
             margin: 0 auto;
             z-index: -1;
             background-size: auto 100%;

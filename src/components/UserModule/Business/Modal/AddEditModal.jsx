@@ -27,6 +27,7 @@ export default function AddEditModal({
     otherCategory: '',
   });
   const [fileData, setFileData] = useState({});
+  const [generate, setIsGenerate] = useState(false);
   const authData = JSON.parse(getItem('authData'));
   const {
     postBusinessDescription,
@@ -90,32 +91,34 @@ export default function AddEditModal({
   }, [existModal]);
 
   useEffect(() => {
-    setFormDataValue({
-      projectName: businessDetail?.name,
-      url: businessDetail?.domain,
-      category: businessDetail?.category_id,
-      subCategory: businessDetail?.sub_category_id,
-      description: businessDetail?.description,
-      logo: businessDetail?.logo,
-      descType: '',
-      // manual_desc: '',
-      ai_uid: businessDetail?.ai_uid,
-      otherSubcategory: '',
-      otherCategory: '',
-    });
-    setFileData({
-      fileName: businessDetail?.fileName,
-      fileSize: formatBytes(businessDetail?.fileSize),
-      uploadProgress: 100,
-      uploadPreview: businessDetail?.logo,
-    });
-    setId(businessDetail?.id);
-    if (businessDetail?.category_id)
-      getSubCategoryByCategory(businessDetail?.category_id);
+    if (showModal?.id) {
+      setFormDataValue({
+        projectName: businessDetail?.name,
+        url: businessDetail?.domain,
+        category: businessDetail?.category_id,
+        subCategory: businessDetail?.sub_category_id,
+        description: businessDetail?.description,
+        logo: businessDetail?.logo,
+        descType: '',
+        // manual_desc: '',
+        ai_uid: businessDetail?.ai_uid,
+        otherSubcategory: '',
+        otherCategory: '',
+      });
+      setFileData({
+        fileName: businessDetail?.fileName,
+        fileSize: businessDetail?.logoSize,
+        uploadProgress: 100,
+        uploadPreview: businessDetail?.logo,
+      });
+      setId(businessDetail?.id);
+      if (businessDetail?.category_id)
+        getSubCategoryByCategory(businessDetail?.category_id);
+    }
   }, [businessDetail]);
 
   useEffect(() => {
-    if (formDataValue?.descType === 'auto') {
+    if (formDataValue?.descType === 'auto' && generate) {
       const commonData = {
         project_name: formDataValue.projectName,
         ai_uid: formDataValue?.ai_uid || uuidv4(),
@@ -126,7 +129,7 @@ export default function AddEditModal({
       };
       postBusinessDescription(commonData);
     }
-  }, [postBusinessData]);
+  }, [postBusinessData, businessData]);
 
   useEffect(() => {
     setId(businessData?.business_id);
@@ -171,101 +174,74 @@ export default function AddEditModal({
     }
   };
 
-  const validate = (descType = '') => {
+  const validate = (type = '') => {
     const _errors = {};
 
-    const isRequired = (field, fieldName, message) => {
-      if (typeof field === 'string' && !field.trim()) {
-        _errors[fieldName] = message || 'Required';
+    const trimVal = (val) => (typeof val === 'string' ? val.trim() : val);
+
+    const isRequired = (value, key, message = 'Required') => {
+      if (!trimVal(value)) {
+        _errors[key] = message;
       }
     };
-
-    isRequired(
-      formDataValue.projectName || '',
-      'projectName',
-      'Project Name is required'
-    );
-    if (formDataValue.projectName && formDataValue.projectName.length > 25) {
-      _errors.projectName = 'Name should not exceed 25 characters';
-    }
-
-    if (descType === 'auto') {
-      if (!formDataValue.url?.trim() || !isValidUrl(formDataValue.url)) {
-        _errors.url = 'Valid URL is required';
-      }
-    }
-
-    if (descType === 'ai') {
-      isRequired(
-        formDataValue.category || '',
-        'category',
-        'Category is required'
-      );
-
+    const validateCategoryFields = () => {
+      isRequired(formDataValue.category, 'category', 'Category is required');
       if (formDataValue.category === 'other') {
         isRequired(
-          formDataValue.otherCategory || '',
+          formDataValue.otherCategory,
           'otherCategory',
           'Category name is required'
         );
       }
 
       isRequired(
-        formDataValue.subCategory || '',
+        formDataValue.subCategory,
         'subCategory',
         'Sub-category is required'
       );
-
       if (formDataValue.subCategory === 'other') {
         isRequired(
-          formDataValue.otherSubcategory || '',
+          formDataValue.otherSubcategory,
           'otherSubcategory',
           'Sub-category name is required'
         );
       }
+    };
 
+    const projectName = trimVal(formDataValue.projectName);
+    isRequired(projectName, 'projectName', 'Project Name is required');
+    if (projectName?.length > 25) {
+      _errors.projectName = 'Name should not exceed 25 characters';
+    }
+    if (type === 'logo') {
+      validateCategoryFields();
+    }
+
+    if (type === 'auto') {
+      const url = trimVal(formDataValue.url);
+      if (!url || !isValidUrl(url)) {
+        _errors.url = 'Valid URL is required';
+      }
+    }
+
+    if (type === 'ai') {
+      validateCategoryFields();
       isRequired(
-        formDataValue.description || '',
+        formDataValue.description,
         'description',
         'Description is required'
       );
     }
 
-    if (!descType) {
-      isRequired(
-        formDataValue.category || '',
-        'category',
-        'Category is required'
-      );
-      if (formDataValue.category === 'other') {
-        isRequired(
-          formDataValue.otherCategory || '',
-          'otherCategory',
-          'Category name is required'
-        );
-      }
-
-      isRequired(
-        formDataValue.subCategory || '',
-        'subCategory',
-        'Sub-category is required'
-      );
-
-      if (formDataValue.subCategory === 'other') {
-        isRequired(
-          formDataValue.otherSubcategory || '',
-          'otherSubcategory',
-          'Sub-category name is required'
-        );
-      }
-
-      if (formDataValue.url?.trim() && !isValidUrl(formDataValue.url)) {
+    if (!type) {
+      validateCategoryFields();
+      const url = trimVal(formDataValue.url);
+      if (url && !isValidUrl(url)) {
         _errors.url = 'Valid URL is required';
       }
 
       if (
-        // !formDataValue.manual_desc?.trim() &&
-        !formDataValue.description?.trim() &&
+        !trimVal(formDataValue.description) &&
         formDataValue.descType !== 'auto'
       ) {
         _errors.description = 'Description is required';
@@ -300,15 +276,14 @@ export default function AddEditModal({
 
     const description = formDataValue?.description;
     formData.append('description', description);
-
-    if (formDataValue?.logo) {
+    if (formDataValue?.logo !== businessDetail?.logo || !showModal?.id) {
       formData.append('logo_url', formDataValue?.logo);
     }
 
     formData.append('ai_uid', formDataValue?.ai_uid || uuidv4());
     const successMessage = 'Business Added Successfully';
-    if (isEditing) {
-      patchBusiness(id, formData, successMessage);
+    if (isEditing || showModal?.id) {
+      patchBusiness(id || showModal?.id, formData, successMessage);
     } else {
       postBusiness(formData, successMessage);
     }
@@ -347,6 +322,7 @@ export default function AddEditModal({
     }
     if (type === 'auto') {
       if (validate('auto')) {
+        setIsGenerate(true);
         setSuccess(
           `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
         );
@@ -399,6 +375,7 @@ export default function AddEditModal({
           }));
         }
       };
+      console.log('file', file);
 
       reader.onload = () => {
         setFileData((prev) => ({
@@ -416,7 +393,6 @@ export default function AddEditModal({
       reader.readAsDataURL(file);
     }
   };
-
   const formatBytes = (bytes) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -649,7 +625,6 @@ export default function AddEditModal({
                     setFormDataValue({
                       ...formDataValue,
                       descType: 'ai',
-                      description: '',
                     });
                     setErrors({});
                   }}
@@ -712,7 +687,6 @@ export default function AddEditModal({
           {errors.photo && <div className="error">{errors.photo}</div>}
         </div>
       </div>
- 
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
@@ -731,7 +705,7 @@ export default function AddEditModal({
             ) : null}
             <div className="info-box">
               <span className="file-name">{fileData.fileName}</span>
-              {/* <span className="file-size">{fileData.fileSize}</span> */}
+              <span className="file-size">{fileData?.fileSize}</span>
             </div>
             <div className="progress-box">
               <div
@@ -757,10 +731,12 @@ export default function AddEditModal({
           <button
             type="button"
             className="btn btn-primary generate"
-            onClick={() => setShowAiModal(true)}
+            onClick={() => {
+              if (validate('logo')) setShowAiModal(true);
+            }}
           >
             Create Logo
-            <span class="icon">
+            <span className="icon">
               <img alt="" src="/img/build-ai-icon-small.svg" />
             </span>
           </button>
@@ -812,10 +788,30 @@ export default function AddEditModal({
         <CreateLogoModal
           showModal={showAiModal}
           close={() => setShowAiModal()}
-          data={formDataValue}
-          handleSelectImage={(imgPath) => {
+          data={{
+            projectName: formDataValue?.projectName,
+            business_category: categoryName,
+            business_subcategory: subCategoryName,
+            ...(formDataValue?.description
+              ? { business_description: formDataValue?.description }
+              : {}),
+          }}
+          handleCreateLogoSubmit={(imgPath) => {
             if (imgPath) {
-              setFormDataValue({ ...formDataValue, logo: imgPath });
+              setFormDataValue({
+                ...formDataValue,
+                logo: imgPath?.uploadPreview,
+              });
+              setFileData({
+                uploadProgress: 100,
+                uploadPreview: imgPath?.uploadPreview,
+                fileName: imgPath?.fileName,
+                fileSize: imgPath?.fileSize,
+              });
+              setShowAiModal(false);
+              businessStore.setState({
+                logoResponse: {},
+              });
             }
           }}
         />
