@@ -90,28 +90,30 @@ export default function AddEditModal({
   }, [existModal]);
 
   useEffect(() => {
-    setFormDataValue({
-      projectName: businessDetail?.name,
-      url: businessDetail?.domain,
-      category: businessDetail?.category_id,
-      subCategory: businessDetail?.sub_category_id,
-      description: businessDetail?.description,
-      logo: businessDetail?.logo,
-      descType: '',
-      // manual_desc: '',
-      ai_uid: businessDetail?.ai_uid,
-      otherSubcategory: '',
-      otherCategory: '',
-    });
-    setFileData({
-      fileName: businessDetail?.fileName,
-      fileSize: formatBytes(businessDetail?.logoSize),
-      uploadProgress: 100,
-      uploadPreview: businessDetail?.logo,
-    });
-    setId(businessDetail?.id);
-    if (businessDetail?.category_id)
-      getSubCategoryByCategory(businessDetail?.category_id);
+    if (showModal?.id) {
+      setFormDataValue({
+        projectName: businessDetail?.name,
+        url: businessDetail?.domain,
+        category: businessDetail?.category_id,
+        subCategory: businessDetail?.sub_category_id,
+        description: businessDetail?.description,
+        logo: businessDetail?.logo,
+        descType: '',
+        // manual_desc: '',
+        ai_uid: businessDetail?.ai_uid,
+        otherSubcategory: '',
+        otherCategory: '',
+      });
+      setFileData({
+        fileName: businessDetail?.fileName,
+        fileSize: businessDetail?.logoSize,
+        uploadProgress: 100,
+        uploadPreview: businessDetail?.logo,
+      });
+      setId(businessDetail?.id);
+      if (businessDetail?.category_id)
+        getSubCategoryByCategory(businessDetail?.category_id);
+    }
   }, [businessDetail]);
 
   useEffect(() => {
@@ -416,7 +418,7 @@ export default function AddEditModal({
       reader.readAsDataURL(file);
     }
   };
-
+  console.log('first', fileData);
   const formatBytes = (bytes) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -730,7 +732,7 @@ export default function AddEditModal({
             ) : null}
             <div className="info-box">
               <span className="file-name">{fileData.fileName}</span>
-              {/* <span className="file-size">{fileData.fileSize}</span> */}
+              <span className="file-size">{fileData?.fileSize}</span>
             </div>
             <div className="progress-box">
               <div
