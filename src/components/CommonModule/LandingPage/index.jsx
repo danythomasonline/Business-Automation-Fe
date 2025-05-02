@@ -9,6 +9,11 @@ import '../../../styles/landing-page-styles/scss/home.scss';
 // Slick Carousel styles
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import aboutImg from '../../../../public/img/about-img.png';
+import featureImg2 from '../../../../public/img/feature-img-2.png';
+import featureImg3 from '../../../../public/img/feature-img-3.png';
+
+
 import useCustomScrollbar from './setupScrollbar';
 import {
   Accordion,
@@ -129,12 +134,17 @@ const LandingPage = () => {
                 <div className="tag">About us</div>
                 <h2 className="sub-title">Building site, end-to end.</h2>
               </div>
-
               <div className="custom-scroller-wrap">
-                <div className="left-wrap">
-                  <div ref={containerRef} className="content demo-y">
-                    <ul className="scroll-listing">
-                      <li className="active">
+                {/* Left: Vertical Slider */}
+                <div className="slider-left-wrap">
+                  <div className="slider-container">
+                    <div className="vertical-line" />
+                    <div className="glow-dot" id="glowDot" />
+                    <div className="slides" id="slides">
+                      <div
+                        className="slide slide1 active"
+                        onclick="goToSlide(0)"
+                      >
                         <div className="list-content-wrap">
                           <div className="scroll-title">Website Builder</div>
                           <div className="scroll-para">
@@ -142,9 +152,11 @@ const LandingPage = () => {
                             your site.
                           </div>
                         </div>
-                      </li>
-
-                      <li>
+                      </div>
+                      <div
+                        className="slide slide2 inactive"
+                        onclick="goToSlide(1)"
+                      >
                         <div className="list-content-wrap">
                           <div className="scroll-title">AI Chat bot</div>
                           <div className="scroll-para">
@@ -152,9 +164,11 @@ const LandingPage = () => {
                             your site.
                           </div>
                         </div>
-                      </li>
-
-                      <li>
+                      </div>
+                      <div
+                        className="slide slide3 inactive"
+                        onclick="goToSlide(2)"
+                      >
                         <div className="list-content-wrap">
                           <div className="scroll-title">Connected Aps</div>
                           <div className="scroll-para">
@@ -162,69 +176,34 @@ const LandingPage = () => {
                             your site.
                           </div>
                         </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-                    </ul>
+                      </div>
+                    </div>
                   </div>
-
                   <div className="btn-ani-wrap">
                     <div className="btn-ani">
                       <div className="btn-single">
-                        <NavLink to="login">Get Started Free</NavLink>
+                        <a href="#">Get Started Free</a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="right-wrap">
-                  <ul>
-                    <li className="active">
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                  </ul>
+                {/* Right: Image Display */}
+                <div className="image-display">
+                  <img src={aboutImg} alt="" id="img0" />
+                  <img src={featureImg2} alt="" id="img1" className="hidden" />
+                  <img
+                    src="images/feature-img-3.png"
+                    alt=""
+                    id="img2"
+                    className="hidden"
+                  />
+                </div>
+              </div>
+              <div className="btn-ani-wrap btn-outer-mob">
+                <div className="btn-ani">
+                  <div className="btn-single">
+                    <a href="#">Get Started Free</a>
+                  </div>
                 </div>
               </div>
             </div>
