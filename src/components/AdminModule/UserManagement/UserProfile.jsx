@@ -3,24 +3,68 @@ import '../../../styles/admin-styles/scss/profile.scss';
 import userStore from '../../../store/userReducer';
 import { getItem } from '../../../helpers/localStorage';
 import Skeleton from 'react-loading-skeleton';
+import PhoneInput from 'react-phone-number-input';
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+import parsePhoneNumberFromString from 'libphonenumber-js';
 
+const validationSchema = yup.object({
+  first_name: yup.string().trim().required('First name is required'),
+  last_name: yup.string().trim().required('Last name is required'),
+  phone_number: yup
+    .string()
+    .trim()
+    .required('Phone number is required')
+    .test('is-valid-phone', 'Invalid phone number', (value) => {
+      const phone = parsePhoneNumberFromString(value || '');
+      return phone ? phone.isValid() : false;
+    }),
+});
 const UserProfile = () => {
-  const { isLoading, getUserById, userDetail, patchUser, exitModal } =
-    userStore();
+  const {
+    isLoading,
+    getUserById,
+    userDetail,
+    patchUser,
+    exitModal,
+    patchUserLoading,
+  } = userStore();
   const [isEdit, setIsEdit] = useState(false);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
   const authData = JSON.parse(getItem('authData'));
+
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(validationSchema),
+  });
+
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
     phone_number: '',
     photo: null,
   });
+
   useEffect(() => {
-    if (exitModal) setIsEdit(false);
+    if (exitModal) {
+      setIsEdit(false);
+      reset(errors);
+      userStore.setState({
+        exitModal: false,
+      });
+    }
   }, [exitModal]);
+
   useEffect(() => {
     getUserById(authData?.id);
   }, []);
+
   useEffect(() => {
     if (isEdit) {
       setFormData({
@@ -30,16 +74,12 @@ const UserProfile = () => {
         photo: userDetail?.photo,
         preview: userDetail?.photo,
       });
+      setValue('first_name', userDetail?.first_name || '');
+      setValue('last_name', userDetail?.last_name || '');
+      setValue('phone_number', userDetail?.phone_number || '');
     }
-  }, [userDetail, isEdit]);
+  }, [userDetail, isEdit, setValue]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -48,37 +88,49 @@ const UserProfile = () => {
     }
   };
 
-  const handleSave = (e) => {
-    e.preventDefault();
-    e.preventDefault();
+  const handleSave = (data) => {
     const updatedData = new FormData();
-    updatedData.append('name', formData.name);
-    updatedData.append('email', formData.email);
+    updatedData.append('first_name', data.first_name);
+    updatedData.append('last_name', data.last_name);
+    updatedData.append('email', userDetail?.email);
+    updatedData.append('phone_number', data.phone_number);
+
     if (formData.photo) {
       updatedData.append('photo', formData.photo);
     }
-    patchUser(authData?.id, formData);
+    patchUser(authData?.id, updatedData);
   };
+
   return (
-    <div class="page-body">
-      <div class="container custom-container">
-        <div class="row ">
+    <div className="page-body">
+      <div className="container custom-container">
+        <div className="row">
           <div className="profile-sec">
             <div className="top-head">My Profile</div>
             {!isEdit ? (
               <div className="profile-inner">
                 <div className="profile-pic">
-                  {isLoading ? (
+                  {isLoading || (!isImageLoaded && userDetail?.photo) ? (
                     <Skeleton circle={true} height={100} width={100} />
-                  ) : (
+                  ) : null}
+                  <div
+                    className="profile-img"
+                    style={{ display: isImageLoaded ? 'block' : 'none' }}
+                  >
+                    <img
+                      src={userDetail?.photo}
+                      alt="user"
+                      onLoad={() => setIsImageLoaded(true)}
+                      onError={() => setIsImageLoaded(true)}
+                      loading="lazy"
+                    />
+                  </div>
+                  {!userDetail?.photo && (
                     <div className="profile-img">
                       <img
-                        src={
-                          userDetail?.photo
-                            ? userDetail?.photo
-                            : 'img/user-pic.png'
-                        }
-                        alt="user"
+                        src="img/user-pic.png"
+                        alt="default user"
+                        style={{ display: 'block' }}
                       />
                     </div>
                   )}
@@ -194,7 +246,7 @@ const UserProfile = () => {
                     <div className="top-img">
                       <div className="imag-sec">
                         <span className="icon">
-<img src="img/phone-icon.svg" alt="" />
+                          <img src="img/phone-icon.svg" alt="" />
                         </span>
                         <span className="details">Phone number</span>
                       </div>
@@ -208,12 +260,15 @@ const UserProfile = () => {
                     </div>
                   </div>
                   {!isLoading ? (
-                    <div class="edit-sec">
+                    <div className="edit-sec">
                       <button
-                        class="btn-common edit-btn"
-                        onClick={() => setIsEdit(!isEdit)}
+                        className="btn-common edit-btn"
+                        onClick={() => {
+                          setIsEdit(!isEdit);
+                          reset(errors);
+                        }}
                       >
-                        <span class="icon">
+                        <span className="icon">
                           <svg
                             id="edit"
                             xmlns="http://www.w3.org/2000/svg"
@@ -250,139 +305,164 @@ const UserProfile = () => {
                   ) : null}
                 </div>
               </div>
-            ) : null}
-            {isEdit ? (
+            ) : (
               <div className="profile-inner">
                 <div className="profile-pic">
                   {isLoading ? (
                     <Skeleton circle={true} height={100} width={100} />
                   ) : (
-                    <>
-                      <div className="profile-img edit">
-                        <img
-                          src={
-                            formData?.preview
-                              ? formData.preview
-                              : 'img/user-pic.png'
-                          }
-                          alt="profile-pic"
-                        />
-                        <label htmlFor="file-input" className="camera-icon">
-                          <img src="img/Camera.svg" alt="" />
-                        </label>
-                        <input
-                          type="file"
-                          id="file-input"
-                          className="file-input"
-                          accept="image/*"
-                          onChange={handleImageChange}
-                        />
-                      </div>
-                    </>
+                    <div className="profile-img edit">
+                      <img
+                        src={
+                          formData?.preview
+                            ? formData.preview
+                            : 'img/user-pic.png'
+                        }
+                        alt="profile-pic"
+                      />
+                      <label htmlFor="file-input" className="camera-icon">
+                        <img src="img/Camera.svg" alt="Camera Icon" />
+                      </label>
+                      <input
+                        type="file"
+                        id="file-input"
+                        className="file-input"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                      />
+                    </div>
                   )}
                 </div>
                 <div className="profile-details">
-                  <div className="profile-name pb-0">
-                    <form onSubmit={(e) => e.preventDefault()}>
-                      <div className="permInputs row">
-                        <div className="col-md-12 col-lg-4">
-                          <div className="desig-inp form-group">
-                          <label htmlFor="first_name" className='form-label'>First name</label>
-                            {isLoading ? (
-                              <Skeleton width="100%" height={50} />
-                            ) : (
+                  <form onSubmit={handleSubmit(handleSave)}>
+                    <div className="permInputs row">
+                      <div className="col-md-12 col-lg-4">
+                        <div className="desig-inp form-group">
+                          <label htmlFor="first_name" className="form-label">
+                            First name
+                          </label>
+                          <Controller
+                            name="first_name"
+                            control={control}
+                            render={({ field }) => (
                               <input
+                                {...field}
                                 type="text"
                                 className="form-control"
-                                name="first_name"
-                                placeholder="Ronald"
-                                value={formData.first_name}
-                                onChange={handleInputChange}
+                                defaultValue=""
                               />
                             )}
-                          </div>
-                        </div>
-                        <div className="col-md-12 col-lg-4">
-                          <div className="desig-inp form-group">
-                          <label htmlFor="last_name" className='form-label'>Last name</label>
-                            {isLoading ? (
-                              <Skeleton width="100%" height={50} />
-                            ) : (
-                              <input
-                                type="text"
-                                className="form-control"
-                                name="last_name"
-                                placeholder="Cooper"
-                                value={formData.last_name}
-                                onChange={handleInputChange}
-                              />
-                            )}
-                          </div>
-                        </div>
-                        <div className="col-md-12 col-lg-4">
-                          <div className="desig-inp form-group">
-                          <label htmlFor="email" className='form-label'>Email ID</label>
-                            {isLoading ? (
-                              <Skeleton width="100%" height={50} />
-                            ) : (
-                              <input
-                                type="email"
-                                className="form-control"
-                                name="email"
-                                placeholder="ronaldcooper@mail.com"
-                                value={userDetail?.email || ''}
-                                readOnly
-                              />
-                            )}
-                          </div>
+                          />
+                          {errors.first_name && (
+                            <p className="error-text">
+                              {errors.first_name.message}
+                            </p>
+                          )}
                         </div>
                       </div>
-                      <div className="permInputs row">
-                        <div className="col-md-12 col-lg-4">
-                          <div className="desig-inp form-group">
-                          <label htmlFor="phone_number" className='form-label'>Phone number</label>
-                            {isLoading ? (
-                              <Skeleton width="100%" height={50} />
-                            ) : (
-                              <input
-                                type="text"
-                                className="form-control"
-                                name="phone_number"
-                                placeholder="(055)353-9638"
-                                value={formData.phone_number}
-                                onChange={handleInputChange}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="two-btn edit-pro">
-                        <button
-                          type="button"
-                          className="btn btn-outline"
-                          onClick={() => setIsEdit(false)}
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="submit"
-                          className="save btn-common green-btn"
-                          onClick={handleSave}
-                          disabled={isLoading}
-                        >
+                      <div className="col-md-12 col-lg-4">
+                        <div className="desig-inp form-group">
+                          <label htmlFor="last_name" className="form-label">
+                            Last name
+                          </label>
                           {isLoading ? (
-                            <span className="flex items-center gap-2">
-                              <span className="loader border-white"></span>{' '}
-                            </span>
-                          ) : null}
-                          Save
-                        </button>
+                            <Skeleton width="100%" height={50} />
+                          ) : (
+                            <>
+                              <Controller
+                                name="last_name"
+                                control={control}
+                                render={({ field }) => (
+                                  <input
+                                    {...field}
+                                    type="text"
+                                    className="form-control"
+                                    defaultValue=""
+                                  />
+                                )}
+                              />
+                              {errors.last_name && (
+                                <p className="error-text">
+                                  {errors.last_name.message}
+                                </p>
+                              )}
+                            </>
+                          )}
+                        </div>
                       </div>
-                    </form>
-                  </div>
+                      <div className="col-md-12 col-lg-4">
+                        <div className="desig-inp form-group">
+                          <label htmlFor="email" className="form-label">
+                            Email ID
+                          </label>
+                          {isLoading ? (
+                            <Skeleton width="100%" height={50} />
+                          ) : (
+                            <input
+                              type="email"
+                              className="form-control"
+                              name="email"
+                              value={userDetail?.email || ''}
+                              readOnly
+                            />
+                          )}
+                        </div>
+                      </div>
+                      <div className="col-md-12 col-lg-4">
+                        <div className="desig-inp form-group">
+                          <label htmlFor="phone_number" className="form-label">
+                            Phone number
+                          </label>
+                          <Controller
+                            name="phone_number"
+                            control={control}
+                            render={({ field }) => (
+                              <PhoneInput
+                                {...field}
+                                international
+                                defaultCountry="IN"
+                                countryCallingCodeEditable={false}
+                                defaultValue=""
+                                className={`form-control ${
+                                  errors.phone_number ? 'error-border' : ''
+                                }`}
+                              />
+                            )}
+                          />
+                          {errors.phone_number && (
+                            <p className="error-text">
+                              {errors.phone_number.message}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="two-btn edit-pro">
+                      <button
+                        type="button"
+                        className="btn btn-outline"
+                        onClick={() => setIsEdit(false)}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="save btn-common green-btn"
+                        disabled={isLoading || patchUserLoading}
+                      >
+                        {patchUserLoading ? (
+                          <span className="flex items-center gap-2">
+                            <span className="loader border-white"></span>
+                          </span>
+                        ) : (
+                          'Save'
+                        )}
+                      </button>
+                    </div>
+                  </form>
                 </div>
               </div>
-            ) : null}
+            )}
           </div>
         </div>
       </div>
