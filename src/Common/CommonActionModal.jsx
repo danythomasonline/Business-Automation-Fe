@@ -64,7 +64,7 @@ function CommonActionModal({
   );
   return (
     <CustomModal
-      className="modal change-pass fade employee-modal common-admin-modal"
+      className="modal fade logout-modal common-admin-modal"
       dialgName="modal-dialog  modal-dialog-centered"
       createModal
       show={!!showModal}
