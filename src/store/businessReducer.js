@@ -7,6 +7,7 @@ import {
   getBusinessList,
   getByIdBusiness,
   getPlanOfAction,
+  getLogo,
   patchBusiness,
   postBusiness,
   postBusinessDescription,
@@ -29,6 +30,7 @@ const businessStore = create((set, get) => ({
   isDeleteLoading: false,
   getIsLogo: false,
   logoResponse: {},
+  postBusinessData: {},
   PlanOfActionData: [],
   putPlanOfActionRespones: {},
   isLoadingPutPlanOfAction: false,
@@ -114,7 +116,7 @@ const businessStore = create((set, get) => ({
       const response = await postBusiness(payload);
       set({
         isBusinessLoading: false,
-        businessData: response?.data,
+        postBusinessData: response?.data,
       });
       if (message) {
         set({
