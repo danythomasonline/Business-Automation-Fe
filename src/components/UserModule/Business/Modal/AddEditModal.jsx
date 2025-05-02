@@ -375,6 +375,8 @@ export default function AddEditModal({
           }));
         }
       };
+      console.log('file', file);
+
       reader.onload = () => {
         setFileData((prev) => ({
           ...prev,
