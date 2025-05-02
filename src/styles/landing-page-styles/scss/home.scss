@@ -605,11 +605,21 @@ body {
     }
     .input-wrap {
         padding-bottom: 60px;
+        position: relative;
         @media ($sm-1679) {
             padding-bottom: 40px;
         }
         @media ($sm-767) {
             padding-bottom: 30px;
+        }
+        .error {
+            position: absolute;
+            bottom: 10px;
+            display: block;
+            color: red;
+            text-align: left;
+            width: 100%;
+            font-size: 14px;
         }
         .txt {
             height: 78px;
