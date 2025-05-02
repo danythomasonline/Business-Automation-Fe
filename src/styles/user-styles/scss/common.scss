@@ -612,3 +612,19 @@ input:-webkit-autofill {
         padding-right: 0;
     }
 }
+.daterangepicker {
+    td{
+        &:hover{
+            background-color: $primaryColor !important;
+            color: $white !important;
+        }
+        &.active{
+            background-color: $primaryColor !important;
+            color: $white !important;
+            &:hover{
+                background-color: $primaryColor !important;
+                color: $white !important;
+            }
+        }
+    }
+}
