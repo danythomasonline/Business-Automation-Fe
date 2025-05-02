@@ -1814,9 +1814,6 @@
     }
 }
 &.generate-logo-modal-wrap {
-    &.show~.modal-backdrop{
-        z-index: 1055;
-    }
     .modal-dialog {
         @media (min-width:1500px){
             max-width: 1400px;
@@ -2128,6 +2125,7 @@
                         }
                         &.generate{
                             min-width: 199px;
+                            width: auto;
                             justify-content: center;
                             padding: 10px 20px;
                             .icon{
@@ -2216,3 +2214,11 @@
         border: 1px solid red !important;
     }
 }
+
+.modal:nth-of-type(even) {
+    z-index: 1052 !important;
+}
+.modal-backdrop.show:nth-of-type(even) {
+    z-index: 1055 !important;
+}
+    
