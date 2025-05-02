@@ -105,7 +105,7 @@ export default function AddEditModal({
     });
     setFileData({
       fileName: businessDetail?.fileName,
-      fileSize: formatBytes(businessDetail?.fileSize),
+      fileSize: formatBytes(businessDetail?.logoSize),
       uploadProgress: 100,
       uploadPreview: businessDetail?.logo,
     });
@@ -712,7 +712,6 @@ export default function AddEditModal({
           {errors.photo && <div className="error">{errors.photo}</div>}
         </div>
       </div>
- 
 
       {fileData.uploadPreview ? (
         <div className="upload-wrp">
