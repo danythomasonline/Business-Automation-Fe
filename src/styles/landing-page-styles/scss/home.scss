@@ -670,7 +670,7 @@ body {
     }
     .contact-position-wrap {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         &::after {
             background: url(/img/getstart-gradient.png) no-repeat top center;
             content: "";
@@ -695,18 +695,6 @@ body {
             @media ($sm-767) {
                 display: none;
             }
-        }
-        .input-wrap{
-            position: relative;
-        }
-         .error {
-            position: absolute;
-            bottom: 20px;
-            display: block;
-            color: red;
-            text-align: left;
-            width: 100%;
-            font-size: 14px;
         }
     }
 }
@@ -859,27 +847,37 @@ body {
     }
 }
 
+.btn-outer-mob {
+    display: none;
+    @media ($sm-767) {
+        display: flex;
+        margin-top: 30px;
+    }
+}
+
 .custom-scroller-wrap {
     display: flex;
     justify-content: space-between;
+    align-items: start;
     @media ($sm-767) {
         flex-direction: column;
     }
-    .left-wrap {
-        width: 405px;
-        flex: 0 0 405px;
+
+    .btn-ani-wrap {
+        justify-content: start;
+        margin: 70px 0 0 0;
         @media ($sm-1679) {
-            width: 325px;
-            flex: 0 0 325px;
-        }
-        @media ($sm-991) {
-            width: 270px;
-            flex: 0 0 270px;
+            margin: 40px 0 0 0;
         }
         @media ($sm-767) {
-            width: 100%;
-            flex: 0 0 100%;
+            justify-content: center;
+            margin: 30px 0;
+            display: none;
         }
+    }
+
+    .slider-container {
+        width: 100%;
         .content {
             height: 370px;
             @media ($sm-1679) {
@@ -897,36 +895,37 @@ body {
                 cursor: pointer;
                 transition: all 0.5s ease;
                 .list-content-wrap {
-                    .scroll-title {
-                        color: #313131;
-                        font-weight: 500;
-                        font-size: 30px;
-                        margin: 0;
-                        padding: 0;
-                        line-height: 1.4;
-                        transition: all 0.5s ease;
-                        @media ($sm-1679) {
-                            font-size: 24px;
-                        }
-                        @media ($sm-1481) {
-                            font-size: 22px;
-                        }
-                    }
-                    .scroll-para {
-                        color: #3a3939;
-                        font-size: 20px;
-                        font-weight: 400;
-                        margin: 0;
-                        padding: 0;
-                        line-height: 1.4;
-                        transition: all 0.5s ease;
-                        @media ($sm-1679) {
-                            font-size: 16px;
-                        }
-                        @media ($sm-1481) {
-                            font-size: 14px;
-                        }
-                    }
+                    cursor: pointer;
+                    // .scroll-title {
+                    //     color: #313131;
+                    //     font-weight: 500;
+                    //     font-size: 30px;
+                    //     margin: 0;
+                    //     padding: 0;
+                    //     line-height: 1.4;
+                    //     transition: all 0.5s ease;
+                    //     @media ($sm-1679) {
+                    //         font-size: 24px;
+                    //     }
+                    //     @media ($sm-1481) {
+                    //         font-size: 22px;
+                    //     }
+                    // }
+                    // .scroll-para {
+                    //     color: #3a3939;
+                    //     font-size: 20px;
+                    //     font-weight: 400;
+                    //     margin: 0;
+                    //     padding: 0;
+                    //     line-height: 1.4;
+                    //     transition: all 0.5s ease;
+                    //     @media ($sm-1679) {
+                    //         font-size: 16px;
+                    //     }
+                    //     @media ($sm-1481) {
+                    //         font-size: 14px;
+                    //     }
+                    // }
                 }
                 & + li {
                     padding-top: 40px;
@@ -937,59 +936,20 @@ body {
                         padding-top: 20px;
                     }
                 }
-                &.active {
-                    .list-content-wrap {
-                        .scroll-title {
-                            color: #fff;
-                        }
-                        .scroll-para {
-                            color: #fff;
-                        }
-                    }
-                }
-            }
-        }
-        .mCSB_inside > .mCSB_container {
-            margin-right: 0;
-        }
-        .mCSB_scrollTools {
-            left: 10px;
-        }
-        .mCSB_scrollTools .mCSB_draggerRail {
-            background-color: #1f1f1f;
-        }
-        .mCSB_scrollTools .mCSB_dragger .mCSB_dragger_bar {
-            background: linear-gradient(
-                180deg,
-                rgba(32, 63, 101, 1) 0%,
-                rgba(42, 125, 230, 1) 50%,
-                rgba(221, 179, 207, 1) 78%,
-                rgba(250, 224, 174, 1) 100%
-            );
-            &:after {
-                position: absolute;
-                content: "";
-                margin: auto;
-                inset: 0 0 0 -10px;
-                background: url(/img/star.svg) no-repeat;
-                width: 26px;
-                height: 25px;
-                background-size: auto 100%;
-            }
-        }
-        .btn-ani-wrap {
-            justify-content: start;
-            margin: 70px 0 0 0;
-            @media ($sm-1679) {
-                margin: 40px 0 0 0;
-            }
-            @media ($sm-767) {
-                justify-content: center;
-                margin: 30px 0;
+                // &.active {
+                //     .list-content-wrap {
+                //         .scroll-title {
+                //             color: #fff;
+                //         }
+                //         .scroll-para {
+                //             color: #fff;
+                //         }
+                //     }
+                // }
             }
         }
     }
-    .right-wrap {
+    .image-display {
         width: 930px;
         flex: 0 0 930px;
         @media ($sm-1679) {
@@ -1029,5 +989,173 @@ body {
                 }
             }
         }
+    }
+
+    .slider-left-wrap {
+        width: 405px;
+        flex: 0 0 405px;
+        @media ($sm-1679) {
+            width: 325px;
+            flex: 0 0 325px;
+        }
+        @media ($sm-991) {
+            width: 270px;
+            flex: 0 0 270px;
+        }
+        @media ($sm-767) {
+            width: 100%;
+            flex: 0 0 100%;
+            margin-bottom: 50px;
+        }
+    }
+    .scroll-title {
+        color: #313131;
+        font-weight: 500;
+        font-size: 30px;
+        margin: 0;
+        padding: 0;
+        line-height: 1.4;
+        transition: all 0.5s ease;
+        @media ($sm-1679) {
+            font-size: 24px;
+        }
+        @media ($sm-1481) {
+            font-size: 22px;
+        }
+        @media ($sm-479) {font-size: 20px;}
+    }
+    .scroll-para {
+        color: #3a3939;
+        font-size: 20px;
+        font-weight: 400;
+        margin: 0;
+        padding: 0;
+        line-height: 1.4;
+        transition: all 0.5s ease;
+        @media ($sm-1679) {
+            font-size: 16px;
+        }
+        @media ($sm-1481) {
+            font-size: 14px;
+        }
+    }
+    .active {
+        .scroll-title {
+            color: #fff;
+        }
+        .scroll-para {
+            color: #fff;
+        }
+    }
+
+    .slider-container {
+        position: relative;
+        // width: 300px;
+        // height: 250px;
+    }
+
+    .vertical-line {
+        position: absolute;
+        left: 12px;
+        top: 10px;
+        bottom: 5px;
+        width: 2px;
+        background: linear-gradient(
+            180deg,
+            rgba(32, 63, 101, 1) 0%,
+            rgba(42, 125, 230, 1) 50%,
+            rgba(221, 179, 207, 1) 78%,
+            rgba(250, 224, 174, 1) 100%
+        );
+    }
+
+    .glow-dot {
+        position: absolute;
+        left: 0;
+        //width: 8px;
+        //height: 8px;
+        //border-radius: 50%;
+        //background: white;
+        //box-shadow: 0 0 8px 4px white;
+        transition: top 0.5s ease;
+        display: none;
+    }
+
+    .slides {
+        // position: absolute;
+        // top: 0;
+        // left: 50px;
+        // width: 240px;
+        padding: 0 0 0 40px;
+        .slide1 {
+            margin-bottom: 40px;
+            @media ($sm-1679) {
+                margin-bottom: 30px;
+            }
+            @media ($sm-991) {
+                margin-bottom: 20px;
+            }
+        }
+        .slide2 {
+            margin-bottom: 40px;
+            @media ($sm-1679) {
+                margin-bottom: 30px;
+            }
+            @media ($sm-991) {
+                margin-bottom: 20px;
+            }
+        }
+    }
+
+    .slide {
+        // height: 80px;
+        // padding: 10px 0;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.5s ease;
+        &:after {
+            width: 27px;
+            height: 27px;
+            position: absolute;
+            left: -40px;
+            top: 8px;
+            content: "";
+            background: url(/img/star.svg) no-repeat;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        &.active {
+            &:after {
+                opacity: 1;
+            }
+        }
+    }
+
+    /* Right Side (Image) */
+    .image-display {
+        position: relative;
+    }
+
+    .image-display img {
+        transition: opacity 0.5s ease;
+        width: auto;
+        height: auto;
+        max-height: 617px;
+        margin: 0 auto;
+        display: block;
+        @media ($sm-767) {
+            max-height: 350px;
+        }
+    }
+
+    .image-display img.hidden {
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        width: 0;
+        height: 0;
+        position: absolute;
+        left: 0;
+        top: 0;
     }
 }

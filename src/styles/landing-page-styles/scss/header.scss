@@ -25,7 +25,7 @@
             right: 0;
             top: 80px;
             width: 100%;
-            background: #000;
+            background: #fff;
         }
         .navbar {
             padding: 0;
@@ -64,17 +64,17 @@
                     display: block;
                     @media ($sm-991) {
                         font-size: 18px;
-                        color: $whiteColor;
+                        color: $BlackColor;
                         border: 0 !important;
                         padding: 0 0 10px 0;
                     }
                     @media ($sm-579) {
-                        font-size: 13px;
+                        font-size: 16px;
                     }
                 }
                 &.active {
                     a {
-                        border-bottom: 2px solid $whiteColor;
+                        border-bottom: 2px solid $primaryColor;
                     }
                 }
                 .button-wrap {
@@ -84,25 +84,16 @@
                         display: flex;
                         gap: 10px;
                     }
-                    @media ($sm-479){
-                        flex-direction: column;
-                    }
                     a {
                         display: flex;
                         flex: 0 0 49%;
                         padding: 0;
                         min-width: auto;
-                        @media ($sm-767){
-                            padding: 8px 20px;
-                        }
-                        @media ($sm-479){
-                            padding: 8px 20px;
-                        }
                     }
                     .btn-trans {
-                        border: 1px solid $primaryColor !important;
+                        border: 1px solid$primaryColor !important;
                         span {
-                            color: $primaryColor!important;
+                            color: $BlackColor !important;
                         }
                     }
                 }
