@@ -460,6 +460,7 @@ export default function AddEditModal({
               Category
             </label>
             <Select
+              menuIsOpen
               id="category"
               name="category"
               classNamePrefix="react-select"
