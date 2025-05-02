@@ -12,45 +12,43 @@ function CommonActionModal({
   isLogout,
 }) {
   const renderBody = () => (
-    <div className="modal-body">
-      <div className="modal-data-content">
-        <div className="delete-modal-area">
-          <div className="profile-img">
-            {isDelete ? (
-              <img src="img/delete.svg" alt="sign" />
-            ) : isLogout ? (
-              <img src="img/logout_modal-img.svg" alt="sign" />
+    <div className="modal-data-content">
+      <div className="delete-modal-area">
+        <div className="profile-img">
+          {isDelete ? (
+            <img src="img/delete.svg" alt="sign" />
+          ) : isLogout ? (
+            <img src="img/logout_modal-img.svg" alt="sign" />
+          ) : (
+            <img src="img/warning.svg" alt="sign" />
+          )}
+        </div>
+        <div className="popup-title">{title}</div>
+        <div className="two-btn logout-btn">
+          <button
+            type="submit"
+            className="btn-common close"
+            data-bs-dismiss="modal"
+            onClick={() => closeModal()}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="save btn-common green-btn"
+            onClick={() => !isLoading && handleAction()}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <span
+                className="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true"
+              ></span>
             ) : (
-              <img src="img/warning.svg" alt="sign" />
+              'Confirm'
             )}
-          </div>
-          <div className="popup-title">{title}</div>
-          <div className="two-btn logout-btn">
-            <button
-              type="submit"
-              className="btn-common close"
-              data-bs-dismiss="modal"
-              onClick={() => closeModal()}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="save btn-common green-btn"
-              onClick={() => !isLoading && handleAction()}
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <span
-                  className="spinner-border spinner-border-sm me-2"
-                  role="status"
-                  aria-hidden="true"
-                ></span>
-              ) : (
-                'Confirm'
-              )}
-            </button>
-          </div>
+          </button>
         </div>
       </div>
     </div>
