@@ -22,7 +22,7 @@ const CreateLogoModal = ({
   };
 
   const handleSelectImage = (imageUrl) => {
-    const fileName = imageUrl.split('/').pop().split('?')[0] || 'image.jpg';
+    const fileName = imageUrl?.split('/')?.pop()?.split('?')[0] || 'image.jpg';
 
     const estimatedSizeMB = '1 MB';
 
@@ -91,7 +91,7 @@ const CreateLogoModal = ({
               <div
                 key={idx}
                 className={`logos ${
-                  selectedImage === imgUrl ? 'selected_image' : ''
+                  selectedImage?.uploadPreview===imgUrl ? 'selected_image' : ''
                 }`}
                 onClick={() => handleSelectImage(imgUrl)}
               >
