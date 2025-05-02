@@ -2,6 +2,19 @@
 
 $primary-font:"Poppins", sans-serif;
 .common-admin-modal{
+  &.logout-modal{
+    .modal-dialog{
+        max-width: 698px;
+        @media ($sm-767){
+          max-width: 550px;
+      }
+        .modal-header{
+        }
+        .modal-body{
+            padding: 0;
+        }
+    }
+}
  .modal-header{
     border-bottom: none;
     font-size: 24px;
