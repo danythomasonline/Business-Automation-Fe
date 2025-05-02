@@ -22,7 +22,6 @@ export default function AddEditModal({
     description: '',
     logo: '',
     descType: '',
-    // manual_desc: '',
     ai_uid: '',
     otherSubcategory: '',
     otherCategory: '',
@@ -40,6 +39,7 @@ export default function AddEditModal({
     businessDetail,
     existModal,
     isBusinessLoading,
+    postBusinessData,
   } = businessStore();
   const {
     getAllCategory,
@@ -115,6 +115,20 @@ export default function AddEditModal({
   }, [businessDetail]);
 
   useEffect(() => {
+    if (formDataValue?.descType === 'auto') {
+      const commonData = {
+        project_name: formDataValue.projectName,
+        ai_uid: formDataValue?.ai_uid || uuidv4(),
+        user_id: authData?.id,
+        url: formDataValue.url,
+        category: categoryName,
+        subcategory: subCategoryName,
+      };
+      postBusinessDescription(commonData);
+    }
+  }, [postBusinessData]);
+
+  useEffect(() => {
     setId(businessData?.business_id);
   }, [businessData?.business_id]);
 
@@ -143,16 +157,12 @@ export default function AddEditModal({
     }
 
     if (name === 'descType' && value === 'auto') {
-      if (validate('auto')) {
-        setSuccess(
-          `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
-        );
-        setFormDataValue((prev) => ({
-          ...prev,
-          description: value === 'auto' ? '' : prev.description,
-          [name]: value,
-        }));
-      }
+      setFormDataValue((prev) => ({
+        ...prev,
+        description: '',
+        [name]: value,
+      }));
+      setErrors({});
     } else {
       setFormDataValue((prev) => ({
         ...prev,
@@ -227,7 +237,6 @@ export default function AddEditModal({
         'category',
         'Category is required'
       );
-
       if (formDataValue.category === 'other') {
         isRequired(
           formDataValue.otherCategory || '',
@@ -303,52 +312,45 @@ export default function AddEditModal({
     } else {
       postBusiness(formData, successMessage);
     }
-    if (formDataValue?.descType === 'auto') {
-      const commonData = {
-        project_name: formDataValue.projectName,
-        ai_uid: formDataValue?.ai_uid || uuidv4(),
-        user_id: authData?.id,
-        url: formDataValue.url,
-        category: categoryName,
-        subcategory: subCategoryName,
-      };
-      postBusinessDescription(commonData);
-    }
   };
 
   const renderHeader = () => (
     <h1 className="modal-title">{isEdit ? 'Edit Business' : 'Add Business'}</h1>
   );
-  const handleGenerateDesc = () => {
-    if (validate('ai')) {
-      const uniqueId = uuidv4();
+  const handleGenerateDesc = (type) => {
+    if (type === 'ai') {
+      if (validate('ai')) {
+        const uniqueId = uuidv4();
 
-      const commonData = {
-        project_name: formDataValue.projectName,
-        ai_uid: formDataValue?.ai_uid || uniqueId,
-        user_id: authData?.id,
-      };
+        const commonData = {
+          project_name: formDataValue.projectName,
+          ai_uid: formDataValue?.ai_uid || uniqueId,
+          user_id: authData?.id,
+        };
 
-      const updatedFormData = {
-        ...formDataValue,
-        descType: 'ai',
-        ai_uid: formDataValue?.ai_uid || uniqueId,
-      };
-      setFormDataValue(updatedFormData);
+        const updatedFormData = {
+          ...formDataValue,
+          descType: 'ai',
+          ai_uid: formDataValue?.ai_uid || uniqueId,
+        };
+        setFormDataValue(updatedFormData);
 
-      const postData =
-        formDataValue?.descType === 'auto'
-          ? { ...commonData, url: formDataValue.url }
-          : {
-              ...commonData,
-              category: categoryName,
-              subcategory: subCategoryName,
-              description: formDataValue.description,
-            };
+        const postData = {
+          ...commonData,
+          category: categoryName,
+          subcategory: subCategoryName,
+          description: formDataValue.description,
+        };
 
-      postBusinessDescription(postData);
-    } else {
-      setFormDataValue({ ...formDataValue, descType: '' });
+        postBusinessDescription(postData);
+      }
+    }
+    if (type === 'auto') {
+      if (validate('auto')) {
+        setSuccess(
+          `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
+        );
+      }
     }
   };
 
@@ -643,17 +645,24 @@ export default function AddEditModal({
                   id="descAI"
                   value="ai"
                   checked={formDataValue.descType === 'ai'}
-                  onChange={handleGenerateDesc}
+                  onChange={() => {
+                    setFormDataValue({
+                      ...formDataValue,
+                      descType: 'ai',
+                      description: '',
+                    });
+                    setErrors({});
+                  }}
                 />
                 <label className="form-check-label" htmlFor="descAI">
                   Generate With AI
                 </label>
               </div>
-              {/* <div className="generate-data-blk" style={{ border: 'none' }}>
+              <div className="generate-data-blk" style={{ border: 'none' }}>
                 <div className="btn-blk">
                   <button
                     className="btn btn-secondary"
-                    onClick={handleGenerateDesc}
+                    onClick={() => handleGenerateDesc(formDataValue?.descType)}
                     disabled={isBusinessDescriptionLoading}
                   >
                     {isBusinessDescriptionLoading ? (
@@ -661,12 +670,13 @@ export default function AddEditModal({
                         className="spinner-border spinner-border-sm me-2"
                         role="status"
                         aria-hidden="true"
+                        style={{ width: '14px', height: '14px' }}
                       ></span>
                     ) : null}
                     Generate
                   </button>
                 </div>
-              </div> */}
+              </div>
             </div>
             {errors?.descType && <div className="error">{errors.descType}</div>}
           </div>
@@ -742,30 +752,6 @@ export default function AddEditModal({
           </div>
         </div>
       ) : null}
-      {/* </div>
-      </div> */}
-
-      {/* <div className="row">
-        <div className="col">
-          <input
-            type="file"
-            id="logoUpload"
-            accept="image/*"
-            style={{ display: 'none' }}
-            onChange={handleFileChange}
-          />
-          <a
-            href="#"
-            className="create-link link"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('logoUpload').click();
-            }}
-          >
-            Create Logo
-          </a>
-        </div>
-      </div> */}
       <div className="row">
         <div className="col generate-ai-wrp">
           <button

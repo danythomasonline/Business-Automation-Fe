@@ -33,8 +33,6 @@ export const Business = () => {
     sortOrder: 'DESC',
   });
 
-  console.log('pagination', pagination);
-  console.log('businessList', businessList);
 
   // Fetch business list
   useEffect(() => {
@@ -104,7 +102,7 @@ export const Business = () => {
             loader={<div className="loader">Loading more...</div>}
             endMessage={
               businessList?.rows?.length ? (
-                <div className='loadmore'>
+                <div className="loadmore">
                   <b>No more businesses to load...</b>
                 </div>
               ) : null
@@ -195,22 +193,30 @@ export const Business = () => {
                     <div className="list-items">
                       <div className="item-title">Website Progress</div>
                       <div className="progress-wrp">
-                        <div
-                          className="progress"
-                          role="progressbar"
-                          aria-label="Example with label"
-                          aria-valuenow={item?.progress || 0}
-                          aria-valuemin="0"
-                          aria-valuemax="100"
-                        >
-                          <div
-                            className="progress-bar"
-                            style={{ width: `${item?.progress || 0}%` }}
-                          ></div>
-                        </div>
-                        <span className="progress-perc">
-                          {item?.progress || 0}%
-                        </span>
+                        {(() => {
+                          const total = item?.poa_count || 0;
+                          const marked = item?.poa_marked_count || 0;
+                          const percent =
+                            total > 0 ? Math.round((marked / total) * 100) : 0;
+                          return (
+                            <>
+                              <div
+                                className="progress"
+                                role="progressbar"
+                                aria-label="Website Progress"
+                                aria-valuenow={percent}
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div
+                                  className="progress-bar"
+                                  style={{ width: `${percent}%` }}
+                                ></div>
+                              </div>
+                              <span className="progress-perc">{percent}%</span>
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
 
@@ -246,6 +252,7 @@ export const Business = () => {
               businessData: {},
               existModal: false,
               businessDetail: {},
+              postBusinessData:{}
             });
           }}
           showModal={showModal}

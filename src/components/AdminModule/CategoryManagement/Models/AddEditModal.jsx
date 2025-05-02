@@ -96,7 +96,6 @@ const AddEditModal = ({ closeModal, showModal = false, isEdit = false }) => {
               type="text"
               className={`form-control ${errors.name ? 'error-border' : ''}`}
               id="floatingName"
-              placeholder=""
               name="name"
               value={formData.name}
               onChange={handleChange}

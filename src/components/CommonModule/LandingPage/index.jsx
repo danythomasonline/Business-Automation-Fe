@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Slider from 'react-slick';
 
 // Landing page styles
@@ -9,6 +9,10 @@ import '../../../styles/landing-page-styles/scss/home.scss';
 // Slick Carousel styles
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import aboutImg from '../../../../public/img/about-img.png';
+import featureImg2 from '../../../../public/img/feature-img-2.png';
+import featureImg3 from '../../../../public/img/feature-img-3.png';
+
 import useCustomScrollbar from './setupScrollbar';
 import {
   Accordion,
@@ -24,6 +28,41 @@ const LandingPage = () => {
   const containerRef = useRef(null);
   const a = useCustomScrollbar();
   const [menu, setMenu] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const glowDotRef = useRef(null);
+  const listContentWrapRef = useRef(null);
+
+  const slidesData = [
+    {
+      title: 'Website Builder',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: aboutImg,
+    },
+    {
+      title: 'AI Chat bot',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: featureImg2,
+    },
+    {
+      title: 'Connected Apps',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: featureImg3,
+    },
+  ];
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+  useEffect(() => {
+    const slideHeight = (listContentWrapRef.current?.offsetHeight || 0) + 40;
+    if (glowDotRef.current) {
+      glowDotRef.current.style.top = `${currentSlide * slideHeight}px`;
+    }
+  }, [currentSlide]);
 
   return (
     <>
@@ -129,102 +168,60 @@ const LandingPage = () => {
                 <div className="tag">About us</div>
                 <h2 className="sub-title">Building site, end-to end.</h2>
               </div>
-
               <div className="custom-scroller-wrap">
-                <div className="left-wrap">
-                  <div ref={containerRef} className="content demo-y">
-                    <ul className="scroll-listing">
-                      <li className="active">
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Website Builder</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
+                {/* Left: Vertical Slider */}
+                <div className="slider-left-wrap">
+                  <div className="slider-container">
+                    <div className="vertical-line" />
+                    <div className="glow-dot" id="glowDot" />
+                    {slidesData.map((slide, index) => (
+                      <div class="slides" id="slides">
+                        <div
+                          key={index}
+                          className={`slide slide1 ${
+                            currentSlide === index ? 'active' : 'inactive'
+                          }`}
+                          onClick={() => goToSlide(index)}
+                        >
+                          <div
+                            className="list-content-wrap"
+                            ref={listContentWrapRef}
+                          >
+                            <div className="scroll-title">{slide.title}</div>
+                            <div className="scroll-para">
+                              {slide.description}
+                            </div>
                           </div>
                         </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">AI Chat bot</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-
-                      <li>
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </li>
-                    </ul>
+                      </div>
+                    ))}
                   </div>
-
                   <div className="btn-ani-wrap">
                     <div className="btn-ani">
                       <div className="btn-single">
-                        <NavLink to="login">Get Started Free</NavLink>
+                        <a href="#">Get Started Free</a>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="right-wrap">
-                  <ul>
-                    <li className="active">
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                    <li>
-                      <img src="img/about-img.png" alt="" />
-                    </li>
-                  </ul>
+                {/* Right: Image Display */}
+                <div className="image-display">
+                  {slidesData.map((slide, index) => (
+                    <img
+                      key={index}
+                      src={slide.image}
+                      alt={slide.title}
+                      id={`img${index}`}
+                      className={currentSlide === index ? '' : 'hidden'}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="btn-ani-wrap btn-outer-mob">
+                <div className="btn-ani">
+                  <div className="btn-single">
+                    <a href="#">Get Started Free</a>
+                  </div>
                 </div>
               </div>
             </div>
