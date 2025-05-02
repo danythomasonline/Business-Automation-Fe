@@ -16,17 +16,30 @@ export default function StartUpGuideModal({
     const previousSteps = allSteps.slice(0, index);
     const allPreviousMarked = previousSteps.every((s) => s.isMarked);
 
-    if (!allPreviousMarked) {
+    if (!step.isMarked && !allPreviousMarked) {
       alert('Please complete previous steps before marking this one.');
       return;
     }
 
     try {
-      await putPlanOfAction({
-        id: step.id,
-        isMarked: step.isMarked ? 0 : 1,
-        itemId: id,
-      });
+      if (step.isMarked) {
+        // Uncheck current and all following steps
+        const stepsToUnmark = allSteps.slice(index).filter((s) => s.isMarked);
+        for (const s of stepsToUnmark) {
+          await putPlanOfAction({
+            id: s.id,
+            isMarked: 0,
+            itemId: id,
+          });
+        }
+      } else {
+        // Just mark the current step
+        await putPlanOfAction({
+          id: step.id,
+          isMarked: 1,
+          itemId: id,
+        });
+      }
       // Optionally refresh data here
     } catch (err) {
       console.error('Failed to toggle step mark:', err);
