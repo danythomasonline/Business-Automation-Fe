@@ -14,7 +14,7 @@ const Header = () => {
   const menus = [
     { label: 'Dashboard', to: '/dashboard' },
     { label: 'Business', to: '/business' },
-    { label: 'Website Builder', to: '/website' },
+    { label: 'Website Builder', to: '/website-builder' },
     { label: 'AI chat', to: '/AI-chat' },
   ];
   const [isExpanded, setIsExpanded] = useState(false);
