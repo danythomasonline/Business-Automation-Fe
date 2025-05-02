@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Slider from 'react-slick';
 
 // Landing page styles
@@ -12,7 +12,6 @@ import 'slick-carousel/slick/slick-theme.css';
 import aboutImg from '../../../../public/img/about-img.png';
 import featureImg2 from '../../../../public/img/feature-img-2.png';
 import featureImg3 from '../../../../public/img/feature-img-3.png';
-
 
 import useCustomScrollbar from './setupScrollbar';
 import {
@@ -29,6 +28,41 @@ const LandingPage = () => {
   const containerRef = useRef(null);
   const a = useCustomScrollbar();
   const [menu, setMenu] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const glowDotRef = useRef(null);
+  const listContentWrapRef = useRef(null);
+
+  const slidesData = [
+    {
+      title: 'Website Builder',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: aboutImg,
+    },
+    {
+      title: 'AI Chat bot',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: featureImg2,
+    },
+    {
+      title: 'Connected Apps',
+      description:
+        'Dora AI helps determine the subject and style of your site.',
+      image: featureImg3,
+    },
+  ];
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+  useEffect(() => {
+    const slideHeight = (listContentWrapRef.current?.offsetHeight || 0) + 40;
+    if (glowDotRef.current) {
+      glowDotRef.current.style.top = `${currentSlide * slideHeight}px`;
+    }
+  }, [currentSlide]);
 
   return (
     <>
@@ -140,44 +174,27 @@ const LandingPage = () => {
                   <div className="slider-container">
                     <div className="vertical-line" />
                     <div className="glow-dot" id="glowDot" />
-                    <div className="slides" id="slides">
-                      <div
-                        className="slide slide1 active"
-                        onclick="goToSlide(0)"
-                      >
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Website Builder</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
+                    {slidesData.map((slide, index) => (
+                      <div class="slides" id="slides">
+                        <div
+                          key={index}
+                          className={`slide slide1 ${
+                            currentSlide === index ? 'active' : 'inactive'
+                          }`}
+                          onClick={() => goToSlide(index)}
+                        >
+                          <div
+                            className="list-content-wrap"
+                            ref={listContentWrapRef}
+                          >
+                            <div className="scroll-title">{slide.title}</div>
+                            <div className="scroll-para">
+                              {slide.description}
+                            </div>
                           </div>
                         </div>
                       </div>
-                      <div
-                        className="slide slide2 inactive"
-                        onclick="goToSlide(1)"
-                      >
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">AI Chat bot</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        className="slide slide3 inactive"
-                        onclick="goToSlide(2)"
-                      >
-                        <div className="list-content-wrap">
-                          <div className="scroll-title">Connected Aps</div>
-                          <div className="scroll-para">
-                            Dora AI helps determine the subject and style of
-                            your site.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                   <div className="btn-ani-wrap">
                     <div className="btn-ani">
@@ -189,14 +206,15 @@ const LandingPage = () => {
                 </div>
                 {/* Right: Image Display */}
                 <div className="image-display">
-                  <img src={aboutImg} alt="" id="img0" />
-                  <img src={featureImg2} alt="" id="img1" className="hidden" />
-                  <img
-                    src="images/feature-img-3.png"
-                    alt=""
-                    id="img2"
-                    className="hidden"
-                  />
+                  {slidesData.map((slide, index) => (
+                    <img
+                      key={index}
+                      src={slide.image}
+                      alt={slide.title}
+                      id={`img${index}`}
+                      className={currentSlide === index ? '' : 'hidden'}
+                    />
+                  ))}
                 </div>
               </div>
               <div className="btn-ani-wrap btn-outer-mob">
