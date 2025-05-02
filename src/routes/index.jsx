@@ -24,6 +24,7 @@ import View from '../components/UserModule/Business/View';
 import SignUp from '../components/UserModule/SignUp';
 import VerifyOtp from '../components/UserModule/VerifyOtp';
 import LinkedInPopup from '../components/UserModule/UserLogin/LinkedInPopup';
+import Website from '../components/UserModule/Website';
 
 export const router = createBrowserRouter([
   {
@@ -115,6 +116,7 @@ export const router = createBrowserRouter([
                   },
                   { path: 'business', element: <Business /> },
                   { path: 'business/:id', element: <View /> },
+                  { path: 'website-builder', element: <Website /> },
                 ],
               },
             ],

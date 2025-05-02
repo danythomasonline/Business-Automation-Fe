@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
-import View from '../Business/View.jsx';
+import View from './View.jsx';
 import { useNavigate } from 'react-router-dom';
 import InfiniteScroll from 'react-infinite-scroll-component';
 import CommonActionUserModal from '../../../Common/CommonActionUserModal.jsx';
