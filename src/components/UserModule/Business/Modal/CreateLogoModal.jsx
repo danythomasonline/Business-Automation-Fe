@@ -2,40 +2,65 @@ import React, { useState } from 'react';
 import CustomModal from '../../../../Common/CustomModal';
 import businessStore from '../../../../store/businessReducer';
 
-const CreateLogoModal = ({ showModal, close, data }) => {
+const CreateLogoModal = ({
+  showModal,
+  close,
+  data,
+  handleCreateLogoSubmit,
+}) => {
   const [promptText, setPromptText] = useState('');
+  const [selectedImage, setSelectedImage] = useState(null);
+
   const { getLogo, logoResponse, getIsLogo } = businessStore();
-  const renderHeader = () => <h1 class="modal-title">Generate Logo</h1>;
+
+  const handleGenerate = () => {
+    console.log(data);
+    getLogo({ ...data, promptText });
+  };
+
+  const handleSelectImage = (image) => {
+    setSelectedImage(image);
+  };
+
+  const renderHeader = () => <h1 className="modal-title">Generate Logo</h1>;
+
   const renderFooter = () => (
     <>
       <button
-        class="btn btn-primary generate"
-        onClick={() => getLogo({ promptText, ...data })}
+        className="btn btn-primary generate"
+        onClick={handleGenerate}
+        disabled={getIsLogo}
       >
-        {getIsLogo ? (
+        {getIsLogo && (
           <span
             className="spinner-border spinner-border-sm me-2"
             role="status"
             aria-hidden="true"
           ></span>
-        ) : null}
+        )}
         Build with AI
-        <span class="icon">
+        <span className="icon">
           <img src="./img/build-ai-icon-small.svg" alt="" />
         </span>
       </button>
-      {/* <button class="btn btn-primary generate">
+
+      <button
+        className="btn btn-primary"
+        onClick={() => handleCreateLogoSubmit(selectedImage)}
+        disabled={!selectedImage}
+      >
         Submit
-        <span class="icon">
+        <span className="icon">
           <img src="./img/build-ai-icon-small.svg" alt="" />
         </span>
-      </button> */}
+      </button>
     </>
   );
+
   const renderBody = () => (
     <div>
-      <div class="prompt-wrp">
-        <label for="" class="form-label">
+      <div className="prompt-wrp">
+        <label htmlFor="prompt" className="form-label">
           Enter Your Prompt
         </label>
         <textarea
@@ -47,16 +72,25 @@ const CreateLogoModal = ({ showModal, close, data }) => {
           rows="6"
         />
       </div>
+
       <div className="logo-listing-blk">
-        <div
-          className="logos"
-          // onClick={() => handleSelectImage('./img/client-logo.png')}
-        >
-          <img src="./img/client-logo.png" alt="" />
-        </div>
+        {logoResponse?.images?.length
+          ? logoResponse.images.map((imgUrl, idx) => (
+              <div
+                key={idx}
+                className={`logos ${
+                  selectedImage === imgUrl ? 'selected' : ''
+                }`}
+                onClick={() => handleSelectImage(imgUrl)}
+              >
+                <img src={imgUrl} alt={`Logo ${idx + 1}`} />
+              </div>
+            ))
+          : null}
       </div>
     </div>
   );
+
   return (
     <CustomModal
       className="modal fade generate-img-modal generate-logo-modal-wrap"
@@ -66,7 +100,7 @@ const CreateLogoModal = ({ showModal, close, data }) => {
       closeModal={close}
       body={renderBody()}
       header={renderHeader()}
-      defaultHeader={'Generate Logo'}
+      defaultHeader="Generate Logo"
       headerClass="modal-hdr"
       createModal
       footer={renderFooter()}
