@@ -176,7 +176,7 @@ export default function AddEditModal({
   const validate = (type = '') => {
     const _errors = {};
 
-    const trimVal = (val) => (typeof val === 'string' ? val.trim() :val)
+    const trimVal = (val) => (typeof val === 'string' ? val.trim() : val);
 
     const isRequired = (value, key, message = 'Required') => {
       if (!trimVal(value)) {
@@ -374,6 +374,7 @@ export default function AddEditModal({
           }));
         }
       };
+      console.log('file', file);
 
       reader.onload = () => {
         setFileData((prev) => ({
@@ -624,7 +625,6 @@ export default function AddEditModal({
                     setFormDataValue({
                       ...formDataValue,
                       descType: 'ai',
-                      
                     });
                     setErrors({});
                   }}

@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import '../../../styles/user-styles/scss/business.scss';
 import AddEditModal from './Modal/AddEditModal.jsx';
 import businessStore from '../../../store/businessReducer.js';
-import CommonActionModal from '../../../Common/CommonActionModal.jsx';
 import View from '../Business/View.jsx';
 import { useNavigate } from 'react-router-dom';
 import InfiniteScroll from 'react-infinite-scroll-component';
+import CommonActionUserModal from '../../../Common/CommonActionUserModal.jsx';
 
 export const Business = () => {
   const navigate = useNavigate();
@@ -32,7 +32,6 @@ export const Business = () => {
     sortBy: 'created_at',
     sortOrder: 'DESC',
   });
-
 
   // Fetch business list
   useEffect(() => {
@@ -92,10 +91,7 @@ export const Business = () => {
               getBusinessList({
                 limit: 6,
                 ...pagination,
-                page:
-                  Math.ceil(
-                    (businessList?.data?.updatedData?.length || 1) / 6
-                  ) + 1,
+                page: Math.floor((businessList?.rows?.length || 0) / 6) + 1,
               });
             }}
             hasMore={businessList?.count > businessList?.rows?.length}
@@ -252,7 +248,7 @@ export const Business = () => {
               businessData: {},
               existModal: false,
               businessDetail: {},
-              postBusinessData:{}
+              postBusinessData: {},
             });
           }}
           showModal={showModal}
@@ -262,7 +258,7 @@ export const Business = () => {
 
       {/* Delete Modal */}
       {showDeleteModal && (
-        <CommonActionModal
+        <CommonActionUserModal
           showModal={showDeleteModal}
           closeModal={() => setShowDeleteModal(false)}
           isLoading={isBusinessLoading}
