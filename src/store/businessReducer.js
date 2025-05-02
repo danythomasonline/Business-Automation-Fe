@@ -6,6 +6,7 @@ import {
   getBusinessDescription,
   getBusinessList,
   getByIdBusiness,
+  getLogo,
   patchBusiness,
   postBusiness,
   postBusinessDescription,
@@ -28,6 +29,7 @@ const businessStore = create((set, get) => ({
   isDeleteLoading: false,
   getIsLogo: false,
   logoResponse: {},
+  postBusinessData: {},
 
   getBusinessList: async (params) => {
     const { setError } = toastStore.getState();
@@ -110,7 +112,7 @@ const businessStore = create((set, get) => ({
       const response = await postBusiness(payload);
       set({
         isBusinessLoading: false,
-        businessData: response?.data,
+        postBusinessData: response?.data,
       });
       if (message) {
         set({

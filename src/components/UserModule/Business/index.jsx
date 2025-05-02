@@ -33,8 +33,6 @@ export const Business = () => {
     sortOrder: 'DESC',
   });
 
-  console.log('pagination', pagination);
-  console.log('businessList', businessList);
 
   // Fetch business list
   useEffect(() => {
@@ -246,6 +244,7 @@ export const Business = () => {
               businessData: {},
               existModal: false,
               businessDetail: {},
+              postBusinessData:{}
             });
           }}
           showModal={showModal}
