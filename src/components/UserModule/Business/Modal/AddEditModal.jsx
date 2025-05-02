@@ -276,7 +276,7 @@ export default function AddEditModal({
 
     const description = formDataValue?.description;
     formData.append('description', description);
-    if (formDataValue?.logo !== businessData?.log || !showModal?.id) {
+    if (formDataValue?.logo !== businessDetail?.logo || !showModal?.id) {
       formData.append('logo_url', formDataValue?.logo);
     }
 
@@ -393,7 +393,6 @@ export default function AddEditModal({
       reader.readAsDataURL(file);
     }
   };
-  console.log('first', fileData);
   const formatBytes = (bytes) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
