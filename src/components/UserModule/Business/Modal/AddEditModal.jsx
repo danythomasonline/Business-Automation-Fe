@@ -793,7 +793,9 @@ export default function AddEditModal({
             projectName: formDataValue?.projectName,
             business_category: categoryName,
             business_subcategory: subCategoryName,
-            business_description: formDataValue?.description,
+            ...(formDataValue?.description
+              ? { business_description: formDataValue?.description }
+              : {}),
           }}
           handleCreateLogoSubmit={(imgPath) => {
             if (imgPath) {
