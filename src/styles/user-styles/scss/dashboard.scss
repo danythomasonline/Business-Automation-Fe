@@ -116,17 +116,33 @@
             }
             .greetings-blk{
                 max-width: calc(67% - 32px);
+                position: relative;
                 width: 100%;
                 margin-right: 32px;
                 border-radius: 13px;
                 background: url(/img/greet-bg-bnr.png) no-repeat right;
                 background-size: cover;
                 padding: 44px 36px;
+                @media ($sm-991){
+                    &::before{
+                        content: "";
+                        width: 100%;
+                        height: 100%;
+                        position: absolute;
+                        background-color: #003171b0;
+                        top: 0px;
+                        left: 0px;
+                        border-radius: 13px;
+                        z-index: 1;
+                    }
+                }
                 .greet-txt{
                     font-size: 20px;
                     line-height: 25px;
                     color: $white;
                     max-width: 447px;
+                    position: relative;
+                    z-index: 2;
                     @media ($sm-1679){
                         font-size: 18px;
                         line-height: 23px;
