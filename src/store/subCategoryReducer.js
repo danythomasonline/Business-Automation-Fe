@@ -16,6 +16,7 @@ const subCategoryStore = create((set, get) => ({
   errorMessage: null,
   exitModal: true,
   totalSub: null,
+  isUpdateLoading: false,
 
   // POST: Add Category
   postSubCategory: async (payload) => {
@@ -70,14 +71,14 @@ const subCategoryStore = create((set, get) => ({
   patchSubCategory: async (id, payload, cb) => {
     const { setSuccess, setError } = toastStore.getState();
     try {
-      set({ isLoading: true });
+      set({ isUpdateLoading: id });
       const response = await patchSubCategory(id, payload);
-      set({ isLoading: false });
+      set({ isUpdateLoading: false });
       setSuccess(response?.data?.message || 'Category updated successfully');
       cb && cb();
       get().getSubCategory({});
     } catch (error) {
-      set({ isLoading: false });
+      set({ isUpdateLoading: false });
       setError(error?.data?.message || 'Something went wrong!');
     }
   },
