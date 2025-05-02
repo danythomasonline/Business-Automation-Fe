@@ -346,17 +346,30 @@
     } // show 
     .side-btm{
         width: 100%;
-        height: auto;
+        height: 290px;
         position: absolute;
         bottom: 0px;
+        background: url(img/sidenav-btm-bg.png) no-repeat center;
+        background-size: cover;
+        background-position: top right;
         img{
             max-width: 100%;
+            display: none;
         }
         @media (max-width:1750px){
             height: 200px;
         }
-        @media ($sm-1199){
+        @media ($sm-1679){
             height: 170px;
+        }
+        @media (max-width:1500px){
+            height: 130px;
+        }
+        @media ($sm-1441){
+            height: 140px;
+        }
+        @media ($sm-1281){
+            height: 100px;
         }
         @media ($sm-991){
             display: none;
