@@ -730,7 +730,7 @@ export default function AddEditModal({
             ) : null}
             <div className="info-box">
               <span className="file-name">{fileData.fileName}</span>
-              <span className="file-size">{fileData.fileSize}</span>
+              {/* <span className="file-size">{fileData.fileSize}</span> */}
             </div>
             <div className="progress-box">
               <div
