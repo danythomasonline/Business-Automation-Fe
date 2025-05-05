@@ -140,7 +140,7 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
                     </NavLink>
                   ) : menu.children ? (
                     <div
-                      className="link has-submenu"
+                      className={`link has-submenu ${expandedMenus[menu.label] ? 'open' : ''}`}
                       onClick={() => toggleMenu(menu.label)}
                     >
                       <span className="ico">
@@ -148,7 +148,7 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
                       </span>
                       <span className="txt">{menu.label}</span>
                       <span className="arrow">
-                        {expandedMenus[menu.label] ? '▲' : '▼'}
+                        {expandedMenus[menu.label] ? '' : ''}
                       </span>
                     </div>
                   ) : (

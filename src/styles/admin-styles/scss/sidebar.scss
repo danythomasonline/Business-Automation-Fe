@@ -192,6 +192,22 @@
                         position: absolute;
                         right: 20px;
                         color: $colorPrimary;
+                        &::after{
+                            content: "";
+                            background: url(img/chevron-back.svg) no-repeat center;
+                            width: 14px;
+                            height: 14px;
+                            display: inline-block;
+                            transform: rotate(180deg);
+                            transition: all 0.3s linear;
+                        }
+                    }
+                    &.open{
+                        .arrow{
+                            &::after{
+                                transform: rotate(270deg);
+                            }
+                        }
                     }
                 }
                 .txt{
@@ -421,13 +437,6 @@
                             right: 10px;
                             color: $colorPrimary;
                             display: none;
-                            &::after{
-                                content: "";
-                                background: url(img/chevron-back.svg);
-                                width: 14px;
-                                height: 14px;
-                                display: inline-block;
-                            }
                         }
                     }
                     .ico{
