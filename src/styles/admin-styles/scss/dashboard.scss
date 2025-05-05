@@ -123,11 +123,11 @@
                 padding: 35px 30px;
             }
             @media ($sm-1441){
-                padding: 30px 25px;
+                padding: 25px;
             }
             @media ($sm-1199){
                 width: calc(50% - 12px);
-                padding: 25px 25px;
+                padding: 20px;
             }
             @media ($sm-579){
                 width: 100%;
@@ -163,8 +163,9 @@
                 @media ($sm-1679){
                     width: 54px;
                     height: 54px;
+                    margin-right: 10px;
                 }
-                @media ($sm-991){
+                @media ($sm-1441){
                     width: 40px;
                     height: 40px;
                 }
@@ -177,6 +178,10 @@
                     @media ($sm-1679){
                         max-width: 26px;
                         max-height: 24px;
+                    }
+                    @media ($sm-1441){
+                        max-width: 20px;
+                        max-height: 22px;
                     }
                     @media ($sm-991){
                         max-width: 20px;
@@ -194,16 +199,12 @@
                     color: #b9b9b9;
                     font-weight: 500;
                     @media ($sm-1679){
-                        font-size: 15px;
-                        line-height: 18px;
-                    }
-                    @media ($sm-1199){
                         font-size: 14px;
                         line-height: 18px;
                     }
-                    @media ($sm-767){
+                    @media ($sm-991){
                         font-size: 13px;
-                        line-height: 18px;
+                        line-height: 17px;
                     }
                 }
                .count-slot {
