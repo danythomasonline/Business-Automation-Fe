@@ -293,20 +293,20 @@ export default function AddEditModal({
     <h1 className="modal-title">{isEdit ? 'Edit Business' : 'Add Business'}</h1>
   );
   const handleGenerateDesc = (type) => {
+    const uniqueId = uuidv4();
+    const uniqueValue = formDataValue?.ai_uid || uniqueId;
     if (type === 'ai') {
       if (validate('ai')) {
-        const uniqueId = uuidv4();
-
         const commonData = {
           project_name: formDataValue.projectName,
-          ai_uid: formDataValue?.ai_uid || uniqueId,
+          ai_uid: uniqueValue,
           user_id: authData?.id,
         };
 
         const updatedFormData = {
           ...formDataValue,
           descType: 'ai',
-          ai_uid: formDataValue?.ai_uid || uniqueId,
+          ai_uid: uniqueValue,
         };
         setFormDataValue(updatedFormData);
 
@@ -322,6 +322,7 @@ export default function AddEditModal({
     }
     if (type === 'auto') {
       if (validate('auto')) {
+        setFormDataValue({ ...formDataValue, ai_uid: uniqueValue });
         setIsGenerate(true);
         setSuccess(
           `Auto-fetching of the description will begin after the form is submitted. You'll receive an email notification once it's complete.`
