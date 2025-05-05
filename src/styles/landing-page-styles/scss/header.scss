@@ -57,7 +57,7 @@
                     font-size: 16px;
                 }
                 @media ($sm-991) {
-                    border-bottom: 1px solid #686767;
+                    border-bottom: 1px solid #ebebeb;
                 }
                 a {
                     color: $whiteColor;
@@ -74,6 +74,9 @@
                 }
                 &.active {
                         border-bottom: 2px solid $primaryColor;
+                        @media ($sm-991) {
+                            border-bottom: 1px solid $primaryColor;
+                        }
                 }
                 .button-wrap {
                     display: none;
