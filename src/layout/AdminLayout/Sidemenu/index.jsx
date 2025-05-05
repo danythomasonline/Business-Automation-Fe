@@ -34,7 +34,7 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
       icon: 'img/usr-mngmnt.svg',
     },
     {
-      label: 'Settingssssssssssss',
+      label: 'Settings',
       icon: 'img/settings.svg',
       children: [
         {
