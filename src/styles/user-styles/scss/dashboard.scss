@@ -38,6 +38,9 @@
                 }
                 .profile-inner{
                     .profile-details{
+                        form{
+                            flex-grow: 1;
+                        }
                         .profile-name{
                             .top-img{
                                 .text-sec{

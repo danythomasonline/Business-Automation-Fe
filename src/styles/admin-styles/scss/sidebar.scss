@@ -421,6 +421,13 @@
                             right: 10px;
                             color: $colorPrimary;
                             display: none;
+                            &::after{
+                                content: "";
+                                background: url(img/chevron-back.svg);
+                                width: 14px;
+                                height: 14px;
+                                display: inline-block;
+                            }
                         }
                     }
                     .ico{
