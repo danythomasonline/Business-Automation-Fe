@@ -724,10 +724,12 @@
     }
     &.logout-modal{
         .modal-dialog{
+            @media (min-width:768px){
             max-width: 698px;
-            @media ($sm-991){
-                max-width: 480px;
             }
+            // @media ($sm-991){
+            //     max-width: 480px;
+            // }
             .delete-modal-area{
                 display: flex;
                 flex-direction: column;
