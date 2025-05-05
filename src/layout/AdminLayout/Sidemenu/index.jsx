@@ -34,7 +34,7 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
       icon: 'img/usr-mngmnt.svg',
     },
     {
-      label: 'Settings',
+      label: 'Settingssssssssssss',
       icon: 'img/settings.svg',
       children: [
         {
@@ -140,7 +140,9 @@ const Sidemenu = ({ isExpanded, setIsExpanded }) => {
                     </NavLink>
                   ) : menu.children ? (
                     <div
-                      className={`link has-submenu ${expandedMenus[menu.label] ? 'open' : ''}`}
+                      className={`link has-submenu ${
+                        expandedMenus[menu.label] ? 'open' : ''
+                      }`}
                       onClick={() => toggleMenu(menu.label)}
                     >
                       <span className="ico">
