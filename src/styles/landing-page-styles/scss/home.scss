@@ -580,6 +580,8 @@ body {
         align-items: center;
         justify-content: center;
         gap: 35px;
+        position: relative;
+        z-index: 1;
         @media ($sm-1679) {
             gap: 20px;
         }

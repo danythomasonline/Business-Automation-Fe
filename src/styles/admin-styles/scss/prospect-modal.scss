@@ -4,10 +4,12 @@ $primary-font:"Poppins", sans-serif;
 .common-admin-modal{
   &.logout-modal{
     .modal-dialog{
+      @media (min-width:768px){
         max-width: 698px;
-        @media ($sm-767){
-          max-width: 550px;
       }
+      //   @media ($sm-767){
+      //     max-width: 550px;
+      // }
         .modal-header{
         }
         .modal-body{

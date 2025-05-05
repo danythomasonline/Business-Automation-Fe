@@ -441,33 +441,52 @@
 }
 
 
-.employee-modal{
+.common-admin-modal{
     &.logout-modal{
         .modal-dialog{
+            @media (min-width:768px){
             max-width: 698px;
-            @media ($sm-991){
-                max-width: 480px;
             }
+            // @media ($sm-991){
+            //     max-width: 480px;
+            // }
             .modal-header{
                 padding: 0;
             }
             .modal-body{
                 padding: 0;
+                .two-btn {
+                    &.logout-btn{
+                       .btn-common{
+                        border-radius: 12px;
+                        &.green-btn {
+                            background: $colorPrimary;
+                            color: $white;
+                        }
+                        &.close{
+                            border-color: $colorPrimary;
+                            color: $colorPrimary;
+                        }
+                       }
+                    }
+                }
             }
         }
     }
     .modal-dialog {
+        @media (min-width:768px){
       max-width: 629px;
       width: 100%;
       margin: auto; 
-      @media ($sm-767){
-        max-width: 90%;
-      }
-      @media ($sm-579){
-        max-width: unset;
-        width: auto;
-        margin: auto 20px;
-      }
+        }
+    //   @media ($sm-767){
+    //     max-width: 90%;
+    //   }
+    //   @media ($sm-579){
+    //     max-width: unset;
+    //     width: auto;
+    //     margin: auto 20px;
+    //   }
     }
     .profile-img{
       width: 120px;
